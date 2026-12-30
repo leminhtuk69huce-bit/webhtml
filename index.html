@@ -1020,7 +1020,7 @@
           <p style="font-size:1.02rem; font-weight:500;">Khoa Công nghệ Thông tin</p>
         </div>
         <div class="hero-metrics">
-          <div class="metric-pill"><b style="color:var(--rose);">552</b><span>Câu trắc nghiệm</span></div>
+          <div class="metric-pill"><b style="color:var(--rose);">816</b><span>Câu trắc nghiệm</span></div>
           <div class="metric-pill"><b style="color:var(--accent);" id="mSubjects">38</b><span>Nhóm môn học</span></div>
           <div class="metric-pill"><b style="color:var(--teal);" id="mDocs">266</b><span>Bài giảng &amp; HD</span></div>
         </div>
@@ -1032,6 +1032,18 @@
           <span>Mở trực tiếp trên trình duyệt</span>
         </div>
         <div class="apps-grid" style="margin-top:10px;">
+          <a class="app-tile lg-glass lg-interactive" href="quizzes/quiz.html">
+            <div class="app-head">
+              <div class="app-ico" style="background:var(--accent-soft); color:var(--accent);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <span class="tag t-blue">18 môn • 264 câu</span>
+            </div>
+            <div>
+              <h3>Tất cả 18 môn Quiz</h3>
+              <p>LTHTM, Mạng, HĐH, ATTT, CSDL, OOP, CTDL, Web, Toán, Lý, AI, IELTS.</p>
+            </div>
+          </a>
           <a class="app-tile lg-glass lg-interactive" href="quizzes/lich-su-dang.html">
             <div class="app-head">
               <div class="app-ico" style="background:var(--rose-soft); color:var(--rose);">
@@ -1294,8 +1306,32 @@
 
     const SUBJECT_LIVE_APP = {
       "Kinh tế chính trị Mác - Lênin": { label: "Quiz 282 câu", url: "quizzes/kinh-te-chinh-tri.html", cls: "t-teal" },
-      "Lập trình hệ thống mạng": { label: "2 Cẩm nang", url: "guides/lthtm-giua-ky.html", cls: "t-blue" },
-      "Công nghệ Web": { label: "CSS & JS", url: "guides/css-reference.html", cls: "t-violet" }
+      "Lập trình hệ thống mạng": { label: "Quiz 25 câu", url: "quizzes/quiz.html?subject=lthtm", cls: "t-blue" },
+      "Mạng máy tính": { label: "Quiz 25 câu", url: "quizzes/quiz.html?subject=mang-may-tinh", cls: "t-blue" },
+      "Mạng máy tính nâng cao": { label: "Quiz 25 câu", url: "quizzes/quiz.html?subject=mang-may-tinh", cls: "t-blue" },
+      "Cơ sở hệ điều hành": { label: "Quiz 20 câu", url: "quizzes/quiz.html?subject=he-dieu-hanh", cls: "t-violet" },
+      "An toàn thông tin": { label: "Quiz 20 câu", url: "quizzes/quiz.html?subject=an-toan-thong-tin", cls: "t-rose" },
+      "Slide An toàn thông tin": { label: "Quiz 20 câu", url: "quizzes/quiz.html?subject=an-toan-thong-tin", cls: "t-rose" },
+      "Hệ cơ sở dữ liệu": { label: "Quiz 20 câu", url: "quizzes/quiz.html?subject=he-csdl", cls: "t-green" },
+      "Công nghệ Web": { label: "Quiz 15 câu", url: "quizzes/quiz.html?subject=cong-nghe-web", cls: "t-violet" },
+      "Lập trình hướng đối tượng (OOP)": { label: "Quiz 15 câu", url: "quizzes/quiz.html?subject=oop", cls: "t-amber" },
+      "Cấu trúc dữ liệu & Thuật toán": { label: "Quiz 15 câu", url: "quizzes/quiz.html?subject=ctdl-tt", cls: "t-teal" },
+      "Phân tích & Thiết kế HTTT": { label: "Quiz 10 câu", url: "quizzes/quiz.html?subject=pttk-httt", cls: "t-blue" },
+      "Công nghệ phần mềm": { label: "Quiz 10 câu", url: "quizzes/quiz.html?subject=cong-nghe-phan-mem", cls: "t-amber" },
+      "Kiến trúc máy tính": { label: "Quiz 10 câu", url: "quizzes/quiz.html?subject=kien-truc-may-tinh", cls: "t-violet" },
+      "Vi xử lý": { label: "Quiz 10 câu", url: "quizzes/quiz.html?subject=vi-xu-ly", cls: "t-rose" },
+      "Toán rời rạc": { label: "Quiz 15 câu", url: "quizzes/quiz.html?subject=toan-roi-rac", cls: "t-blue" },
+      "Giải tích 1": { label: "Quiz 10 câu", url: "quizzes/quiz.html?subject=giai-tich", cls: "t-teal" },
+      "Giải tích 2": { label: "Quiz 10 câu", url: "quizzes/quiz.html?subject=giai-tich", cls: "t-teal" },
+      "Xác suất & Thống kê": { label: "Quiz 10 câu", url: "quizzes/quiz.html?subject=xac-suat-thong-ke", cls: "t-violet" },
+      "Vật lý 1": { label: "Quiz 10 câu", url: "quizzes/quiz.html?subject=vat-ly", cls: "t-amber" },
+      "Vật lý 2": { label: "Quiz 10 câu", url: "quizzes/quiz.html?subject=vat-ly", cls: "t-amber" },
+      "Giáo trình AI & Data Science": { label: "Quiz 12 câu", url: "quizzes/quiz.html?subject=sic-ai", cls: "t-green" },
+      "Ngoại ngữ chuyên ngành": { label: "Quiz 12 câu", url: "quizzes/quiz.html?subject=ielts-nncn", cls: "t-teal" },
+      "IELTS Listening": { label: "Quiz 12 câu", url: "quizzes/quiz.html?subject=ielts-nncn", cls: "t-teal" },
+      "IELTS Reading": { label: "Quiz 12 câu", url: "quizzes/quiz.html?subject=ielts-nncn", cls: "t-teal" },
+      "IELTS Speaking": { label: "Quiz 12 câu", url: "quizzes/quiz.html?subject=ielts-nncn", cls: "t-teal" },
+      "IELTS Writing": { label: "Quiz 12 câu", url: "quizzes/quiz.html?subject=ielts-nncn", cls: "t-teal" }
     };
 
     const GROUP_META = {
@@ -1312,6 +1348,7 @@
     };
 
     const QUICK_APPS = [
+      { title: "Tất cả 18 môn Trắc nghiệm (264 câu)", sub: "Quiz Hub", url: "quizzes/quiz.html" },
       { title: "Lịch Sử Đảng CSVN (270 câu)", sub: "Quiz", url: "quizzes/lich-su-dang.html" },
       { title: "Kinh Tế Chính Trị (282 câu)", sub: "Quiz", url: "quizzes/kinh-te-chinh-tri.html" },
       { title: "Ôn tập Giữa kỳ — LTHTM", sub: "Cẩm nang", url: "guides/lthtm-giua-ky.html" },
@@ -1352,7 +1389,7 @@
 
     function safeUrl(u) {
       const s = String(u || "");
-      return /^(?:index\.html|(?:files|guides|quizzes)\/[a-zA-Z0-9._\-\/]+)$/.test(s) ? s : "#";
+      return /^(?:index\.html|(?:files|guides|quizzes)\/[a-zA-Z0-9._\-\/]+(?:\?subject=[a-z0-9\-]+)?)$/.test(s) ? s : "#";
     }
     function getDoneSet() {
       try {
