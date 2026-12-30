@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ôn Thi Trắc Nghiệm Kinh Tế Chính Trị Mác - Lênin (282 Câu)</title>
+<link rel="stylesheet" href="../assets/liquid-glass.css" />
+<style>
+  :root {
+    --text: #0f172a;
+    --muted: #475569;
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-soft: rgba(13, 148, 136, 0.16);
+    --border: rgba(255, 255, 255, 0.36);
+    --green: #15803d;
+    --green-bg: rgba(220, 252, 231, 0.78);
+    --red: #be123c;
+    --red-bg: rgba(254, 226, 226, 0.78);
+    --blue: #0071e3;
+    --blue-bg: rgba(219, 234, 254, 0.78);
+  }
+  [data-theme="dark"] {
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #2dd4bf;
+    --primary-dark: #14b8a6;
+    --primary-soft: rgba(45, 212, 191, 0.18);
+    --border: rgba(255, 255, 255, 0.14);
+    --green: #4ade80;
+    --green-bg: rgba(34, 197, 94, 0.18);
+    --red: #fb7185;
+    --red-bg: rgba(244, 63, 94, 0.20);
+    --blue: #38bdf8;
+    --blue-bg: rgba(56, 189, 248, 0.20);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--lg-bg-base);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky;
+    top: 12px;
+    z-index: 50;
+    max-width: 1180px;
+    margin: 12px auto 0;
+    padding: 14px 20px;
+    border-radius: 26px;
+    background: var(--lg-fill-strong);
+    backdrop-filter: var(--lg-filter-strong);
+    -webkit-backdrop-filter: var(--lg-filter-strong);
+    border: 1px solid var(--lg-border-neutral);
+    box-shadow: var(--lg-shadow);
+    color: var(--text);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .back-link {
+    color: var(--text);
+    text-decoration: none;
+    background: var(--lg-fill-pill);
+    border: 1px solid var(--lg-border-neutral);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.60);
+    transition: transform 0.18s var(--lg-spring), background 0.15s;
+  }
+  .back-link:hover { background: var(--lg-fill-hover); transform: translateY(-1px); }
+  header h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { margin: 2px 0 0; font-size: 0.83rem; color: var(--muted); }
+  .header-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .pill {
+    background: var(--lg-fill-pill);
+    border: 1px solid var(--lg-border-neutral);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.60);
+    transition: transform 0.18s var(--lg-spring), background 0.15s;
+  }
+  .pill:hover { background: var(--lg-fill-hover); transform: translateY(-1px); }
+  .container { max-width: 1180px; margin: 18px auto 48px; padding: 0 16px; }
+  .card {
+    position: relative;
+    isolation: isolate;
+    background: var(--lg-fill);
+    backdrop-filter: var(--lg-filter);
+    -webkit-backdrop-filter: var(--lg-filter);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: var(--lg-shadow);
+  }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn {
+    border: 1px solid rgba(255,255,255,0.36);
+    background: var(--lg-fill-pill);
+    backdrop-filter: blur(18px) saturate(200%);
+    -webkit-backdrop-filter: blur(18px) saturate(200%);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s var(--lg-spring), background 0.15s, color 0.15s;
+    font-size: 0.89rem;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.52);
+  }
+  .tab-btn:hover { background: var(--lg-fill-hover); transform: translateY(-1px); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: transparent; box-shadow: 0 8px 20px rgba(13, 148, 136, 0.30); }
+  .settings-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--lg-fill-pill);
+    border: 1px solid rgba(255,255,255,0.32);
+    border-radius: 18px;
+    margin-bottom: 16px;
+    font-size: 0.89rem;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+  .settings-bar label { display: flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 600; }
+  .part-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .part-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.34);
+    background: var(--lg-fill-pill);
+    color: var(--text);
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s var(--lg-spring), background 0.14s;
+  }
+  .part-btn:hover { transform: translateY(-1px); background: var(--lg-fill-hover); }
+  .part-btn.active { background: var(--primary); color: #fff; border-color: transparent; }
+  .mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 10px; }
+  .mode-card {
+    border: 1px solid rgba(255,255,255,0.34);
+    border-radius: 22px;
+    padding: 18px;
+    background: var(--lg-fill-pill);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.52), 0 8px 20px rgba(15,23,42,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.24s var(--lg-spring), background 0.16s, box-shadow 0.2s;
+  }
+  .mode-card:hover { transform: translateY(-3px) scale(1.01); background: var(--lg-fill-hover); box-shadow: var(--lg-shadow-float); }
+  .mode-card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .mode-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+  .btn {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 15px;
+    font-weight: 700;
+    font-size: 0.89rem;
+    cursor: pointer;
+    transition: transform 0.18s var(--lg-spring), opacity 0.15s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(13,148,136,0.28); }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success { background: #16a34a; color: #fff; box-shadow: 0 6px 16px rgba(22,163,74,0.26); }
+  .btn-success:hover { background: #15803d; }
+  .btn-secondary { background: var(--lg-fill-strong); color: var(--text); border: 1px solid rgba(255,255,255,0.34); }
+  .btn-outline { background: var(--lg-fill-pill); color: var(--text); border: 1px solid rgba(255,255,255,0.34); }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+  .quiz-layout { display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .quiz-layout { grid-template-columns: 1fr; } }
+  .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+  .q-badge { background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 0.84rem; padding: 4px 11px; border-radius: 999px; }
+  .q-orig { font-size: 0.82rem; color: var(--muted); }
+  .q-text { font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.36);
+    background: var(--lg-fill-pill);
+    color: var(--text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+    transition: transform 0.16s var(--lg-spring), background 0.14s, border-color 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: var(--lg-fill-hover); transform: translateX(2px); }
+  .opt-btn.selected { border-color: var(--blue); background: var(--blue-bg); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: var(--text); }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); color: var(--text); }
+  .opt-key {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.84rem;
+    background: var(--lg-fill-strong);
+    border: 1px solid rgba(255,255,255,0.36);
+  }
+  .nav-controls { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,0.22); }
+  .sidebar-card { position: sticky; top: 96px; }
+  .timer-box { text-align: center; font-size: 1.6rem; font-weight: 800; color: var(--primary); padding: 10px; background: var(--lg-fill-pill); border: 1px solid rgba(255,255,255,0.34); border-radius: 16px; margin-bottom: 12px; }
+  .q-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-height: 300px; overflow-y: auto; margin-bottom: 14px; }
+  .q-dot {
+    padding: 6px 0;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.32);
+    background: var(--lg-fill-pill);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .q-dot.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+  .q-dot.done { background: var(--blue-bg); border-color: var(--blue); color: var(--blue); }
+  .q-dot.ok { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+  .q-dot.bad { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 14px 0; }
+  .stat-box { background: var(--lg-fill-pill); border: 1px solid rgba(255,255,255,0.34); border-radius: 18px; padding: 14px; text-align: center; }
+  .stat-box .num { font-size: 1.6rem; font-weight: 800; }
+  .stat-box .lbl { font-size: 0.82rem; color: var(--muted); }
+  .review-item { border: 1px solid rgba(255,255,255,0.32); border-radius: 16px; padding: 14px; margin-bottom: 12px; background: var(--lg-fill-pill); }
+  .review-item.is-wrong { border-left: 4px solid var(--red); }
+  .review-item.is-right { border-left: 4px solid var(--green); }
+  .search-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(255,255,255,0.38);
+    border-radius: 999px;
+    background: var(--lg-fill-pill);
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+    outline: none;
+  }
+  .search-input::placeholder { color: var(--muted); }
+  .search-input:focus { border-color: var(--primary); background: var(--lg-fill-strong); }
+  .hidden { display: none !important; }
+  .feedback-banner { margin-top: 12px; padding: 10px 14px; border-radius: 14px; font-weight: 700; font-size: 0.92rem; }
+  .feedback-banner.ok { background: var(--green-bg); color: var(--green); }
+  .feedback-banner.bad { background: var(--red-bg); color: var(--red); }
+  @media (max-width: 1210px) { header { margin: 12px 14px 0; } }
+</style>
+</head>
+<body>
+<div class="lg-wallpaper" aria-hidden="true">
+  <div class="lg-orb lg-o1"></div>
+  <div class="lg-orb lg-o2"></div>
+  <div class="lg-orb lg-o3"></div>
+  <div class="lg-orb lg-o4"></div>
+</div>
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="back-link" href="../index.html">← Trang chủ HUCE Hub</a>
+      <div>
+        <h1>Ôn Thi Trắc Nghiệm Kinh Tế Chính Trị (282 Câu)</h1>
+        <p>Ngân hàng câu hỏi HUCE (Phần I, II, III) • Đảo câu &amp; đảo đáp án tự động</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="pill" id="wrongCountBadge">Câu hay sai: 0</span>
+      <span class="pill">282 câu hỏi</span>
+      <button class="pill" id="themeBtn" onclick="toggleTheme()">🌙 Tối</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('home')">Chọn chế độ thi</button>
+    <button class="tab-btn" id="tabQuizBtn" onclick="switchTab('quiz')">Đang làm bài</button>
+    <button class="tab-btn" onclick="switchTab('bank')">Tra cứu 282 câu</button>
+  </div>
+
+  <section id="view-home" class="card">
+    <h2 style="margin-top:0;">Chọn phạm vi &amp; chế độ luyện tập</h2>
+    <div class="part-filter" id="partFilter">
+      <button class="part-btn active" onclick="setPart(0, this)">Tất cả (282 câu)</button>
+      <button class="part-btn" onclick="setPart(1, this)">Phần I</button>
+      <button class="part-btn" onclick="setPart(2, this)">Phần II</button>
+      <button class="part-btn" onclick="setPart(3, this)">Phần III</button>
+    </div>
+    <div class="settings-bar">
+      <label><input type="checkbox" id="optShuffleQ" checked /> Đảo thứ tự câu hỏi</label>
+      <label><input type="checkbox" id="optShuffleA" checked /> Đảo thứ tự đáp án (A/B/C/D)</label>
+      <label><input type="checkbox" id="optInstant" /> Hiện đáp án ngay sau khi chọn (chế độ học)</label>
+    </div>
+    <div class="mode-grid">
+      <div class="mode-card">
+        <div>
+          <h3>🎯 Thi thử chuẩn (40 câu)</h3>
+          <p>40 câu ngẫu nhiên từ phạm vi đang chọn, bấm giờ 45 phút, chấm điểm thang 10.</p>
+        </div>
+        <button class="btn btn-primary" onclick="startQuiz('exam40')">Bắt đầu 40 câu (45p)</button>
+      </div>
+      <div class="mode-card">
+        <div>
+          <h3>📝 Thi thử mở rộng (50 câu)</h3>
+          <p>50 câu ngẫu nhiên có đảo đáp án, bấm giờ 50 phút rèn tốc độ.</p>
+        </div>
+        <button class="btn btn-primary" onclick="startQuiz('exam50')">Bắt đầu 50 câu (50p)</button>
+      </div>
+      <div class="mode-card">
+        <div>
+          <h3>📚 Làm trọn bộ phạm vi đang chọn</h3>
+          <p>Quét toàn bộ câu hỏi trong phạm vi, không giới hạn thời gian.</p>
+        </div>
+        <button class="btn btn-primary" onclick="startQuiz('all')">Làm full bộ đề</button>
+      </div>
+      <div class="mode-card">
+        <div>
+          <h3>🔁 Ôn lại các câu làm sai</h3>
+          <p>Tự động lưu danh sách câu làm sai để luyện lại đến khi thuộc hết.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-success" style="flex:1;" onclick="startQuiz('wrong')">Luyện câu sai (<span id="wrongBtnCount">0</span>)</button>
+          <button class="btn btn-outline" onclick="clearWrongList()">Xóa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-quiz" class="hidden">
+    <div id="quizActiveArea" class="quiz-layout">
+      <div class="card">
+        <div class="q-header">
+          <span class="q-badge" id="qCounter">Câu 1 / 40</span>
+          <span class="q-orig" id="qOrigId">Phần I • Câu #1</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="qOptions"></div>
+        <div id="instantFeedback" class="feedback-banner hidden"></div>
+        <div class="nav-controls">
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary" onclick="prevQ()">← Câu trước</button>
+            <button class="btn btn-primary" onclick="nextQ()">Câu sau →</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" onclick="reshuffleCurrentMode()">🔀 Đảo đề mới</button>
+            <button class="btn btn-success" onclick="submitQuiz()">Nộp bài</button>
+          </div>
+        </div>
+      </div>
+      <div class="card sidebar-card">
+        <div class="timer-box" id="timerBox">∞</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px; display:flex; justify-content:space-between;">
+          <span>Đã làm: <b id="answeredCount">0</b></span>
+          <span>Tổng: <b id="totalCount">0</b></span>
+        </div>
+        <div class="q-grid" id="qGrid"></div>
+        <button class="btn btn-success" style="width:100%;" onclick="submitQuiz()">Nộp bài ngay</button>
+      </div>
+    </div>
+
+    <div id="quizResultArea" class="card hidden">
+      <h2 style="margin-top:0;">Kết quả làm bài</h2>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num" id="resScore" style="color:var(--primary);">0.0</div><div class="lbl">Điểm (thang 10)</div></div>
+        <div class="stat-box"><div class="num" id="resRight" style="color:var(--green);">0</div><div class="lbl">Số câu đúng</div></div>
+        <div class="stat-box"><div class="num" id="resWrong" style="color:var(--red);">0</div><div class="lbl">Sai / bỏ trống</div></div>
+        <div class="stat-box"><div class="num" id="resTime">00:00</div><div class="lbl">Thời gian làm</div></div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+        <button class="btn btn-primary" onclick="reshuffleCurrentMode()">🔀 Đảo đề mới</button>
+        <button class="btn btn-success" onclick="startQuiz('wrong')">🔁 Ôn câu sai</button>
+        <button class="btn btn-outline" onclick="toggleReviewFilter()">Lọc: <span id="filterLabel">Chỉ hiện câu sai</span></button>
+        <button class="btn btn-secondary" onclick="switchTab('home')">Về chọn chế độ</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <section id="view-bank" class="card hidden">
+    <h2 style="margin-top:0;">Tra cứu nhanh 282 câu hỏi Kinh Tế Chính Trị</h2>
+    <input type="text" class="search-input" id="bankSearch" placeholder="Tìm từ khóa (VD: giá trị thặng dư, tiền tệ, độc quyền, công nghiệp hóa...)" oninput="renderBank()" />
+    <div id="bankCount" style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;"></div>
+    <div id="bankList"></div>
+  </section>
+</div>
+
+<script>
+const RAW_QUESTIONS = [{"id": 1, "part": 1, "orig": 1, "q": "Vai trò của cách mạng công nghiệp đối với phát triển là:", "opts": ["Thúc đẩy phát triển lực lượng sản xuất", "Bảo tồn văn hóa", "Ổn định dân số", "Giảm cạnh tranh"], "ans": 0}, {"id": 2, "part": 1, "orig": 2, "q": "Chức năng thước đo giá trị của tiền tệ có nghĩa là?", "opts": ["Tiền dùng để mua hàng hoặc trả nợ", "Tiền được rút khỏi quá trình lưu thông và được cất giữ nhằm cất trữ của cải", "Tiền dùng làm trung gian trong trao đổi hàng hóa", "Tiền dùng để đo lường giá trị của các hàng hóa khác"], "ans": 3}, {"id": 3, "part": 1, "orig": 3, "q": "Chọn đáp án đúng: Cho đến nay có mấy mô hình công nghiệp hoá đã được triển khai thực hiện?", "opts": ["3", "4", "2", "1"], "ans": 0}, {"id": 4, "part": 1, "orig": 4, "q": "Thời gian sản xuất là?", "opts": ["Thời gian mà tư bản nằm trong giai đoạn sản xuất", "Thời gian lao động để tạo ra sản phẩm", "Thời gian tiêu thụ sản phẩm", "Thời gian luân chuyển vốn"], "ans": 0}, {"id": 5, "part": 1, "orig": 5, "q": "Ai là người phát triển lý luận kinh tế chính trị trong giai đoạn cuối thế kỷ XIX – đầu thế kỷ XX?", "opts": ["François Quesnay", "V.I. Lênin", "A. Montchrétien", "Thomas Mun"], "ans": 1}, {"id": 6, "part": 1, "orig": 6, "q": "Hao mòn vô hình của tư bản cố định là do?", "opts": ["Cường độ sử dụng quá cao", "Sự tiến bộ của khoa học công nghệ làm cho tư bản cố định cũ bị mất giá", "Người sử dụng không thực hiện bảo dưỡng định kỳ theo yêu cầu của nhà sản xuất", "Quan hệ cung - cầu về tài sản trên thị trường"], "ans": 1}, {"id": 7, "part": 1, "orig": 7, "q": "Chọn đáp án đúng nhất về tác động tích cực của hội nhập kinh tế quốc tế:", "opts": ["Hội nhập kinh tế quốc tế tạo điều kiện mở rộng thị trường, tiếp thu khoa học - công nghệ, vốn, chuyển dịch cơ cấu kinh tế trong nước.", "Hội nhập kinh tế quốc tế gia tăng sự phụ thuộc do nợ nước ngoài, tình trạng bất bình đẳng trương trao đổi mậu dich.", "Hội nhập kinh tế quốc tế tạo ra nhiều cơ hội việc làm mới và nâng cao mức thu nhập tương đối của các tầng lớp dân cư.", "Hội nhập kinh tế quốc tế giúp mở cửa thị trường, thu hút vốn, thúc đẩy công nghiệp hoá, tăng tích luỹ."], "ans": 0}, {"id": 8, "part": 1, "orig": 8, "q": "Chủ nghĩa tư bản ngày nay có những đặc điểm mới nào so với thời Lênin?", "opts": ["Sản xuất nông nghiệp là chủ yếu", "Vai trò của nhà nước giảm đi", "Không còn độc quyền", "Xuất hiện các công ty xuyên quốc gia"], "ans": 3}, {"id": 9, "part": 1, "orig": 9, "q": "Xuất khẩu tư bản hiện nay chủ yếu dưới hình thức nào?", "opts": ["Viện trợ không hoàn lại", "Đầu tư trực tiếp nước ngoài", "Hỗ trợ kỹ thuật", "Chỉ cho vay"], "ans": 1}, {"id": 10, "part": 1, "orig": 10, "q": "Việc Chính phủ Việt Nam triển khai các gói hỗ trợ phục hồi kinh tế sau đại dịch COVID19 thể hiện rõ nhất đặc trưng nào của Kinh tế thị trường định hướng XHCN?", "opts": ["Thực hiện nhiều hình thức phân phối, chủ yếu phân phối theo lao động và hiệu quả kinh tế", "Tăng trưởng kinh tế gắn với công bằng và tiến bộ xã hội", "Tồn tại nhiều hình thức sở hữu và thành phân kinh tế", "Quản lý nền kinh tế có sự điều tiết của Nhà nước xã hội chủ nghĩa"], "ans": 3}, {"id": 11, "part": 1, "orig": 11, "q": "Việc Nhà nước Việt Nam tập trung vào việc tạo lập và phát triển đồng bộ, hiện đại các loại thị trường là một nhiệm vụ nhằm hoàn thiện đặc trưng nào của KTTTĐH XHCN?", "opts": ["Nền kinh tế có nhiều hình thức sở hữu, nhiều thành phần kinh tế", "Thực hiện nhiều hình thức phân phối, chủ yếu phân phối theo lao động và hiệu quả kinh tế", "Tồn tại nhiều hình thức sở hữu và thành phân kinh tế", "Kinh tế thị trường vận hành đầy đủ, đồng bộ theo các quy luật của kinh tế thị trường."], "ans": 3}, {"id": 12, "part": 1, "orig": 13, "q": "Chọn đáp án đúng: Trong điều kiện toàn cầu hoá kinh tế, hội nhập kinh tế quốc tế trở thành tất yếu khách quan vì:", "opts": ["Sự phát triển của khoa học - công nghệ làm cho mọi nền kinh tế trở nên độc lập hoàn toàn", "Toàn cầu hoá kinh tế đã lôi cuốn tất cả các nước vào hệ thống phân công lao động quốc tế", "Các quốc gia ngày càng có nhu cầu hợp tác để tận dụng lợi thế của nhau", "Các quốc gia đều muốn mở rộng lãnh thổ và chiếm lĩnh thị trường thế giới"], "ans": 1}, {"id": 13, "part": 1, "orig": 14, "q": "Trọng tâm của thể chế kinh tế thị trường là?", "opts": ["Ngân sách quốc gia", "Chính sách phát triển kinh tế tư nhân và thúc đẩy đổi mới sáng tạo", "Luật pháp, hệ thống quy tắc, bộ máy quản lý và cơ chế vận hành", "Luật giá và chính sách quản lý giá"], "ans": 2}, {"id": 14, "part": 1, "orig": 15, "q": "Tư bản thương nghiệp có chức năng gì?", "opts": ["Thúc đẩy phát triển hệ thống hạ tầng giao thông vận tài và thị trường tài chính", "Biến hàng hóa thành tiền và tiền thành hàng hóa, thúc đẩy lưu thông hàng hóa", "Cho vay vốn", "Trực tiếp sản xuất ra hàng hóa"], "ans": 1}, {"id": 15, "part": 1, "orig": 16, "q": "Giá trị thương hiệu quốc gia của Việt Nam năm 2024 xếp thứ bao nhiêu trong số 193 quốc gia được đánh giá ?", "opts": ["32", "30", "33", "31"], "ans": 3}, {"id": 16, "part": 1, "orig": 17, "q": "Các quốc gia có dịch vụ chiếm tỷ trọng lớn trong GDP thường thuộc nhóm nào ?", "opts": ["Nhóm các quốc gia phát triển", "Nhóm các quốc gia công nghiệp mới", "Nhóm các quốc gia có trình độ phát triển kinh tế khá", "Nhóm các quốc gia có trình độ phát triển kinh tế thấp"], "ans": 0}, {"id": 17, "part": 1, "orig": 18, "q": "Cách mạng khoa học và công nghệ hiện đại ảnh hưởng đến chủ nghĩa tư bản như thế nào?", "opts": ["A. Thúc đẩy phát triển lực lượng sản xuất, hình thành nền kinh tế tri thức, thay đổi cơ cấu ngành", "Làm suy thoái nền kinh tế", "Giảm nhu cầu về lao động trí óc", "Gây ra lạm phát"], "ans": 0}, {"id": 18, "part": 1, "orig": 19, "q": "Mệnh giá 1 cổ phiếu trên thị trường chứng khoán Việt Nam hiện nay là :", "opts": ["20.000 đồng", "25.000 đồng", "15.000 đông", "10.000 đồng"], "ans": 3}, {"id": 19, "part": 1, "orig": 20, "q": "Cơ quan lãnh đạo nền kinh tế thị trường định hướng XHCN ở Việt Nam là?", "opts": ["Hội đồng doanh nghiệp", "Quốc hội", "Đảng Cộng sản Việt Nam", "Bộ Công thương"], "ans": 2}, {"id": 20, "part": 1, "orig": 21, "q": "Nguyên nhân ra đời của độc quyền nhà nước trong chủ nghĩa tư bản là do", "opts": ["Xu thế quốc tế hóa đời sống kinh tế, sự gia tăng mâu thuẫn xã hội, nhu cầu ổn định kinh tế vĩ", "mô", "Mong muốn của giai cấp công nhân", "Nhu cầu phát triển độc lập"], "ans": 0}, {"id": 21, "part": 1, "orig": 22, "q": "Trong hoàn thiện thể chế về phân phối thu nhập, giải pháp nào sau đây thể hiện tính định hướng xã hội chủ nghĩa rõ nét nhất?", "opts": ["Thiết lập một hệ thống thuế lũy tiến và thuế tài sản phù hợp để đảm bảo công bằng trong phân phối lại.", "Tăng cường tính cạnh tranh trong việc trả lương cho người lao động.", "Bỏ chính sách lương tối thiểu vùng", "Loại bỏ các quỹ an sinh xã hội và sự tham gia của các tổ chức xã hội trong phân phối thu nhập Câu 23: Thể chế kinh tế thị trường định hướng XHCN là?"], "ans": 0}, {"id": 22, "part": 1, "orig": 24, "q": "Chủ trương trong quan hệ quốc tế của Việt Nam là:", "opts": ["Việt Nam muốn là bạn, là đối tác của các nước trong cộng đồng quốc tế", "Việt Nam sẵn sàng là bạn của các nước trong cộng đồng quốc tế", "Việt Nam sẵn sàng là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế", "Việt Nam sẵn sàng là bạn tin cậy của các nước trong cộng đồng quốc tế"], "ans": 2}, {"id": 23, "part": 1, "orig": 25, "q": "Chọn đáp án đúng: Cách mạng công nghiệp lần thứ nhất diễn ra bắt đầu từ ngành sản xuất nào?", "opts": ["Ngành công nghiệp đường sắt", "Ngành công nghiệp cơ khí chế tạo", "Ngành công nghiệp khai khoáng (than, quặng sắt)", "Ngành công nghiệp dệt"], "ans": 3}, {"id": 24, "part": 1, "orig": 26, "q": "Cấu tạo hữu cơ của tư bản (c/v) là gì?", "opts": ["Tỷ lệ giữa giá trị thặng dư và tư bản khả biến", "Tỷ lệ giữa giá trị tư bản bất biến và giá trị tư bản khả biến", "Tỷ lệ giữa tư bản cố định và tư bản lưu động", "Tỷ lệ giữa tư liệu sản xuất và sức lao động"], "ans": 1}, {"id": 25, "part": 1, "orig": 27, "q": "Đảng Cộng sản Việt Nam lãnh đạo nền kinh tế thị trường định hướng XHCN thông qua?", "opts": ["Cương lĩnh, pháp luật, kế hoạch, quyết sách, đường lối", "Cương lĩnh, đường lối, chủ trương, quyết sách lớn", "Cương lĩnh, đường lối, kế hoạch, chiến lược", "Cương lĩnh, Luật, Nghị định, chủ trương, quyết sách lớn"], "ans": 1}, {"id": 26, "part": 1, "orig": 28, "q": "Sở hữu nhà nước trong độc quyền nhà nước tư bản chủ nghĩa có vai trò gì?", "opts": ["Chỉ phục vụ an sinh xã hội", "Tạo cơ sở vật chất kỹ thuật cho độc quyền tư nhân, giải quyết vấn đề cung cấp tư liệu sản xuất lớn", "Loại bỏ sở hữu tư nhân", "Hạn chế cạnh tranh"], "ans": 1}, {"id": 27, "part": 1, "orig": 29, "q": "Chọn đáp án đúng nhất về nội dung hội nhập kinh tế quốc tế:", "opts": ["Thực hiện đa dạng hoá các hình thức hội nhập kinh tế quốc tế.", "Chuẩn bị các điều kiện để thực hiện hội nhập hiệu quả, thành công.", "Hội nhập kinh tế quốc tế là phương thức phát triển phổ biến của các nước, nhất là các nước đang và kém phát triển trong điều kiện hiện nay.", "Các nước đang và kém phát triển cần phải có chiến lược hợp lý, tìm kiếm các đối sách phù hợp để thức ứng với quá trình toàn cầu hoá."], "ans": 0}, {"id": 28, "part": 1, "orig": 30, "q": "Sự can thiệp của nhà nước tư sản vào kinh tế trong nền kinh tế thị trường tư bản chủ nghĩa nhằm mục đích gì?", "opts": ["Giảm lợi nhuận của các tập đoàn", "Thực hiện chủ nghĩa xã hội", "Xóa bỏ hoàn toàn độc quyền", "Điều tiết kinh tế vĩ mô, khắc phục khủng hoảng, bảo vệ lợi ích của tư bản độc quyền"], "ans": 3}, {"id": 29, "part": 1, "orig": 31, "q": "Chọn đáp án đúng: Câu nói: “Toàn cầu hoá không tốt, không xấu. Nó có sức mạnh để đem lại vô số điều tốt” là của ai?", "opts": ["Josehp E. Stiglitz", "Thomas Friedman", "P.A. Samuelson", "V.I. Lênin"], "ans": 0}, {"id": 30, "part": 1, "orig": 32, "q": "Khi tốc độ chu chuyển của tư bản tăng lên, điều gì sẽ xảy ra?", "opts": ["Giá trị của tư bản bất biến tăng", "Khối lượng giá trị thặng dư tạo ra trong một thời kỳ tăng", "Giá trị của tư bản khả biến giảm", "Khối lượng giá trị thặng dư tạo ra trong một thời kỳ giảm"], "ans": 1}, {"id": 31, "part": 1, "orig": 33, "q": "Tư bản cố định là bộ phận tư bản bất biến mà giá trị của nó?", "opts": ["Không chuyển vào sản phẩm", "Biến đổi theo từng chu kỳ sản xuất", "Chuyển từng phần vào giá trị sản phẩm theo mức độ hao mòn", "Chuyển toàn bộ vào giá trị sản phẩm trong một chu kỳ sản xuất"], "ans": 2}, {"id": 32, "part": 1, "orig": 34, "q": "Chức năng phương tiện lưu thông của tiền tệ có nghĩa là?", "opts": ["Tiền dùng làm phương tiện thúc đẩy lưu thông hàng hóa", "Tiền dùng để mua hàng hoặc trả nợ", "Tiền dùng để đo lường giá trị của các hàng hóa khác", "Tiền được rút khỏi quá trình lưu thông và được cất giữ nhằm cất trữ của cải"], "ans": 1}, {"id": 33, "part": 1, "orig": 35, "q": "Quy luật giá trị yêu cầu việc sản xuất và trao đổi hàng hóa phải được tiến hành dựa trên:", "opts": ["Hao phí lao động xã hội", "Các quy định của nhà nước về đấu thầu", "Các quy định của nhà nước về đấu giá", "Hao phí lao động cá biệt"], "ans": 0}, {"id": 34, "part": 1, "orig": 36, "q": "Ở Việt Nam, giá trị đất đai trong mua bán bất động sản là :", "opts": ["Giá trị quyền sở hữu đất", "Giá trị lợi thế thương mại", "Giá trị quyền sử dụng đất", "Giá trị tiền thuê đất hàng năm"], "ans": 2}, {"id": 35, "part": 1, "orig": 37, "q": "Các chính sách phát triển kinh tế, chính sách thuế, chính sách an sinh xã hội và giáo dục, y tế hiện nay tại Việt Nam thể hiện rõ nhất đặc trưng nào của Kinh tế thị trường định hướng XHCN", "opts": ["Tồn tại nhiều hình thức sở hữu và thành phân kinh tế", "Tăng trưởng kinh tế gắn với công bằng và tiến bộ xã hội", "Kinh tế nhà nước giữ vai trò chủ đạo, kinh tế tư nhân là động lực quan trọng của nền kinh tế", "Thực hiện nhiều hình thức phân phối, chủ yếu phân phối theo lao động và hiệu quả kinh tế"], "ans": 1}, {"id": 36, "part": 1, "orig": 38, "q": "Hạn chế của độc quyền nhà nước trong chủ nghĩa tư bản là?", "opts": ["Thúc đẩy tăng trưởng quá nhanh", "Làm sâu sắc thêm mâu thuẫn giữa tư bản độc quyền và toàn xã hội", "Giảm thất nghiệp", "Làm giảm lợi nhuận của các tập đoàn"], "ans": 1}, {"id": 37, "part": 1, "orig": 39, "q": "Chọn ý đúng về mối quan hệ giữa tỷ suất lợi nhuận (p') và tỷ suất giá trị thặng dư (m'):", "opts": ["p' lớn hơn m'", "p' phản ánh trực tiếp trình độ bóc lột của nhà tư bản", "p' nhỏ hơn m'", "m' chỉ ra nơi đầu tư có lợi cho nhà tư bản"], "ans": 2}, {"id": 38, "part": 1, "orig": 40, "q": "Lợi nhuận bình quân là?", "opts": ["Lợi nhuận mà mọi doanh nghiệp đều có thể đạt được khi đầu tư tư bản vào các ngành", "Số lợi nhuận bằng nhau của những tư bản như nhau đầu tư vào những ngành khác nhau", "Lợi nhuận bình quân giữa nông nghiệp, công nghiệp, lâm nghiệp, thương mại", "Số lợi nhuận bằng nhau của những tư bản như nhau đầu tư vào cùng một ngành"], "ans": 1}, {"id": 39, "part": 1, "orig": 41, "q": "Ưu thế của nền kinh tế thị trường là?", "opts": ["Luôn đảm bảo công bằng xã hội tuyệt đối", "Loại trừ nguy cơ khủng hoảng kinh tế", "Tạo động lực cho sự sáng tạo của các chủ thể kinh tế", "Loại trừ được cạnh tranh không lành mạnh"], "ans": 2}, {"id": 40, "part": 1, "orig": 42, "q": "Chính sách quản lý nào của Nhà nước thể hiện rõ nhất vai trò điều tiết nhằm đảm bảo tính định hướng xã hội chủ nghĩa trong cơ chế phân phối?", "opts": ["Tăng cường kiểm soát giá cả đối với tất cả các mặt hàng tiêu dùng.", "Chính sách tiền lương tối thiểu và thực hiện bảo hiểm xã hội bắt buộc.", "Thực hiện cổ phần hóa các doanh nghiệp nhà nước.", "Đẩy mạnh cải cách hành chính, giảm thủ tục đăng ký kinh doanh."], "ans": 1}, {"id": 41, "part": 1, "orig": 43, "q": "Chọn đáp án đúng nhất: Lý do phải hoàn thiện thể thế kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam:", "opts": ["Do hệ thống pháp luật chưa đầy đủ, còn thiếu và chưa đồng bộ; cơ chế thị trường hiện nay còn kém hiệu quả", "Do hệ thống thể chế còn kém hiệu lực, hiệu quả, thiếu các yếu tố thị trường và các loại thị trường.", "Do hệ thống thể chế chưa đầy đủ còn thiếu các yếu tố thị trường", "Do các cơ chế của nền kinh tế thị trường định hướng xã hội chủ nghĩa còn chưa đồng bộ."], "ans": 1}, {"id": 42, "part": 1, "orig": 44, "q": "Thành tựu nổi bật nhất của nền kinh tế thị trường định hướng XHCN ở Việt Nam trong những năm qua là?", "opts": ["Nền kinh tế phát triển năng động, duy trì tốc độ tăng trưởng cao, đời sống nhân dân được cải thiện đáng kể", "Xóa bỏ hoàn toàn khoảng cách giàu nghèo", "Trở thành nước có nền công nghiệp nặng hàng đầu thế giới", "Đạt mức thu nhập cao nhất thế giới"], "ans": 0}, {"id": 43, "part": 1, "orig": 45, "q": "Chọn ý không đúng về mối quan hệ giữa lợi nhuận và giá trị thặng dư:", "opts": ["Lợi nhuận là hình thức biểu hiện biến tướng của giá trị thặng dư", "Giá trị thặng dư được hình thành trong sản xuất, còn lợi nhuận thể hiện trên thị trường", "Lợi nhuận và giá trị thặng dư xét về lượng bằng nhau trong mọi trường hợp", "Bản chất của lợi nhuận là giá trị thặng dư được “che giấu”"], "ans": 2}, {"id": 44, "part": 1, "orig": 46, "q": "Lợi nhuận thương nghiệp là gì?", "opts": ["Phần giá trị thặng dư mà nhà tư bản công nghiệp nhượng lại cho nhà tư bản thương nghiệp", "Phần chênh lệch giữa giá mua và giá bán của nhà tư bản thương nghiệp", "Lợi nhuận từ sản xuất", "Lợi nhuận từ hoạt động đầu tư tài chính của doanh nghiệp"], "ans": 0}, {"id": 45, "part": 1, "orig": 47, "q": "Chọn đáp án đúng về xây dựng chiến lược và lộ trình hội nhập kinh tế phù hợp:", "opts": ["Về chủ thể tham gia hội nhập, Nhà nước là một chủ thể quan trọng nhưng không phải là duy nhất", "Vấn đề tranh thủ thời cơ, vượt qua thách thức trong hội nhập quốc tế là vấn đề cần đặc biệt coi trọng.", "Đánh giá được những điều kiện khách quan, chủ quan có ảnh hưởng đến hội nhập kinh tế của nước ta. Cần làm rõ vị trí của Việt Nam để xác định khả năng và điều kiện để có thể hội nhập.", "Việt Nam không thể đứng ngoài dòng chảy của lịch sử, hội nhập quốc tế không chỉ là “khẩu hiệu thời thượng” mà phải là “phương thức tồn tại và phát triển” của nước ta hiện nay."], "ans": 2}, {"id": 46, "part": 1, "orig": 48, "q": "Độc quyền nhà nước trong chủ nghĩa tư bản là sự kết hợp giữa?", "opts": ["Nhà nước và các công ty tư nhân nhỏ lẻ", "Sức mạnh của các tổ chức độc quyền tư nhân với sức mạnh của nhà nước tư sản", "Kinh tế thị trường và kinh tế kế hoạch", "Tư bản trong nước và tư bản nước ngoài"], "ans": 1}, {"id": 47, "part": 1, "orig": 49, "q": "Dịch vụ không có đặc điểm nào ?", "opts": ["Không thể cất trữ", "Việc sản xuất và tiêu dùng được diễn ra đồng thời", "Tính đồng nhất", "Tính vô hình"], "ans": 2}, {"id": 48, "part": 1, "orig": 50, "q": "Cấu tạo hữu cơ của tư bản tăng lên phản ánh?", "opts": ["Tư bản khả biến tăng nhanh hơn tư bản bất biến", "Năng suất lao động giảm", "Tư bản bất biến tăng nhanh hơn tư bản khả biến", "Tư bản bất biến giảm"], "ans": 2}, {"id": 49, "part": 1, "orig": 51, "q": "Sự điều tiết của nhà nước tư sản thể hiện qua các chính sách nào?", "opts": ["Chỉ chính sách tiền tệ", "Chỉ chính sách xã hội", "Chỉ chính sách giáo dục", "Chính sách tài khóa, tiền tệ, giá cả, thu nhập, đầu tư, xuất nhập khẩu"], "ans": 3}, {"id": 50, "part": 1, "orig": 52, "q": "Chức năng phương tiện cất trữ của tiền tệ có nghĩa là?", "opts": ["Tiền dùng để mua hàng hoặc trả nợ", "Tiền dùng để đo lường giá trị của các hàng hóa khác", "Tiền dùng làm phương tiện thúc đẩy lưu thông hàng hóa", "Tiền được rút khỏi quá trình lưu thông và được cất giữ nhằm cất trữ của cải"], "ans": 3}, {"id": 51, "part": 1, "orig": 53, "q": "Chọn đáp án đúng nhất: Các loại thị trường cơ bản ở Việt Nam phân theo đối tượng trao đổi gồm:", "opts": ["Thị trường hàng hoá vàdịch vụ; Thị trường lao động; Thị trường công nghệ; thị trường yếu tố sản xuất", "Thị trường hàng hoá tiêu dùng thông thường; thị trường công nghệ; Thị trường hàng hoá sức lao động; thị trường bất động sản", "Thị trường Thị trường vốn; thị trường công nghệ; Thị trường hàng hoá sức lao động; thị trường bất động sản", "Thị trường hàng hoá tiêu dùng thông thường; Thị trường vốn; thị trường công nghệ; thị trường bất động sản"], "ans": 0}, {"id": 52, "part": 1, "orig": 54, "q": "Chọn khái niệm đúng nhất về toàn cầu hoá:", "opts": ["Toàn cầu hoá là sự phụ thuộc lẫn nhau ngày càng tăng giữa các quốc gia trên quy mô toàn cầu.", "Toàn cầu hoá là quá trình tạo ra sự phụ thuộc lẫn nhau ngày càng tăng giữa các quốc gia trên quy mô toàn cầu.", "Toàn cầu hoá là quá trình tạo ra liên kết ngày càng tăng giữa các quốc gia trên quy mô toàn cầu.", "Toàn cầu hoá là quá trình tạo ra liên kết và sự phụ thuộc lẫn nhau ngày càng tăng giữa các quốc gia trên quy mô toàn cầu."], "ans": 3}, {"id": 53, "part": 1, "orig": 55, "q": "Tốc độ chu chuyển của tư bản được đo bằng gì?", "opts": ["Tổng lượng tư bản sử dụng trong 1 năm", "Thời gian sản xuất cộng thời gian lưu thông của tư bản", "Số vòng tuần hoàn của tư bản trong 1 năm", "Tổng thời gian của một vòng tuần hoàn tư bản"], "ans": 2}, {"id": 54, "part": 1, "orig": 56, "q": "Loại chứng khoán nào sau đây không có thời điểm đáo hạn ?", "opts": ["Trái phiếu", "Cổ phiếu", "Chứng quyền", "Hợp đồng tương lai"], "ans": 1}, {"id": 55, "part": 1, "orig": 57, "q": "Vòng tuần hoàn của tư bản là?", "opts": ["Vòng đời của một sản phẩm", "Sự trao đổi hàng hóa trên thị trường", "Quá trình luân chuyển tiền tệ trong ngân hàng", "Tư bản tiền tệ, tư bản sản xuất, tư bản hàng hóa"], "ans": 3}, {"id": 56, "part": 1, "orig": 58, "q": "Yếu tố nào dưới đây là cơ bản nhất để Nhà nước có thể đảm bảo hài hòa các quan hệ lợi ích kinh tế?", "opts": ["Bảo vệ lợi ích hợp pháp, tạo môi trường thuận lợi cho hoạt đông tìm kiếm lợi ích của các chủ thể kinh tế", "Tăng thuế suất thuế thu nhập cá nhân", "Tăng thuế suất thuế thu nhập doanh nghiệp", "Tạo môi trường kinh doanh thuận lợi cho khu vực kinh tế tư nhân"], "ans": 0}, {"id": 57, "part": 1, "orig": 59, "q": "Một trong những khuyết tật của kinh tế thị trường là?", "opts": ["Thiếu hụt hàng hóa công cộng", "Tối ưu hóa phân bổ nguồn lực", "Hạn chế đổi mới sáng tạo", "Tự do hóa thương mại và đầu tư"], "ans": 0}, {"id": 58, "part": 1, "orig": 60, "q": "Xu thế toàn cầu hóa là gì?", "opts": ["Sự liên kết văn hóa", "Sự độc quyền của một nước trên thế giới", "Sự phát triển độc lập của mỗi quốc gia", "Quá trình gia tăng sự phụ thuộc lẫn nhau giữa các quốc gia về kinh tế, chính trị, văn hóa, xã hội"], "ans": 3}, {"id": 59, "part": 1, "orig": 61, "q": "Các hình thức chủ yếu của độc quyền nhà nước trong chủ nghĩa tư bản là?", "opts": ["Chỉ có sở hữu nhà nước", "Chỉ có tư hữu hóa", "Sở hữu nhà nước, sự điều tiết của nhà nước, kết hợp độc quyền nhà nước và độc quyền tư nhân", "Chỉ có kế hoạch hóa tập trung"], "ans": 2}, {"id": 60, "part": 1, "orig": 62, "q": "Cơ chế thị trường hoạt động dựa trên nguyên tắc nào sau đây?", "opts": ["Kế hoạch hóa tập trung", "Phân phối thu nhập công bằng", "Các doanh nghiệp nhà nước chiếm thị phần khống chế trong tất cả các ngánh", "Tự do cạnh tranh, giá cả do thị trường quyết định"], "ans": 3}, {"id": 61, "part": 1, "orig": 65, "q": "Cuộc cách mạng công nghiệp lần thứ ba gắn với sự phát triển của:", "opts": ["Giao thông vận tải", "Viễn thông", "Công nghệ thông tin và máy tính", "Truyền hình"], "ans": 2}, {"id": 62, "part": 1, "orig": 66, "q": "Chọn đáp án đúng nhất: Mục tiêu của kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là:", "opts": ["Góp phần giảm bớt phân hoá giàu nghèo trong xã hội.", "Thúc đẩy phát triển kinh tế thị trường và hội nhập quốc tế.", "Xây dựng quan hệ sản xuất tiến bộ, phù hợp nhằm ngày càng hoàn thiện cơ sở kinh tế - xã hội của chủ nghĩa xã hội.", "Để đẩy mạnh công nghiệp hoá, hiện đại hoá đất nước, phát triển lực lượng sản xuất, nâng cao năng lực cạnh tranh của nền kinh tế."], "ans": 2}, {"id": 63, "part": 1, "orig": 67, "q": "Các công ty xuyên quốc gia (TNCs) có vai trò gì trong chủ nghĩa tư bản hiện đại?", "opts": ["Hạn chế cạnh tranh", "Chỉ hoạt động trong nước", "Đóng vai trò ngày càng quan trọng trong sản xuất, thương mại, đầu tư toàn cầu, thúc đẩy quốc tế hóa", "Chỉ sản xuất các mặt hàng tiêu dùng"], "ans": 2}, {"id": 64, "part": 1, "orig": 68, "q": "Ưu điểm của độc quyền nhà nước trong chủ nghĩa tư bản là?", "opts": ["Loại bỏ khủng hoảng kinh tế", "Không có cạnh tranh", "Có khả năng ổn định kinh tế vĩ mô, tập trung nguồn lực phát triển các ngành trọng yếu", "Xóa bỏ hoàn toàn phân hóa giàu nghèo"], "ans": 2}, {"id": 65, "part": 1, "orig": 69, "q": "Tỷ suất lợi nhuận (p’) là tỷ lệ tính theo phần trăm giữa?", "opts": ["Lợi nhuận và tư bản khả biến", "Lợi nhuận và tổng tư bản ứng trước", "Lợi nhuận và doanh thu", "Lợi nhuận và tư bản bất biến"], "ans": 1}, {"id": 66, "part": 1, "orig": 70, "q": "Yếu tố nào sau đây là cốt lõi trong xây dựng giá trị của một thương hiệu?", "opts": ["Quảng cáo, tiếp thị", "Quy mô kinh doanh", "Chất lượng của sản phẩm/dịch vụ", "Bao bì, hình thức của sản phẩm/dịch vụ"], "ans": 2}, {"id": 67, "part": 1, "orig": 71, "q": "Chọn đáp án đúng nhất về biện pháp trọng tâm để xây dựng thành công nền kinh tế độc lập, tự chủ đi đôi với tích cực hội nhập kinh tế quốc tế:", "opts": ["Hoàn thiện, bổ sung đường lối kinh tế, xây dựng và phát triển đất nước.", "Đẩy mạnh công nghiệp hoá, hiện đại hoá đất nước.", "Đẩy mạnh quan hệ đối ngoại và chủ động hội nhập kinh tế quốc tế đáp ứng yêu cầu và lợi ích của đất nước.", "Tăng cường năng lực cạnh tranh của nền kinh tế bằng hoàn thiện thể chế kinh tế, hành chính, đặc biệt là tăng cường ứng dụng khoa học – công nghệ hiện đại"], "ans": 3}, {"id": 68, "part": 1, "orig": 72, "q": "Một trong những nhiệm vụ trọng tâm để hoàn thiện thể chế Kinh tế thị trường định hướng XHCN là 'tạo lập môi trường cạnh tranh bình đẳng, minh bạch'. Điều này có ý nghĩa gì đối với vai trò chủ đạo của kinh tế nhà nước?", "opts": ["Kinh tế nhà nước cần tham gia và kiểm soát hoàn toàn các ngành tài chính và ngân hàng", "Kinh tế nhà nước phải được ưu tiên hoàn toàn, không cần cạnh tranh", "Kinh tế nhà nước phải tự chủ kinh doanh, cạnh tranh bình đẳng và chứng minh được vai trò chủ đạo bằng hiệu quả kinh tế.", "Các quy định về cạnh tranh chỉ áp dụng cho khu vực kinh tế tư nhân Câu 73: Hao mòn hữu hình của tư bản cố định là do?"], "ans": 2}, {"id": 69, "part": 1, "orig": 74, "q": "Chọn đáp án sai về nội dung hoàn thiện thể chế về các mô hình sản xuất kinh doanh:", "opts": ["Hoàn thiện thể chế về huy động các nguồn lực đầu tư và đổi mới cơ chế quản lý của nhà nước để các đơn vị sự nghiệp công lập phát triển có hiệu quả.", "Thể chế hoá nội dung và phương thức hoạt động của kinh tế tập thể.", "Hoàn thiện thể chế quản lý các doanh nghiệp có vốn đầu tư trực tiếp nước ngoài.", "Thể chế hoá việc cơ cấu lại, đổi mới và nâng cao hiệu quả doanh nghiệp nhà nước."], "ans": 0}, {"id": 70, "part": 1, "orig": 75, "q": "Cách mạng công nghiệp lần thứ tư bắt đầu tại nước nào, năm nào?", "opts": ["Đức, năm 2011", "Hàn Quốc, năm 2012", "Mỹ, năm 2005", "Anh, năm 2000"], "ans": 0}, {"id": 71, "part": 1, "orig": 76, "q": "Chức năng phương tiện thanh toán của tiền có nghĩa là?", "opts": ["Tiền dùng để đo lường giá trị của các hàng hóa khác", "Tiền dùng để mua hàng hoặc trả nợ", "Tiền dùng làm phương tiện thúc đẩy lưu thông hàng hóa", "Tiền được rút khỏi quá trình lưu thông và được cất giữ nhằm cất trữ của cải"], "ans": 1}, {"id": 72, "part": 1, "orig": 77, "q": "Thời gian lưu thông là?", "opts": ["Thời gian mà tư bản nằm trong quá trình sản xuất", "Thời gian để sản xuất ra hàng hóa", "Thời gian vận chuyển hàng hóa từ nơi sản xuất đến nơi tiêu thụ", "Thời gian mà tư bản chỉ tồn tại dưới hình thái tiền tệ và hàng hóa"], "ans": 3}, {"id": 73, "part": 1, "orig": 78, "q": "Kinh tế chính trị Mác – Lênin là kết quả kế thừa trực tiếp lý luận từ trường phái nào?", "opts": ["Kinh tế chính trị cổ điển Anh", "Kinh tế học hành vi", "Chủ nghĩa trọng thương", "Chủ nghĩa trọng nông"], "ans": 0}, {"id": 74, "part": 1, "orig": 79, "q": "Ai là người sáng lập ra lý luận kinh tế chính trị Mác – Lênin?", "opts": ["C. Mác và Ph. Ăngghen", "V.I. Lênin", "A. Smith", "D. Ricardo"], "ans": 0}, {"id": 75, "part": 1, "orig": 80, "q": "Khi đồng thời tăng năng suất lao động và cường độ lao động lên 2 lần thì ý nào sau đây là đùng ?", "opts": ["Tổng số hàng hóa tăng 2 lần, tổng lượng giá trị tăng 2 lần", "Tổng giá trị hàng hóa tăng 2 lần, giá trị 1 đơn vị hàng hóa không thay đổi", "Tổng giá trị hàng hóa tăng 2 lần, giá trị 1 đơn vị hàng hóa giảm 2 lần", "Tổng số hàng hóa tăng 4 lần, tổng lượng giá trị tăng 4 lần"], "ans": 1}, {"id": 76, "part": 1, "orig": 81, "q": "Để khắc phục tình trạng 'chảy máu chất xám' (lao động có trình độ cao rời bỏ Việt Nam), nhiệm vụ trọng tâm nào trong hoàn thiện thể chế thị trường lao động cần được ưu tiên?", "opts": ["Tăng cường kiểm soát sự di chuyển của lao động giữa các vùng miền.", "Xây dựng các khu công nghiệp mới", "Đơn giản hóa thủ tục xuất nhập cảnh cho lao động nước ngoài", "Hoàn thiện thể chế về tiền lương, bảo hiểm xã hội, và các cơ chế tạo động lực, tôn vinh người tài."], "ans": 3}, {"id": 77, "part": 1, "orig": 82, "q": "Chọn đáp án đúng: Cách mạng công nghiệp lần thứ nhất bắt đầu diễn ra vào thế kỷ nào?", "opts": ["Thế kỷ XVI", "Thế kỷ XVII", "Thế kỷ XIX", "Thế kỷ XVIII"], "ans": 3}, {"id": 78, "part": 1, "orig": 83, "q": "Chọn đáp án đúng nhất: Nội dung hoàn thiện thế chế phát triển đồng bộ các yếu tố thị trường gồm:", "opts": ["Hoàn thiện hệ thống thể chế về giá; về thúc đẩy cạnh tranh.", "Hoàn thiện hệ thống thể chế về giá; về chất lượng hàng hoá, dịch vụ.", "Hoàn thiện hệ thống thể chế về giá; về thúc đẩy cạnh tranh; về chất lượng hàng hoá, dịch vụ.", "Hoàn thiện hệ thống thể chế về thúc đẩy cạnh tranh; về chất lượng hàng hoá, dịch vụ."], "ans": 2}, {"id": 79, "part": 1, "orig": 84, "q": "Chọn đáp án đúng: Các nước chậm phát triển hiện nay có thể thực hiện công nghiệp hoá bằng con đường nào sau đây?", "opts": ["Tiếp nhận chuyển giao hoàn toàn công nghệ hiện đại từ các nước phát triển.", "Tập trung phát triển nông nghiệp thuần tuý, không chú trọng công nghiệp và công nghệ.", "Thông qua tự nghiên cứu, chế tạo để phát triển công nghệ từ trình độ thấp tới trình độ cao.", "Xây dựng chiến lược phát triển khoa học công nghệ nhiều tầng, kết hợp cả công nghệ truyền thống với công nghệ hiện đại"], "ans": 3}, {"id": 80, "part": 1, "orig": 85, "q": "Mục tiêu cơ bản của hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là?", "opts": ["Thúc đẩy tăng trưởng xuất khẩu và thu hút đầu tư nước ngoài", "Đảm bảo vai trò chủ đạo của kinh tế nhà nước", "Thúc đẩy phát triển khu vực kinh tế tư nhân", "Phát triển kinh tế nhanh, hiệu quả, bền vững, hội nhập quốc tế thành công và giữ vững định hướng xã hội chủ nghĩa."], "ans": 3}, {"id": 81, "part": 1, "orig": 88, "q": "Chọn đáp án đúng: Phạm trù: “Kinh tế thị trường định hướng xã hội chủ nghĩa” lần đầu tiên được Đảng Cộng sản Việt Nam nêu ra tại Đại hội lần thứ mấy?", "opts": ["Đại hội Đảng toàn quốc lần thứ XIII (2021)", "Đại hội Đảng toàn quốc lần thứ IX (2001)", "Đại hội Đảng toàn quốc lần thứ XI (2011)", "Đại hội Đảng toàn quốc lần thứ VII (1991)"], "ans": 1}, {"id": 82, "part": 1, "orig": 89, "q": "Vai trò chủ yếu của tư bản thương nghiệp trong nền kinh tế thị trường là:", "opts": ["Giảm giá cả hàng hóa", "Tăng hiệu quả chu chuyển tư bản", "Làm giảm cầu hàng hóa", "Thúc đẩy tiến bộ khoa học kỹ thuật"], "ans": 1}, {"id": 83, "part": 1, "orig": 90, "q": "Đâu là một trong những thành công nổi bật của công nghiệp hóa, hiện đại hóa ở Việt Nam?", "opts": ["Nông nghiệp lạc hậu", "Chuyển dịch cơ cấu kinh tế theo hướng công nghiệp, dịch vụ, tăng trưởng kinh tế cao", "Giảm vai trò của kinh tế thị trường", "Gia tăng bao cấp"], "ans": 1}, {"id": 84, "part": 1, "orig": 91, "q": "Một thách thức lớn về nguồn nhân lực khi công nghiệp hóa, hiện đại hóa là?", "opts": ["Thừa lao động", "Thiếu hụt lao động chất lượng cao và cơ cấu lao động chưa phù hợp", "Dân số già hóa", "Lao động giá rẻ"], "ans": 1}, {"id": 85, "part": 1, "orig": 92, "q": "Chủ trương trong quan hệ quốc tế của Việt Nam là:", "opts": ["Việt Nam sẵn sàng là bạn, là đối tác tin cậy của các nước trong cộng đồng quốc tế", "Việt Nam muốn là bạn, là đối tác của các nước trong cộng đồng quốc tế", "Việt Nam sẵn sàng là bạn của các nước trong cộng đồng quốc tế", "Việt Nam sẵn sàng là bạn tin cậy của các nước trong cộng đồng quốc tế"], "ans": 0}, {"id": 86, "part": 1, "orig": 93, "q": "Sự hình thành lợi nhuận bình quân và giá cả sản xuất là kết quả của?", "opts": ["Cạnh tranh trong nội bộ ngành", "Quy luật cung cầu", "Độc quyền sản xuất", "Cạnh tranh giữa các ngành"], "ans": 3}, {"id": 87, "part": 1, "orig": 94, "q": "Những lý luận nền tảng về kinh tế thị trường được xây dựng bởi:", "opts": ["Chủ nghĩa trọng thương", "Kinh tế chính trị Mác - Lê nin", "Chủ nghĩa trọng nông", "Kinh tế chính trị tư sản cổ điển Anh"], "ans": 3}, {"id": 88, "part": 1, "orig": 95, "q": "Đối tượng nghiên cứu của Kinh tế chính trị Mác – Lênin là:", "opts": ["Giá cả và tiền tệ", "Hoạt động doanh nghiệp", "Quy luật cung – cầu trong thị trường", "Quan hệ xã hội của sản xuất và trao đổi"], "ans": 3}, {"id": 89, "part": 1, "orig": 96, "q": "Giá trị quyền sử dụng đất phụ thuộc chủ yếu vào?", "opts": ["Quy định của nhà nước", "Mục đích sử dụng đất", "Độ màu mỡ của đất", "Vị trí của đất đai"], "ans": 3}, {"id": 90, "part": 1, "orig": 98, "q": "Tư bản lưu động chuyển giá trị của nó thế nào?", "opts": ["Không chuyển vào sản phẩm", "Chuyển từng phần vào giá trị sản phẩm theo mức độ hao mòn", "Chuyển toàn bộ vào sản phẩm trong một chu kỳ sản xuất", "Biến đổi liên tục"], "ans": 2}, {"id": 91, "part": 1, "orig": 99, "q": "Nhà nước tư sản đảm nhận đầu tư vào ngành nào?", "opts": ["Đầu tư nhỏ, thu hồi vốn nhanh, lợi nhuận cao", "Đầu tư lớn, thu hồi vốn chậm, lợi nhuận thấp", "Đầu tư lớn, thu hồi vốn chậm, lợi nhuận cao", "Đầu tư lớn, thu hồi vốn nhanh, lợi nhuận ít"], "ans": 1}, {"id": 92, "part": 1, "orig": 100, "q": "Giá cả sản xuất bằng?", "opts": ["Giá bán trên thị trường", "Chi phí nguyên vật liệu", "Giá trị hàng hóa cộng với lợi nhuận bình quân", "Chi phí sản xuất cộng với lợi nhuận bình quân"], "ans": 3}, {"id": 93, "part": 1, "orig": 101, "q": "Căn cứ vào tính chất và cơ chế vận hành, thị trường phân thành:", "opts": ["Thị trường tư liệu sản xuất, thị trường tư liệu tiêu dùng", "Thị trường tự do, thị trường có điều tiết, thị trường cạnh tranh hoàn hảo, thị trường cạnh tranh không hoàn hảo", "Thị trường theo các loại hàng hóa, dịch vụ khác nhau", "Thị trường trong nước, thị trường thế giới"], "ans": 1}, {"id": 94, "part": 2, "orig": 1, "q": "Chọn đáp án sai về nội dung: “Sẵn sàng thích ứng với tác động của bối cảnh cuộc Cách mạng công nghiệp lần thứ tư”?", "opts": ["Nắm bắt và đẩy mạnh việc ứng dụng những thành tựu của cách mạng công nghiệp lần thứ tư.", "Hoàn thiện thể chế, xây dựng nền kinh tế dựa trên nền tảng đổi mới, sáng tạo.", "Cho phép ứng dụng những thành tựu khoa học - công nghệ mới, hiện đại vào các ngành, các vùng và các lĩnh vực của nền kinh tế.", "Chuẩn bị các điều kiện cần thiết để ứng phó với những tác động tiêu cực của Cách mạng công nghiệp lần thứ tư."], "ans": 2}, {"id": 95, "part": 2, "orig": 2, "q": "Mâu thuẫn cơ bản của sản xuất hàng hóa là mâu thuẫn giữa?", "opts": ["Sản xuất và tiêu dùng", "Cung và cầu", "Lao động cụ thể và lao động trừu tượng", "Lao động giản đơn và lao động phức tạp"], "ans": 2}, {"id": 96, "part": 2, "orig": 3, "q": "Hình thức đầu tiên của tổ chức độc quyền là:", "opts": ["Xanh-đi-ca", "Các-ten", "Công-xoóc-xi-om", "Tờ-rớt"], "ans": 1}, {"id": 97, "part": 2, "orig": 4, "q": "Sự phân chia lãnh thổ giữa các cường quốc tư bản độc quyền nhằm:", "opts": ["Để giành giật thị trường, nguồn nguyên liệu, nơi đầu tư", "Để hợp tác kinh tế", "Để bảo vệ môi trường", "Để tránh chiến tranh"], "ans": 0}, {"id": 98, "part": 2, "orig": 5, "q": "Hàng hóa có hai thuộc tính là?", "opts": ["Giá trị sử dụng và giá trị", "Giá trị và giá cả", "Giá cả và giá trị trao đổi", "Giá cả và công dụng"], "ans": 0}, {"id": 99, "part": 2, "orig": 6, "q": "Chọn đáp án sai về vai trò của cách mạng công nghiệp lần thứ nhất đối với sự phát triển của Chủ nghĩa tư bản?", "opts": ["Củng cố, hoàn thiện quan hệ sản xuất tư bản chủ nghĩa.", "Quyết định sự thống trị của chủ nghĩa tư bản.", "Chuyển biến từ sản xuất nhỏ, thủ công, phân tán lên sản xuất lớn, tập trung, hiện đại.", "Nâng cao năng suất lao động xã hội."], "ans": 1}, {"id": 100, "part": 2, "orig": 7, "q": "Nền kinh tế hàng hóa hình thành và phát triển khi có các điều kiện nào?", "opts": ["Phân công lao động xã hội và chế độ công hữu về tư liệu sản xuất", "Phân công lao động cá biệt và chế độ tư hữu về tư liệu sản xuất", "Phân công lao động xã hội và sự tách biệt về kinh tế giữa các chủ thể sản xuất", "Phân công lao động và hệ thống thể chế kinh tế"], "ans": 2}, {"id": 101, "part": 2, "orig": 8, "q": "Đường lối công nghiệp hóa ở nước ta lần đầu tiên được đề ra ở Đại hội nào của Đảng?", "opts": ["Đại hội III", "Đại hội VI", "Đại hội IV", "Đại hội V"], "ans": 0}, {"id": 102, "part": 2, "orig": 9, "q": "Hai điều kiện để sức lao động trở thành hàng hóa:", "opts": ["Có kỹ năng và kinh nghiệm", "Người lao động tự do và không sở hữu tư liệu sản xuất", "Có bằng cấp và sức khỏe", "Có giấy phép và hợp đồng"], "ans": 1}, {"id": 103, "part": 2, "orig": 10, "q": "Ý nào sau đây không đúng?", "opts": ["Lượng giá trị hàng hóa = hao phí lao động quá khứ + hao phí lao động mới kết tinh thêm", "Lượng giá trị hàng hóa = c+v+m", "Lượng giá trị hàng hóa = chi phí sản xuất + giá trị thặng dư", "Lượng giá trị hàng hóa = chi phí sản xuất + lợi nhuận"], "ans": 3}, {"id": 104, "part": 2, "orig": 11, "q": "Giá trị của hàng hóa là?", "opts": ["Sự khan hiếm của hàng hóa trên thị trường", "Hao phí lao động xã hội của người sản xuất hàng hóa kết tinh trong hàng hóa", "Công dụng của hàng hóa có thể thỏa mãn nhu cầu nào đó của con người", "Giá cả hàng hóa"], "ans": 1}, {"id": 105, "part": 2, "orig": 12, "q": "Khi cường độ lao động tăng lên, tổng lượng giá trị tạo ra trong một đơn vị thời gian sẽ?", "opts": ["Không thay đổi", "Giảm xuống", "Không thể xác định", "Tăng lên"], "ans": 3}, {"id": 106, "part": 2, "orig": 13, "q": "Học thuyết Kinh tế chính trị tư sản cổ điển Anh được mở đầu bằng các quan điểm lý luận của ai?", "opts": ["David Ricardo", "Thomas Mun", "Adam Smith", "William Petty"], "ans": 3}, {"id": 107, "part": 2, "orig": 14, "q": "Tỷ suất giá trị thặng dư (m’) cho ta biết điều gì?", "opts": ["Tính toán chi phí sản xuất", "Xác định giá bán sản phẩm", "Đo lường trình độ bóc lột sức lao động", "Cho biết tổng lợi nhuận"], "ans": 2}, {"id": 108, "part": 2, "orig": 15, "q": "Chọn đáp án đúng nhất về vai trò của cách mạng công nghiệp đối với thúc đẩy đổi mới phương thức quản trị phát triển của doanh nghiệp:", "opts": ["Các doanh nghiệp cần phải xây dựng chiến lược kinh doanh từ nguồn lực công nghệ, trí tuệ, đổi mới, sáng tạo.", "Các doanh nghiệp cần phải xây dựng chiến lược kinh doanh xuất phát từ nguồn lực, trong đó, nguồn lực chủ yếu là công nghệ, trí tuệ, đổi mới, sáng tạo.", "Các doanh nghiệp cần phải xây dựng chiến lược trong đó, nguồn lực chủ yếu là công nghệ, trí tuệ, đổi mới, sáng tạo.", "Các doanh nghiệp cần phải xuất phát từ nguồn lực, trong đó, nguồn lực chủ yếu là công nghệ, trí tuệ, đổi mới, sáng tạo."], "ans": 1}, {"id": 109, "part": 2, "orig": 16, "q": "Thuật ngữ \"kinh tế chính trị\" xuất hiện lần đầu vào năm nào?", "opts": ["1715", "1815", "1615", "1515"], "ans": 2}, {"id": 110, "part": 2, "orig": 17, "q": "Tờ-tớt là hình thức tổ chức độc quyền có đặc điểm:", "opts": ["Tự nguyện", "Không chính thức", "Sáp nhập doanh nghiệp, mất tư cách pháp nhân riêng", "Mềm dẻo"], "ans": 2}, {"id": 111, "part": 2, "orig": 18, "q": "Hàng hóa sức lao động có giá trị và giá trị sử dụng đặc biệt vì?", "opts": ["Gắn với lao động trí óc", "Là tài sản vô hình", "Có thể tạo ra giá trị mới lớn hơn bản thân nó", "Không có giá cả"], "ans": 2}, {"id": 112, "part": 2, "orig": 19, "q": "Lao động trừu tượng là gì?", "opts": ["Sự hao phí sức lao động trong sản xuất công nghiệp", "Sự hao phí sức lao động nói chung của người sản xuất hàng hóa", "Lao động tạo ra giá trị sử dụng", "Sự hao phí sức lao động trong sản xuất nông nghiệp"], "ans": 1}, {"id": 113, "part": 2, "orig": 20, "q": "Giá cả độc quyền là giá cả:", "opts": ["Luôn bằng giá trị", "Luôn thấp hơn giá trị", "Luôn cao hơn giá trị", "Được hình thành do độc quyền và thường cao hơn giá trị"], "ans": 3}, {"id": 114, "part": 2, "orig": 21, "q": "Giá trị thặng dư siêu ngạch là?", "opts": ["Giá trị thặng dư thu được nhờ tăng năng suất lao động xã hội", "Giá trị thặng dư thu được nhờ tăng giá bán", "Giá trị thặng dư thu được nhờ kéo dài ngày lao động", "Phần giá trị thặng dư dôi ra ngoài giá trị thặng dư bình quân, do áp dụng kỹ thuật tiên tiến nhất"], "ans": 3}, {"id": 115, "part": 2, "orig": 22, "q": "Ngày lao động là 8h, m' = 100%, nhà tư bản tăng ngày lao động lên 1h và giá trị sức lao động giảm 25%. Vậy tỷ suất giá trị thặng dư mới là bao nhiêu?", "opts": ["200%", "250%", "300%", "150%"], "ans": 0}, {"id": 116, "part": 2, "orig": 23, "q": "Việc giảm thời gian lao động tất yếu bằng cách tăng năng suất lao động xã hội sẽ làm tăng loại giá trị thặng dư nào?", "opts": ["Giá trị thặng dư siêu ngạch", "Giá trị thặng dư tuyệt đối", "Giá trị thặng dư bình quân", "Giá trị thặng dư tương đối"], "ans": 3}, {"id": 117, "part": 2, "orig": 24, "q": "Chọn đáp án đúng về vai trò của cách mạng công nghiệp đối với thúc đẩy đổi mới phương thức quản trị phát triển của chính phủ:", "opts": ["Việc quản lý quá trình sản xuất của các doanh nghiệp trở lên dễ dàng hơn thông qua ứng dụng các công nghệ như internet.", "Phương thức quản trị, điều hành của chính phủ cũng có sự thay đổi nhanh chóng để thích ứng với sự phát triển của công nghệ mới, hình thành hệ thống tin học hóa trong quản lý và “chính phủ điện tử”.", "Tạo cơ hội cho các nước phát triển nhiều ngành kinh tế và những ngành mới thông qua ứng dụng những thành tựu về công nghệ thông tin.", "Chuyển biến từ sản xuất nhỏ, thủ công, phân tán lên sản xuất lớn, tập trung, hiện đại."], "ans": 1}, {"id": 118, "part": 2, "orig": 25, "q": "Chủ nghĩa trọng nông cho rằng lĩnh vực nào tạo ra giá trị mới?", "opts": ["Công nghiệp", "Tài chính", "Thương nghiệp", "Nông nghiệp"], "ans": 3}, {"id": 119, "part": 2, "orig": 27, "q": "Giá trị thặng dư được tạo ra từ quá trình nào?", "opts": ["Phân phối tài sản", "Sản xuất sử dụng hàng hóa sức lao động", "Thương mại quốc tế", "Lưu thông hàng hóa"], "ans": 1}, {"id": 120, "part": 2, "orig": 28, "q": "Trong KTTTĐH XHCN ở Việt Nam, vai trò chủ đạo của kinh tế nhà nước thể hiện rõ nhất thông qua việc nào sau đây?", "opts": ["Khu vực kinh tế nhà nước đảm bảo các cân đối lớn, chi phối các lĩnh vực then chốt, và thúc đẩy phát triển hệ thống an sinh xã hội.", "Các doanh nghiệp nhà nước đóng góp nhiều nhất cho ngân sách nhà nước", "Khu vực kinh tế nhà nước kiểm soát hoàn toàn lĩnh vực ngân hàng và tài chính.", "Kinh tế nhà nước chiếm tỷ trọng lớn nhất trong GDP."], "ans": 0}, {"id": 121, "part": 2, "orig": 29, "q": "Đâu là động lực của công nghiệp hoá, hiện đại hoá?", "opts": ["Khoa học - công nghệ", "Con người", "Mở rộng quan hệ kinh tế quốc tế", "Hiệu quả kinh tế - xã hội"], "ans": 1}, {"id": 122, "part": 2, "orig": 30, "q": "Lợi nhuận độc quyền là lợi nhuận thu được?", "opts": ["Do cạnh tranh tự do", "Từ hoạt động xuất khẩu", "Cao hơn lợi nhuận bình quân do vị thế độc quyền", "Chỉ từ sản xuất nông nghiệp"], "ans": 2}, {"id": 123, "part": 2, "orig": 31, "q": "Lượng giá trị của hàng hóa được đo bằng?", "opts": ["Thời gian lao động cá biệt", "Thời gian lao động của người làm việc hiệu quả nhất", "Tổng thời gian lao động", "Thời gian lao động xã hội cần thiết"], "ans": 3}, {"id": 124, "part": 2, "orig": 32, "q": "Nhân tố nào là cơ bản, lâu dài để tăng sản phẩm và hiệu quả kinh tế cho xã hội?", "opts": ["Tăng sô lượng lao động", "Tăng năng suất lao động", "Tăng cường độ lao động", "Tăng thời gian lao động"], "ans": 1}, {"id": 125, "part": 2, "orig": 33, "q": "Độc quyền tư bản chủ nghĩa là:", "opts": ["Kinh tế nông nghiệp là chủ yếu", "Giai đoạn tư bản tập trung cao độ, hình thành các tổ chức độc quyền chi phối kinh tế", "Kinh tế nhà nước quản lý toàn phần", "Kinh tế tự do cạnh tranh hoàn toàn"], "ans": 1}, {"id": 126, "part": 2, "orig": 34, "q": "Trọng tâm nghiên cứu của Chủ nghĩa trọng thương là lĩnh vực nào?", "opts": ["Nông nghiệp", "Tài chính", "Công nghiệp", "Lưu thông – thương nghiệp"], "ans": 3}, {"id": 127, "part": 2, "orig": 35, "q": "Tính 'định hướng xã hội chủ nghĩa' của Kinh tế thị trường ở Việt Nam được bảo đảm bằng yếu tố nào là chủ yếu?", "opts": ["Mọi thành phần kinh tế đều được khuyến khích phát triển.", "Sự ưu tiên tuyệt đối cho khu vực kinh tế tập thể.", "Tỷ trọng GDP của khu vực kinh tế nhà nước luôn phải đạt trên 50%", "Sự lãnh đạo của Đảng Cộng sản Việt Nam và vai trò quản lý, điều tiết của Nhà nước xã hội chủ nghĩa."], "ans": 3}, {"id": 128, "part": 2, "orig": 36, "q": "Chọn đáp án đúng nhất: Lý do khách quan Việt Nam phải thực hiện công nghiệp hoá, hiện đại hoá:", "opts": ["Lý luận và thực tiễn cho thấy, công nghiệp hoá là quy luật phổ biến của sự phát triển lực lượng sản xuất xã hội", "Công nghiệp hoá là quy luật của sự phát triển lực lượng sản xuất xã hội mà mọi quốc gia đều trải qua dù ở các quốc gia phát triển sớm hay các quốc gia đi sau", "Lý luận và thực tiễn cho thấy, công nghiệp hoá là quy luật mà mọi quốc gia đều trải qua dù ở các quốc gia phát triển sớm hay các quốc gia đi sau", "Lý luận và thực tiễn cho thấy, công nghiệp hoá là quy luật phổ biến của sự phát triển lực lượng sản xuất xã hội mà mọi quốc gia đều trải qua dù ở các quốc gia phát triển sớm hay các quốc gia đi sau"], "ans": 3}, {"id": 129, "part": 2, "orig": 37, "q": "Chọn đáp án sai về vai trò của cách mạng công nghiệp đối với thúc đẩy lực lượng sản xuất:", "opts": ["Việc quản lý quá trình sản xuất của các doanh nghiệp trở lên dễ dàng hơn thông qua ứng dụng các công nghệ như internet.", "Về đối tượng lao động, đưa sản xuất của con người vượt quá giới hạn về tài nguyên thiên nhiên cũng như sự phụ thuộc của sản xuất và nguồn năng lượng truyền thống.", "Về tư liệu lao động, máy móc ra đời thay thế cho lao động thủ công.", "Về người lao động, tạo điều kiện thúc đẩy phát triển nguồn nhân lực."], "ans": 0}, {"id": 130, "part": 2, "orig": 38, "q": "Tính 'phát triển bền vững' trong KTTTĐH XHCN ở Việt Nam được hiểu là sự kết hợp hài hòa của các trụ cột nào?", "opts": ["Tăng cường hợp tác quốc tế, mở rộng thị trường xuất khẩu và thu hút đầu tư nước ngoài", "Tăng trưởng kinh tế và đảm bảo an ninh quốc phòng", "Ưu tiên phát triển công nghiệp nặng và dịch vụ.", "Kinh tế tăng trưởng ổn định, xã hội công bằng và môi trường được bảo vệ."], "ans": 3}, {"id": 131, "part": 2, "orig": 39, "q": "Tái sản xuất giản đơn là gì?", "opts": ["Toàn bộ giá trị thặng dư được tích lũy", "Một phần giá trị thặng dư được tiêu dùng, một phần tích lũy", "Tái sản xuất với quy mô không thay đổi, giá trị thặng dư sử dụng hết cho tiêu dùng", "Toàn bộ giá trị thặng dư được tiêu dùng cho cá nhân nhà tư bản"], "ans": 2}, {"id": 132, "part": 2, "orig": 40, "q": "Hàng hóa có hai thuộc tính do lao động của người sản xuất hàng hóa có tính hai mặt là:", "opts": ["Lao động cụ thể và lao động trừu tượng", "Lao động tư nhân và lao động xã hội", "Lao động giản đơn và lao động phức tạp", "Lao động tay chân và lao động trí óc"], "ans": 0}, {"id": 133, "part": 2, "orig": 41, "q": "Một trong những thách thức của việc xây dựng kinh tế thị trường định hướng XHCN là?", "opts": ["Tăng trưởng kinh tế quá nhanh", "Thiếu tính cạnh tranh", "Xử lý mối quan hệ giữa thị trường và nhà nước, tăng trưởng và công bằng xã hội", "Tình trạng lạm phát cao"], "ans": 2}, {"id": 134, "part": 2, "orig": 43, "q": "Nguồn gốc trực tiếp và chủ yếu của tích luỹ tư bản trong chủ nghĩa tư bản là gì?", "opts": ["Các khoản vay từ ngân hàng và tổ chức tài chính", "Tài sản kế thừa của các nhà tư bản", "Giá trị thặng dư do công nhân tạo ra", "Của cải tiết kiệm từ tiêu dùng cá nhân"], "ans": 2}, {"id": 135, "part": 2, "orig": 44, "q": "Lao động giản đơn là loại lao động nào?", "opts": ["Lao động trong công nghiệp", "Lao động trong nông nghiệp", "Không đòi hỏi quá trình đào tạo một cách có hệ thống, chuyên sâu cũng có thể thao tác được", "Phải trải qua quá trình đào tạo chuyên môn theo các tiêu chuẩn nghề nghiệp khác nhau"], "ans": 2}, {"id": 136, "part": 2, "orig": 45, "q": "Giá trị sử dụng của hàng hóa thể hiện ở?", "opts": ["Tổng cầu của hàng hóa trên thị trường", "Công dụng của hàng hóa có thể thỏa mãn nhu cầu nào đó của con người", "Giá cả của hàng hóa", "Hao phí lao động xã hội của người sản xuất hàng hóa kết tinh trong hàng hóa"], "ans": 1}, {"id": 137, "part": 2, "orig": 46, "q": "Độc quyền xuất hiện trong nền kinh tế thị trường tư bản chủ nghĩa vào khoảng:", "opts": ["Giữa thế kỷ 20", "Cuối thế kỷ 19 – đầu thế kỷ 20", "Thế kỷ 16", "Đầu thế kỷ 18"], "ans": 1}, {"id": 138, "part": 2, "orig": 47, "q": "Chọn đáp án sai trong số các đáp án về thực hiện các nhiệm vụ để chuyển đổi nền sản xuất – xã hội lạc hậu sang nền sản xuất – xã hội hiện đại:", "opts": ["Đẩy mạnh ứng dụng những thành tựu của khoa học - công nghệ mới, hiện đại.", "Công nghiệp hoá, hiện đại hoá gắn với phát triển kinh tế tri thức.", "Từng bước hoàn thiện quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất.", "Chuyển dịch cơ cấu kinh tế theo hướng hiện đại, hợp lý và hiệu quả."], "ans": 2}, {"id": 139, "part": 2, "orig": 48, "q": "Xuất khẩu tư bản trở thành tất yếu vào cuối thể kỷ XIX đầu thế kỷ XX nhằm mục đích:", "opts": ["Giúp các nước nghèo phát triển", "Nâng cao trình độ khoa học", "Tăng cường giao lưu văn hóa", "Giải quyết vấn đề thừa tư bản và tìm kiếm lợi nhuận siêu ngạch"], "ans": 3}, {"id": 140, "part": 2, "orig": 50, "q": "Chọn đáp án sai về đặc điểm của công nghiệp hoá, hiện đại hoá ở Việt Nam?", "opts": ["Công nghiệp hoá, hiện đại hoá theo định hướng xã hội chủ nghĩa, thực hiện mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh.", "Đẩy mạnh ứng dụng những thành tựu của khoa học – công nghệ mới, hiện đại.", "Công nghiệp hoá, hiện đại hoá trong điều kiện nền kinh tế thị trường định hướng xã hội chủ nghĩa.", "Công nghiệp hoá, hiện đại hoá gắn với phát triển kinh tế tri thức."], "ans": 1}, {"id": 141, "part": 2, "orig": 51, "q": "Đáp án nào là định nghĩa đúng về nền kinh tế tri thức?", "opts": ["Nền kinh tế tri thức là nền kinh tế trong đó sự sản sinh ra, phổ cập và sử dụng tri thức giữ vai trò quyết định nhất đối với sự phát triển kinh tế, tạo ra của cải, nâng cao chất lượng cuộc sống.", "Nền kinh tế tri thức là nền kinh tế trong đó tri thức giữ vai trò quyết định nhất đối với sự phát triển kinh tế, tạo ra của cải, nâng cao chất lượng cuộc sống.", "Nền kinh tế tri thức là nền kinh tế trong đó sự phổ cập và sử dụng tri thức giữ vai trò quyết định nhất đối với sự phát triển kinh tế, tạo ra của cải, nâng cao chất lượng cuộc sống.", "Nền kinh tế tri thức là nền kinh tế trong đó sự sản sinh và sử dụng tri thức giữ vai trò quyết định đối với sự phát triển kinh tế, tạo ra của cải, nâng cao chất lượng cuộc sống."], "ans": 0}, {"id": 142, "part": 2, "orig": 52, "q": "Yếu tố nào là mục tiêu lâu dài để phân biệt nền kinh tế Việt Nam với kinh tế thị trường tư bản chủ nghĩa?", "opts": ["Tốc độ tăng trưởng GDP hàng năm", "Mục tiêu hướng tới: 'Dân giàu, nước mạnh, dân chủ, công bằng, văn minh'.", "Tốc độ tăng trường của xuất khẩu hàng năm", "Số lượng các doanh nghiệp tư nhân hoạt động trên thị trường."], "ans": 1}, {"id": 143, "part": 2, "orig": 53, "q": "Tái sản xuất mở rộng là gì?", "opts": ["Toàn bộ giá trị thặng dư được tiêu dùng", "Quy mô sản xuất giảm dần", "Giá trị thặng dư được biến thành tư bản phụ thêm để mở rộng sản xuất", "Sản xuất chỉ đáp ứng nhu cầu cơ bản"], "ans": 2}, {"id": 144, "part": 2, "orig": 54, "q": "Khối lượng giá trị thặng dư (M) được tính bằng công thức?", "opts": ["M = (c+v) x m’", "M = m’ / (c+v)", "M = m’ x C", "M = m’ x V"], "ans": 3}, {"id": 145, "part": 2, "orig": 55, "q": "Hình thức xuất khẩu tư bản chủ yếu hiện nay là gì?", "opts": ["Viện trợ phát triển", "Xuất khẩu lao động", "Xuất khẩu hàng hóa", "Đầu tư trực tiếp nước ngoài"], "ans": 3}, {"id": 146, "part": 2, "orig": 56, "q": "Sự lãnh đạo của Đảng Cộng sản Việt Nam đối với nền kinh tế có tác dụng?", "opts": ["Đảm bảo định hướng XHCN cho sự phát triển kinh tế thị trường", "Đảm bảo an ninh quốc gia và an toàn kinh tế", "Đảm bảo tăng trường kinh tế nhanh", "Bảo vệ độc quyền nhà nước về kinh tế"], "ans": 0}, {"id": 147, "part": 2, "orig": 57, "q": "Giá trị thặng dư tương đối thu được từ?", "opts": ["Giảm chi phí vận chuyển", "Tăng năng suất lao động xã hội", "Tăng giờ làm việc", "Tăng giá bán"], "ans": 2}, {"id": 148, "part": 2, "orig": 58, "q": "Công thức chung của tư bản theo C. Mác là?", "opts": ["H – H – T", "H – T – H", "T – H – T’", "T – H – T"], "ans": 2}, {"id": 149, "part": 2, "orig": 59, "q": "Tư bản tài chính là sự hợp nhất giữa:", "opts": ["Tư bản quốc gia và tư bản nước ngoài", "Tư bản cố định và tư bản lưu động", "Tư bản ngân hàng và tư bản công nghiệp", "Tư bản công nghiệp và tư bản thương nghiệp"], "ans": 2}, {"id": 150, "part": 2, "orig": 60, "q": "Lao động phức tạp là loại lao động nào?", "opts": ["Lao động trong công nghiệp", "Không đòi hỏi quá trình đào tạo một cách có hệ thống, chuyên sâu cũng có thể thao tác được", "Lao động trong nông nghiệp", "Phải trải qua quá trình đào tạo chuyên môn theo các tiêu chuẩn nghề nghiệp khác nhau"], "ans": 3}, {"id": 151, "part": 2, "orig": 61, "q": "Tỷ suất giá trị thặng dư (m’) được tính bằng công thức?", "opts": ["m’ = m/v x 100%", "m’ = c/v x 100%", "m’ = (c+v)/m x 100%", "m’ = m/c x 100%"], "ans": 0}, {"id": 152, "part": 2, "orig": 62, "q": "Tính tất yếu khách quan của việc phát triển kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam được giải thích chủ yếu dựa trên cơ sở nào?", "opts": ["Sự cần thiết phải xóa bỏ hoàn toàn khu vực kinh tế tư nhân để kinh tế nhà nước giữ vai trò tuyệt đối.", "Yêu cầu của hội nhập kinh tế quốc tế và tuân thủ các cam kết thương mại trong hội nhập kinh tế quốc tế", "Kinh nghiệm thành công của các nước xã hội chủ nghĩa khác đã chuyển đổi sang kinh tế thị trường.", "Sự thống nhất giữa tính phổ biến của kinh tế thị trường và các nguyên tắc, mục tiêu cơ bản của chủ nghĩa xã hội."], "ans": 3}, {"id": 153, "part": 2, "orig": 63, "q": "Giá trị hàng hóa được quyết định bởi?", "opts": ["Công dụng của hàng hóa", "Quan hệ cung – cầu về hàng hóa", "Lao động xã hội của người sản xuất hàng hóa", "Quan hệ cạnh tranh trên thị trường háng hóa"], "ans": 2}, {"id": 154, "part": 2, "orig": 64, "q": "Lý do khách quan nào sau đây là quan trọng nhất cho việc áp dụng kinh tế thị trường định hướng xã hội chủ nghĩa tại Việt Nam", "opts": ["Mục tiêu đẩy nhanh tốc độ công nghiệp hóa, hiện đại hóa.", "Nhu cầu đẩy mạnh cải cách và mở cửa kinh tế", "Mục tiêu nâng cao hiệu quả hoạt động của khu vực kinh tế nhà nước", "Xu hướng phát triển khách quan của Việt Nam trong bối cảnh thế giới hiện nay"], "ans": 3}, {"id": 155, "part": 2, "orig": 65, "q": "Đâu là tiêu chuẩn cơ bản để xác định phương án phát triển, lựa chọn dự án đầu tư và công nghệ trong quá trình công nghiệp hoá, hiện đại hoá?", "opts": ["Tăng năng suất lao động", "Hiệu quả kinh tế - xã hội", "Nâng cao đời sống nhân dân.", "Kết hợp kinh tế với an ninh, quốc phòng"], "ans": 1}, {"id": 156, "part": 2, "orig": 66, "q": "Trong thời kỳ quá độ ở nước ta tồn tại nhiều nguyên tắc phân phối vì trong thời kỳ quá độ còn:", "opts": ["Nhiều hình thức sở hữu tư liệu sản xuất", "Nhiều hình thức sở hữu, nhiều thành phần kinh tế", "Nhiều hình thức kinh doanh", "Nhiều thành phần kinh tế"], "ans": 1}, {"id": 157, "part": 2, "orig": 69, "q": "Đặc điểm nổi bật nhất của độc quyền tư bản chủ nghĩa là gì?", "opts": ["Mở rộng quyền sở hữu công nhân đối với tư liệu sản xuất", "Tự do cạnh tranh giữa các doanh nghiệp vừa và nhỏ", "Sản xuất hàng hóa nhỏ lẻ theo đơn đặt hàng", "Tập trung sản xuất và tư bản ở quy mô lớn dẫn đến hình thành các tổ chức độc quyền"], "ans": 3}, {"id": 158, "part": 2, "orig": 70, "q": "Các hình thức sở hữu tư liệu sản xuất hiện nay tại Việt Nam bao gồm:", "opts": ["Sở hữu nhà nước, sở hữu hợp tác, sở hữu tập thể", "Sở hữu toàn dân, sở hữu riêng, sở hữu chung", "Sở hữu nhà nước, sở hữu tư nhân, sở hữu của tổ chức chính trị - xã hội", "Sở hữu toàn dân, sở hữu tư nhân, sở hữu hỗn hợp"], "ans": 3}, {"id": 159, "part": 2, "orig": 71, "q": "Tiền công thực tế là gì?", "opts": ["Là số lượng hàng hoá và dịch vụ mua được bằng tiền công danh nghĩa", "Là giá cả của sức lao động", "Là số tiền trong sổ lương + thưởng + thu nhập khác", "Là tổng số tiền nhận được thực tế trong 1 tháng"], "ans": 0}, {"id": 160, "part": 2, "orig": 73, "q": "Hình thức phân phối thu nhập nào phản ánh định hướng xã hội chủ nghĩa của nền kinh tế thị trường:", "opts": ["Phân phối theo nhu cầu", "Phân phối theo vốn và tài sản", "Phân phối theo lao động và hiệu quả kinh tế, phân phối theo phúc lợi xã hội", "Phân phối lại theo các chính sách của nhà nước"], "ans": 2}, {"id": 161, "part": 2, "orig": 74, "q": "Chọn đáp án đúng: Cho đến nay lịch sử loài người đã và đang trải qua mấy cuộc cách mạng công nghiệp?", "opts": ["4", "3", "1", "2"], "ans": 0}, {"id": 162, "part": 2, "orig": 77, "q": "Khi năng suất lao động xã hội tăng lên, lượng giá trị của một đơn vị hàng hóa sẽ?", "opts": ["Không thay đổi", "Giảm xuống", "Tăng lên", "Tùy thuộc vào năng lực quản lý"], "ans": 1}, {"id": 163, "part": 2, "orig": 78, "q": "Mục tiêu chiến lược của Việt Nam đến giữa thế kỷ XXI là gì?", "opts": ["Trở thành nước phát triển, theo định hướng XHCN", "Trở thành nước phát triển, theo định hướng TBCN", "Trở thành nước phát triển có thu nhập trung bình cao", "Trở thành cường quốc công nghiệp"], "ans": 0}, {"id": 164, "part": 2, "orig": 79, "q": "Chọn đáp án sai về vai trò của cách mạng công nghiệp lần thứ hai đối với sự phát triển của Chủ nghĩa tư bản?", "opts": ["Nâng cao năng suất lao động xã hội.", "Chuyển nền sản xuất cơ khí sang nền sản xuất điện – cơ khí và sang giai đoạn tự động hoá cục bộ trong sản xuất.", "Phân công lao động, chuyên môn hoá sản xuất được ứng dụng rộng dãi trong các doanh nghiệp.", "Chuyển nền sản xuất cơ khí sang nền sản xuất tự động hoá toàn diện các khâu của sản xuất."], "ans": 3}, {"id": 165, "part": 2, "orig": 80, "q": "Trong hình thức độc quyền Các-ten, các doanh nghiệp:", "opts": ["Sáp nhập toàn bộ", "Không có ràng buộc", "Liên kết thỏa thuận về giá cả, thị trường nhưng vẫn độc lập", "Cạnh tranh hoàn toàn"], "ans": 2}, {"id": 166, "part": 2, "orig": 81, "q": "Chọn đáp án đúng về chuẩn bị các điều kiện cần thiết để ứng phó với những tác động tiêu cực của Cách mạng công nghiệp lần thứ tư:", "opts": ["Các ngành kinh tế đựa vào tri thức, dựa vào các thành tựu mới nhất của khoa học – công nghệ ngày càng chiếm đa số.", "Hoàn thiện thể chế, xây dựng nền kinh tế dựa trên nền tảng đổi mới, sáng tạo.", "Công nghiệp hoá, hiện đại hoá gắn với phát triển kinh tế tri thức.", "Đẩy mạnh công nghiệp hoá, hiện đại hoá nông nghiệp, nông thôn"], "ans": 1}, {"id": 167, "part": 2, "orig": 82, "q": "Nước nào tiến hành công nghiệp hóa đầu tiên trên thế giới?", "opts": ["Anh", "Pháp", "Đức", "Mỹ"], "ans": 0}, {"id": 168, "part": 2, "orig": 83, "q": "Chủ trương \"đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước\" được đề ra ở Đại hội nào của Đảng ta?", "opts": ["Đại hội IX", "Đại hội VIII", "Đại hội VI", "Đại hội VII"], "ans": 1}, {"id": 169, "part": 2, "orig": 84, "q": "Nền kinh tế thị trường định hướng xã hội chủ nghĩa là mô hình tổng quát của?", "opts": ["Chủ nghĩa xã hội", "Giai đoạn kinh tế tự cung tự cấp", "Thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam", "Chủ nghĩa tư bản hiện đại"], "ans": 2}, {"id": 170, "part": 2, "orig": 85, "q": "Tính chất \"định hướng xã hội chủ nghĩa\" của kinh tế thị trường Việt Nam thể hiện qua việc?", "opts": ["Xóa bỏ tư hữu về tư liệu sản xuất", "Từ bỏ các quy luật kinh tế thị trường", "Thực hiện mục tiêu dân giàu, nước mạnh, dân chủ, công bằng, văn minh", "Thực hiện chính sách kinh tế kế hoạch hóa tập trung"], "ans": 2}, {"id": 171, "part": 2, "orig": 86, "q": "Công cụ điều tiết chủ yếu của nhà nước đối với nền kinh tế thị trường định hướng xã hội chủ nghĩa là?", "opts": ["Chính sách phúc lợi xã hội", "Luật pháp, chiến lược, quy hoạch, kế hoạch, chính sách kinh tế", "Công cụ kế hoạch hóa", "Chính sách tài khóa và chính sách tiền tệ"], "ans": 1}, {"id": 172, "part": 2, "orig": 87, "q": "Tư bản khả biến là phần tư bản dùng để?", "opts": ["Mua máy móc", "Đầu tư bất động sản", "Mua sức lao động", "Chi cho thuế"], "ans": 2}, {"id": 173, "part": 2, "orig": 88, "q": "Chọn ý đúng trong các nhận xét dưới đây về các phạm trù tư bản:", "opts": ["Phạm trù tư bản bất biến rộng hơn phạm trù tư bản cố định", "Tư bản khả biến không thay đổi về lượng trong quá trình sản xuất", "Phạm trù tư bản khả biến rộng hơn phạm trù tư bản lưu động", "Tư bản bất biến luôn thay đổi về lượng trong quá trình sản xuất"], "ans": 0}, {"id": 174, "part": 2, "orig": 89, "q": "Lao động cụ thể phản ánh:", "opts": ["Chính sách lao động – việc làm của nhà nước", "Tính chất xã hội của lao động sản xuất hàng hóa", "Tính chất tư nhân của lao động sản xuất hàng hóa", "Quan hệ cung – cầu trên thị trường lao động"], "ans": 2}, {"id": 175, "part": 2, "orig": 90, "q": "Nguồn gốc chủ yếu của lợi nhuận độc quyền cao trong chủ nghĩa tư bản là gì?", "opts": ["Lợi nhuận do đổi mới công nghệ tạo ra trong nội bộ các tập đoàn độc quyền", "Lợi tức do đầu tư tài chính xuyên biên giới", "Tranh lệch tỷ giá và chi phí đầu vào", "Chiếm đoạt giá trị thặng dư từ các doanh nghiệp tư bản vừa và nhỏ nằm ngoài độc quyền Câu 91: Nguyên nhân trực tiếp dẫn đến hình thành tổ chức độc quyền là do:"], "ans": 2}, {"id": 176, "part": 2, "orig": 92, "q": "Mô hình kinh tế khái quát trong thời kỳ quá độ lên chủ nghĩa xã hội ở nước ta là:", "opts": ["Kinh tế thị trường định hướng xã hội chủ nghĩa", "Kinh tế kế hoạch hóa tập trung", "Kinh tế thị trường tự do", "Kinh tế thị trường xã hội"], "ans": 0}, {"id": 177, "part": 2, "orig": 93, "q": "Nhận xét nào sau đây phản ánh đúng nhất về sản xuất giá trị thặng dư trong chủ nghĩa tư bản ngày nay?", "opts": ["Giá trị thặng dư không còn đóng vai trò trung tâm trong sản xuất hiện đại", "Máy móc hiện đại làm giảm vai trò của lao động sống và khiến giá trị thặng dư giảm dần", "Tỷ suất giá trị thặng dư ngày càng tăng lên nhờ áp dụng công nghệ cao", "Giá trị thặng dư chỉ còn tồn tại trong lĩnh vực sản xuất vật chất"], "ans": 2}, {"id": 178, "part": 2, "orig": 94, "q": "Khi cường độ lao động tăng lên, lượng giá trị của một đơn vị hàng hóa sẽ?", "opts": ["Tăng lên", "Tùy thuộc vào năng suất lao động", "Giảm xuống", "Không thay đổi"], "ans": 3}, {"id": 179, "part": 2, "orig": 95, "q": "Chọn đáp án sai về vai trò của cách mạng công nghiệp đối với việc thúc đẩy quan hệ sản xuất?", "opts": ["Buộc các nước phải điều chỉnh chế độ sở hữu, thực hiện đa dạng hoá các hình thức sở hữu, lấy sở hữu tư nhân làm nòng cốt, phát huy tối đa sức mạnh và ưu thế của sở hữu nhà nước", "Tạo cơ hội cho các nước phát triển nhiều ngành kinh tế và những ngành mới thông qua ứng dụng những thành tựu về công nghệ thông tin", "Việc quản lý quá trình sản xuất của các doanh nghiệp trở lên dễ dàng hơn thông qua ứng dụng các công nghệ như internet", "Giúp cho việc phân phối và tiêu dùng trở nên dễ dàng và nhanh chóng, thay đổi đời sống của con người"], "ans": 0}, {"id": 180, "part": 2, "orig": 96, "q": "Việc phát triển kinh tế gắn với bảo vệ môi trường là một yêu cầu của?", "opts": ["Tăng trưởng kinh tế nóng", "Phát triển ngắn hạn", "Phát triển bền vững", "Tăng trưởng kinh tế theo chiều rộng"], "ans": 2}, {"id": 181, "part": 2, "orig": 97, "q": "Chọn đáp án đúng nhất: Nội dung tạo lập điều kiện để có thể chuyển đổi từ nền sản xuất - xã hội lạc hậu sang nền sản xuất - xã hội tiến bộ:", "opts": ["Các điều kiện chủ yếu cần có như: tư duy phát triển; môi trường quốc tế thuận lợi và trình độ văn minh của xã hội", "Các điều kiện chủ yếu cần có như: thể chế và nguồn lực; môi trường quốc tế thuận lợi, ý thức xây dựng xã hội văn minh của người dân", "Các điều kiện chủ yếu cần có như: tư duy phát triển; thể chế và nguồn lực; môi trường quốc tế thuận lợi và trình độ văn minh của xã hội, ý thức xây dựng xã hội văn minh của người dân", "Các điều kiện chủ yếu cần có như: tư duy phát triển; môi trường quốc tế thuận lợi và trình độ văn minh của xã hội, ý thức xây dựng xã hội văn minh của người dân"], "ans": 2}, {"id": 182, "part": 2, "orig": 98, "q": "Hãy chọn câu trả lời đúng nhất trong các câu dưới đây: Ở nước ta hiện nay tồn tại nhiều hình thức phân phối thu nhập vì:", "opts": ["Do sự khác nhau về trình độ của lực lượng sản xuất", "Còn tồn tại nhiều thành phần kinh tế và hình thức tổ chức sản xuất kinh doanh", "Còn tồn tại nhiều kiểu quan hệ sản xuất khác nhau", "Còn tồn tại nhiều hình thức sở hữu tư liệu sản xuất"], "ans": 3}, {"id": 183, "part": 2, "orig": 99, "q": "Theo C. Mác, sản xuất hàng hóa là?", "opts": ["Sản xuất để tích trữ", "Sản xuất để sử dụng", "Sản xuất để trao đổi, mua bán", "Sản xuất để tiêu dùng cá nhân"], "ans": 2}, {"id": 184, "part": 2, "orig": 100, "q": "Khi tăng năng suất lao động và cường độ lao động sẽ làm cho giá cả hàng hóa:", "opts": ["Tăng lên", "Có thể tăng lên hoặc giảm xuống", "Không thay đổi", "Giảm xuống"], "ans": 1}, {"id": 185, "part": 2, "orig": 101, "q": "Nội dung của hội nhập kinh tế quốc tế ở nước ta là:", "opts": ["thực hiện các hình thức, các mức độ hội nhập kinh tế quốc tế và phát huy nội lực.", "đa phương hoá các quan hệ đối ngoại và thực hiện các hình thức, các mức độ hội nhập kinh tế quốc tế", "chuẩn bị các điều kiện để thực hiện hội nhập hiệu quả, thành công và thực hiện đa phương hoá các quan hệ đối ngoại", "chuẩn bị các điều kiện để thực hiện hội nhập hiệu quả, thành công và thực hiện đa dạng các hình thức, các mức độ hội nhập kinh tế quốc tế."], "ans": 3}, {"id": 186, "part": 3, "orig": 1, "q": "Địa tô chênh lệch I là loại địa tô thu được trên?", "opts": ["Đất đai có độ màu mỡ trung bình và xấu", "Đất đai không có điều kiện sản xuất tốt", "Đất đai có vị trí thuận lợi, gần thị trường tiêu thụ", "Đất đai có độ màu mỡ cao và vị trí thuận lợi hơn"], "ans": 3}, {"id": 187, "part": 3, "orig": 2, "q": "Chọn đáp án sai: Chức năng của sở hữu độc quyền nhà nước:", "opts": ["Mở rộng sản xuất tư bản chủ nghĩa, bảo đảm địa bàn rộng lớn cho sự phát triển của độc quyền.", "Làm chỗ dựa cho điều tiết kinh tế của nhà nước theo các chương trình nhất định.", "Nhà nước nắm giữ những ngành kinh tế trọng yếu để điều tiết, chi phối nền kinh tế.", "Tạo điều kiện thuận lợi cho việc di chuyển tư bản của các tổ chức độc quyền từ các ngành lợi nhuận thấp sang ngành lợi nhuận cao."], "ans": 3}, {"id": 188, "part": 3, "orig": 3, "q": "Theo quy luật lưu thông tiền tệ, lượng tiền giấy được phát hành và đưa vào lưu thông phải căn cứ vào:", "opts": ["Lượng tiền cần thiết cho lưu thông trong một thời kỳ nhất định", "Chính sách tiền lương", "Tổng chi ngân sách nhà nước trong một năm", "Chính sách đầu tư công"], "ans": 0}, {"id": 189, "part": 3, "orig": 6, "q": "Lợi tức là gì?", "opts": ["Lợi nhuận thu được trong cho thuê bất động sản", "Phần giá trị thặng dư mà nhà tư bản đi vay trả cho nhà tư bản cho vay", "Lợi nhuận thu được trong đầu tư sản xuất công nghiệp", "Phần chênh lệch giữa giá mua và giá bán của nhà tư bản thương nghiệp"], "ans": 1}, {"id": 190, "part": 3, "orig": 7, "q": "Chọn đáp án sai về chuẩn bị các điều kiện để thực hiện hội nhập hiệu quả, thành công:", "opts": ["Quá trình hội nhập phải được cân nhắc với lộ trình và cách thức tối ưu.", "Hội nhập kinh tế quốc tế chỉ cần chú trọng đến hợp tác kinh tế song phương, không cần đến đa phương", "Phải có sự chuẩn bị các điều kiện trọng nội bộ nền kinh tế cũng như các môi quan hệ quốc tế thích hợp.", "Hội nhập kinh tế quốc tế là toàn bộ các hoạt động kinh tế đối ngoại của một nước gồm nhiều hình thức như: ngoại thương, đầu tư quốc tế."], "ans": 1}, {"id": 191, "part": 3, "orig": 8, "q": "Nguyên nhân chủ yếu dẫn đến hình thành lợi nhuận độc quyền là gì?", "opts": ["Cạnh tranh gay gắt giữa các doanh nghiệp vừa và nhỏ", "Chính sách thuế ưu đãi của nhà nước", "Địa vị thống trị thị trường của các tổ chức tư bản độc quyền", "Tăng trưởng năng suất lao động trong khu vực công"], "ans": 2}, {"id": 192, "part": 3, "orig": 9, "q": "Khi một ngành có giá cả hàng hóa tăng và cao hơn giá trị sẽ dẫn đến hiện tượng:", "opts": ["Các doanh nghiệp có xu hướng liên kết để tạo ra quyền lực độc quyền", "Các doanh nghiệp giảm chi tiêu cho thay đổi công nghệ", "Các doanh nghiệp ồ ạt rút lui khỏi ngành", "Các doanh nghiệp mới gia nhập vào ngành tăng"], "ans": 3}, {"id": 193, "part": 3, "orig": 10, "q": "Sự thống nhất giữa lợi ích cá nhân và lợi ích xã hội thể hiện rõ nhất qua hoạt động nào của các chủ thể kinh tế?", "opts": ["Doanh nghiệp đầu tư mở rộng sản xuất, nâng cao chất lượng sản phẩm, nộp thuế và tạo việc làm cho người lao động.", "Tạo môi trường đầu tư thuận lợi cho thu hút vốn đầu tư trực tiếp nước ngoài", "Doanh nghiệp nhà nước được Nhà nước bù lỗ để duy trì hoạt động", "Bảo hộ hoạt động kinh doanh của thành phần kinh tế tập thể"], "ans": 0}, {"id": 194, "part": 3, "orig": 11, "q": "Khi giá cả hàng hóa tăng, lượng cung sẽ có xu hướng:", "opts": ["Không thay đổi", "Tăng hoặc giảm tùy thuộc vào loại hàng hóa", "Tăng", "Giảm"], "ans": 2}, {"id": 195, "part": 3, "orig": 12, "q": "Trong tác phẩm “Tư bản” của C. Mác, lý luận nào là cốt lõi?", "opts": ["Cung – cầu", "Cạnh tranh", "Giá trị thặng dư", "Giá trị lao động"], "ans": 2}, {"id": 196, "part": 3, "orig": 13, "q": "Công nghiệp hóa và tập trung sản xuất dẫn đến?", "opts": ["Giảm nhu cầu lao động", "Quy mô sản xuất lớn, cạnh tranh gay gắt, hình thành độc quyền", "Nâng cao chất lượng sản phẩm", "Phân tán sản xuất"], "ans": 1}, {"id": 197, "part": 3, "orig": 14, "q": "Vai trò của cạnh tranh trong nền kinh tế thị trường là:", "opts": ["Phân hóa xã hội", "Đảm bảo giá cả thị trường ổn định", "Thúc đẩy nâng cao hiệu quả sản xuất kinh doanh, phát triển lực lượng sản xuất", "Tạo ra tình trạng khan hiếm hàng hóa, dịch vụ"], "ans": 2}, {"id": 198, "part": 3, "orig": 15, "q": "Theo yêu cầu của Quy luật giá trị, người sản xuất phải:", "opts": ["Tăng giá trị cá biệt luôn lớn hơn hoặc bằng giá trị thị trường của hàng hóa", "Giảm số lượng lao động tri thức, tăng số lượng lao động giản đơn", "Giảm giá trị cá biệt xuống nhỏ hơn hoặc bằng giá trị thị trường của hàng hóa", "Giảm sản lượng nhằm tác động lên tổng cung hàng hóa trên thị trường"], "ans": 2}, {"id": 199, "part": 3, "orig": 16, "q": "Trong bối cảnh cách mạng công nghiệp 4.0, giải pháp hoàn thiện thể chế nào sau đây cần được đặc biệt ưu tiên để thúc đẩy phát triển kinh tế số?", "opts": ["Hoàn thiện thể chế về thị trường khoa học, công nghệ, thông tin và quyền sở hữu trí tuệ.", "Hoàn thiện thể chế về đất đai và bất động sản.", "Hoàn thiện thể chế thị trường về hội nhập kinh tế quốc tế", "Hoàn thiện thể chế về quản lý thuế thu nhập cá nhân."], "ans": 0}, {"id": 200, "part": 3, "orig": 17, "q": "Chọn đáp án đúng: Trong các phương diện của toàn cầu hoá, phương diện nào là trung tâm?", "opts": ["Toàn cầu hoá về kinh tế", "Toàn cầu hoá về chính trị", "Toàn cầu hoá về văn hoá", "Toàn cầu hoá về xã hội"], "ans": 0}, {"id": 201, "part": 3, "orig": 18, "q": "Trong bối cảnh biến đổi khí hậu, việc Nhà nước đánh thuế carbon (carbon tax) đối với các doanh nghiệp gây ô nhiễm là công cụ nhằm giải quyết mâu thuẫn nào sau đây?", "opts": ["Mâu thuẫn giữa lợi ích doanh nghiệp và lợi ích người tiêu dùng.", "Mâu thuẫn giữa lợi ích giữa nông nghiệp và công nghiệp.", "Mâu thuẫn giữa lợi ích ngắn hạn và lợi ích dài hạn của cá nhân.", "Mâu thuẫn giữa lợi ích cá nhân (doanh nghiệp) và lợi ích xã hội (môi trường)."], "ans": 3}, {"id": 202, "part": 3, "orig": 19, "q": "Nội dung “Xây dựng nền kinh tế tự chủ phải trên cơ sở làm chủ công nghệ và chủ động, tích cực hội nhập, đa dạng hóa thị trường, nâng cao khả năng thích ứng của nền kinh tế” được Đảng ta nêu rõ trong văn bản nào dưới đây?", "opts": ["Chiến lược phát triển kinh tế - xã hội 2021 - 2030.", "Chiến lược phát triển kinh tế - xã hội 2001 – 2010.", "Chiến lược phát triển kinh tế - xã hội 2011 – 2020.", "Chiến lược phát triển kinh tế - xã hội 1991 – 2000."], "ans": 0}, {"id": 203, "part": 3, "orig": 20, "q": "Mục đích của xuất khẩu tư bản là?", "opts": ["Bù đắp sự thiếu hụt tư bản ở các nước khác", "Tăng cường hợp tác quốc tế", "Tìm kiếm lợi nhuận độc quyền cao và giải quyết vấn đề thừa tư bản", "Giúp đỡ các nước kém phát triển"], "ans": 2}, {"id": 204, "part": 3, "orig": 21, "q": "Khi hàng hoá bán đúng giá trị thì:", "opts": ["p = 0", "p = m", "p > m", "p < m"], "ans": 1}, {"id": 205, "part": 3, "orig": 22, "q": "Vai trò nào sau đây của nhà nước trong nền kinh tế thị trường là quan trọng nhất?", "opts": ["Cung cấp hàng hóa và dịch vụ công cộng", "Tạo ra lợi nhuận tối đa cho các doanh nghiêp nhà nước", "Điều tiết thị trường, khắc phục các khuyết tật của kinh tế thị trường và đảm bảo công bằng xã hội", "Quán lý giả cả"], "ans": 2}, {"id": 206, "part": 3, "orig": 23, "q": "Chọn đáp án sai về phương hướng nâng cao năng lực cạnh tranh quốc tế của nền kinh tế:", "opts": ["Phải học cách thức kinh doanh trong bối cảnh mới.", "Để đứng vững trong cạnh tranh các doanh nghiệp phải chú trọng tới đầu tư, cái tiến công nghệ để nâng cao khả năng cạnh tranh của mình.", "Nhà nước cần tăng cường hỗ trợ các doanh nghiệp, giúp các doanh nghiệp vượt qua những thách thức của thời kỳ hội nhập.", "Triển khai đầy đủ, nghiêm túc các cam kết hội nhập kinh tế quốc tế, đặc biệt là cắt giảm thuế quan, mở cửa dịch vụ, đầu tư."], "ans": 2}, {"id": 207, "part": 3, "orig": 24, "q": "Mục tiêu cơ bản của người sản xuất trong nền kinh tế thị trường là?", "opts": ["Tối đa hóa lợi nhuận", "Tối đa hóa tỷ suất lợi nhuận", "Tăng khả năng cạnh tranh", "Tối đa hóa doanh thu"], "ans": 0}, {"id": 208, "part": 3, "orig": 25, "q": "Trong giai đoạn độc quyền, nhà nước tư sản có vai trò?", "opts": ["Phục vụ lợi ích của giai cấp tư sản độc quyền", "Trung lập", "Chỉ bảo vệ người lao động", "Không can thiệp vào kinh tế"], "ans": 0}, {"id": 209, "part": 3, "orig": 26, "q": "Kết quả của cạnh tranh nội bộ ngành là gì?", "opts": ["Kìm hãm sự phát triển của khoa học công nghệ", "Hình thành các tổ chức độc quyền", "Hình thành giá trị thị trường của từng loại hàng hóa", "Thiết lập mặt bằng giá cả thị trường cao hơn"], "ans": 2}, {"id": 210, "part": 3, "orig": 27, "q": "Yếu tố nào sau đây đóng vai trò quyết định trong sự phát triển kinh tế và tạo ra các sản phẩm, dịch vụ để đáp ứng nhu cầu xã hội, từ đó tác động trực tiếp đến lợi ích kinh tế?", "opts": ["Lực lượng sản xuất", "Quan hệ sản xuất", "Chính sách phân phối thu nhập của nhà nước", "Hội nhập kinh tế quốc tế"], "ans": 0}, {"id": 211, "part": 3, "orig": 28, "q": "Tư bản giả là gì?", "opts": ["Tư bản được sử dụng trong hoạt động kinh doanh phi sản xuất", "Các loại chứng khoán (cổ phiếu, trái phiếu, … )", "Tư bản không có giá trị thật", "Tư bản được tạo ra từ lừa đảo"], "ans": 1}, {"id": 212, "part": 3, "orig": 29, "q": "Nguyên nhân tồn tại địa tô tuyệt đối là do?", "opts": ["Chính sách bảo hộ sản xuất nông nghiệp", "Độc quyền sở hữu ruộng đất", "Đất đai khan hiếm", "Nhu cầu lương thực tăng cao"], "ans": 1}, {"id": 213, "part": 3, "orig": 30, "q": "Độc quyền nhà nước trong chủ nghĩa tư bản ra đời là sự kết hợp?", "opts": ["Lợi ích của nhà nước và nhân dân", "Các quy luật khách quan và ý chí chủ quan", "Lợi ích của công nhân và nhà tư bản", "Lợi ích của toàn xã hội"], "ans": 1}, {"id": 214, "part": 3, "orig": 31, "q": "Vai trò cơ bản của các chủ thể trung gian trong thị trường là?", "opts": ["Môi giới trên thị trường tài chính", "Làm cầu nối xúc tiến đầu tư trực tiếp nước ngoài", "Thực hiện chuyển giao công nghệ", "Làm cầu nối giữa các chủ thể sản xuất, tiêu dùng hàng hóa - dịch vụ trên thị trường"], "ans": 3}, {"id": 215, "part": 3, "orig": 32, "q": "Chọn đáp án đúng nhất: Hội nhập kinh tế quốc tế là gì?", "opts": ["Là quá trình quốc gia đó tham gia vào các tổ chức kinh tế của khu vực và thế giới.", "Là quá trình quốc gia đó tham gia vào các hoạt động chính trị tại các diễn đàn thế giới.", "Là quá trình mở cửa nền kinh tế với thế giới.", "Là quá trình quốc gia đó thực hiện gắn kết nền kinh tế của mình với nền kinh tế thế giới dựa trên sự chia sẻ lợi ích, đồng thời tuân thủ các chuẩn mực quốc tế chung"], "ans": 3}, {"id": 216, "part": 3, "orig": 33, "q": "Những yếu tố dưới đây, yếu tố nào không thuộc tư bản cố định?", "opts": ["Nguyên vật liệu, điện, nước dùng cho sản xuất", "Nhà xưởng", "Thiết bị, máy móc", "Các phương tiện vận tải"], "ans": 0}, {"id": 217, "part": 3, "orig": 34, "q": "Yếu tố quyết định nhất đến giá cả hàng hóa là:", "opts": ["Sự thay đổi giá trị tiền tệ", "Giá trị sử dụng của hàng hóa", "Giá trị của hàng hóa", "Quan hệ cung - cầu về hàng hóa"], "ans": 2}, {"id": 218, "part": 3, "orig": 35, "q": "Cạnh tranh trong nền kinh tế thị trường là gì?", "opts": ["Một tổ chức kinh tế có thể kiểm soát giá cả và sản lượng của một loại hàng hóa", "Việc sát nhập – hợp nhất giữa các doanh nghiệp", "Sự ganh đua giữa các chủ thể kinh tế nhằm thu được lợi ích tối đa", "Sự kiểm soát của nhà nước đối với hoạt động sản xuất kinh doanh"], "ans": 2}, {"id": 219, "part": 3, "orig": 36, "q": "Việc mở rộng và tăng cường vai trò của các tổ chức xã hội - nghề nghiệp có ý nghĩa gì trong việc giải quyết quan hệ lợi ích kinh tế?", "opts": ["Bảo vệ lợi ích của kinh tế nhà nước.", "Làm giảm vai trò quản lý của Nhà nước về phân phối, để các tổ chức tự quản lý.", "Thay thế hoàn toàn vai trò của các cơ quan tư pháp trong tranh chấp kinh tế.", "Làm cầu nối trung gian, bảo vệ lợi ích chính đáng của các chủ thể thành viên và tham gia vào quá trình xây dựng chính sách."], "ans": 3}, {"id": 220, "part": 3, "orig": 37, "q": "Lợi nhuận độc quyền cao là do?", "opts": ["Khả năng định giá, chi phối thị trường của các tổ chức độc quyền", "Nhà nước kiểm soát giá", "Năng suất lao động cao", "Cạnh tranh lành mạnh"], "ans": 0}, {"id": 221, "part": 3, "orig": 38, "q": "Chọn đáp án đúng nhất: Bản chất của lợi ích kinh tế là:", "opts": ["Lợi ích kinh tế phản ánh mục đích và động cơ của các quan hệ kinh tế giữa các chủ thể trong nền sản xuất xã hội", "Lợi ích kinh tế phản ánh mục đích của các quan hệ kinh tế giữa các chủ thể trong nền sản xuất xã hội", "Lợi ích kinh tế phản ánh động cơ của các quan hệ kinh tế giữa các chủ thể trong nền sản xuất xã hội", "Lợi ích kinh tế phản ánh mục đích và động cơ của các quan hệ kinh tế"], "ans": 0}, {"id": 222, "part": 3, "orig": 39, "q": "Trái phiếu là gì?", "opts": ["Giấy tờ xác nhận một khoản vay nợ của công ty hoặc chính phủ, cam kết trả lãi cố định", "Giấy tờ xác nhận một tài sản bảo đảm của công ty", "Giấy tờ xác nhận quyền sở hữu một phần tư bản của công ty", "Hợp đồng mua bán tài sản"], "ans": 0}, {"id": 223, "part": 3, "orig": 40, "q": "Quy luật lưu thông tiền tệ là quy luật kinh tế quy định:", "opts": ["Lãi suất trái phiếu chính phủ", "Tỷ giá hối đoái giữa đồng tiền nội tệ với các loại ngoại tệ", "Tổng chi ngân sách nhà nước trong một năm", "Lượng tiền cần thiết cho lưu thông hàng hóa trong một thời kỳ nhất định"], "ans": 3}, {"id": 224, "part": 3, "orig": 41, "q": "Đâu là một thách thức lớn đối với doanh nghiệp Việt Nam trong hội nhập?", "opts": ["Thiếu vốn", "Khả năng cạnh tranh còn hạn chế, thiếu công nghệ, quản lý chưa chuyên nghiệp", "Quá nhiều cơ hội", "Thị trường quá lớn"], "ans": 1}, {"id": 225, "part": 3, "orig": 42, "q": "Trong nền kinh tế thị trường định hướng XHCN, vai trò của Nhà nước trong việc đảm bảo hài hòa lợi ích kinh tế được thể hiện rõ nhất qua công cụ nào?", "opts": ["Sử dụng các công cụ kinh tế (thuế, trợ cấp, lãi suất) và pháp luật để điều chỉnh các quan hệ lợi ích.", "Can thiệp trực tiếp vào quá trình sản xuất của từng doanh nghiệp.", "Sử dụng công cụ hành chính để yêu cầu các bên phải thỏa hiệp.", "Chỉ tập trung vào lợi ích của khu vực kinh tế nhà nước."], "ans": 0}, {"id": 226, "part": 3, "orig": 43, "q": "Chọn đáp án không đúng: Hội nhập kinh tế quốc tế sâu rộng đòi hỏi Việt Nam phải?", "opts": ["Phụ thuộc hoàn toàn vào các tổ chức và doanh nghiệp nước ngoài", "Mở rộng thị trường và tăng cường thu hút đầu tư nước ngoài", "Nâng cao năng lực quản lý và sức cạnh tranh của nền kinh tế", "Hoàn thiện hệ thống pháp luật, thể chế phù hợp với chuẩn mực quốc tế"], "ans": 0}, {"id": 227, "part": 3, "orig": 44, "q": "Sự xuất hiện của độc quyền trong nền kinh tế thị trường tư bản chủ nghĩa là một quá trình?", "opts": ["Tự giác và có kế hoạch", "Do ý chí chủ quan của nhà nước", "Khách quan, tuân theo quy luật tập trung sản xuất và tư bản", "Tự phát và không có quy luật"], "ans": 2}, {"id": 228, "part": 3, "orig": 45, "q": "Yếu tố nào sau đây là biểu hiện của quan hệ lợi ích kinh tế tiêu cực, gây ảnh hưởng xấu đến sự phát triển kinh tế - xã hội?", "opts": ["Đầu tư vào giáo dục, y tế và hạ tầng kỹ thuật của nền kinh tế", "Cạnh tranh giữa các doanh nghiệp trong cùng một ngành", "Hợp tác giữa các nhà đầu tư lớn nhằm thao túng thị trường chứng khoán", "Hoạt động tài trợ của các tổ chức phi chính phủ trong cứu trợ do thiên tai, cung cấp nước sạch và bảo vệ môi trường"], "ans": 2}, {"id": 229, "part": 3, "orig": 46, "q": "Việc Nhà nước quy định 'tỷ lệ trích nộp bảo hiểm xã hội bắt buộc' là công cụ nhằm đảm bảo hài hòa lợi ích nào?", "opts": ["Lợi ích giữa các vùng miền kinh tế.", "Lợi ích giữa các doanh nghiệp vừa và nhỏ.", "Lợi ích giữa thế hệ hiện tại và thế hệ tương lai.", "Lợi ích giữa người bán và người mua hàng hóa."], "ans": 2}, {"id": 230, "part": 3, "orig": 49, "q": "Chi phí thực tế của xã hội để sản xuất ra hàng hoá là gì?", "opts": ["Chi phí mua tư liệu sản xuất", "Chi phí do nhà tư bản ứng ra để mua nguyên vật liệu", "Chi phí sử dụng lao động sống và chi phí lao động quá khứ", "Chi phí nhượng quyền thương hiệu"], "ans": 2}, {"id": 231, "part": 3, "orig": 50, "q": "Chính sách tiền tệ nới lỏng nhằm kích thích tăng trưởng kinh tế và giảm tỷ lệ thất nghiệp thông qua:", "opts": ["Giảm Cung tiền", "Giảm chi tiêu của chính phủ", "Tăng Cung tiền", "Tăng đầu tư công"], "ans": 2}, {"id": 232, "part": 3, "orig": 51, "q": "Quan hệ lợi ích kinh tế trong hội nhập quốc tế được xác định dựa trên nguyên tắc nào là chủ đạo?", "opts": ["Đặc biệt ưu đãi đối với vốn đầu tư trực tiếp nước ngoài (FDI) trong lĩnh vực công nghiệp nặng", "Ưu tiên lợi ích của các đối tác thương mại lớn.", "Thực hiện chính sách bảo hộ sản xuất trong nước", "Đảm bảo lợi ích quốc gia - dân tộc là tối cao, trên cơ sở bình đẳng, cùng có lợi và tôn trọng luật pháp quốc tế."], "ans": 3}, {"id": 233, "part": 3, "orig": 52, "q": "Quy luật kinh tế là gì?", "opts": ["Quy định của Nhà nước", "Mối liên hệ khách quan, lặp đi lặp lại của các hiện tượng và quá trình kinh tế", "Thể chế kinh tế", "Chính sách kinh tế"], "ans": 1}, {"id": 234, "part": 3, "orig": 53, "q": "Chọn đáp án đúng về tác động tích cực của hội nhập kinh tế quốc tế:", "opts": ["Hội nhập kinh tế quốc tế làm gia tăng sự phụ thuộc của nền kinh tế quốc gia vào thị trường bên ngoài.", "Hội nhập kinh tế quốc tế dẫn tới các nước đang phát triển đối mặt với nguy cơ chuyển dịch cơ cấu kinh tế tự nhiên bất lợi.", "Hội nhập kinh tế quốc tế làm gia tăng sự cạnh tranh gay gắt khiến nhiều doanh nghiệp và ngành kinh tế gặp khó khăn trong phát triển.", "Tạo điều kiện mở rộng thị trường, tiếp thu khoa học - công nghệ, vốn, chuyển dịch cơ cấu kinh tế trong nước."], "ans": 3}, {"id": 235, "part": 3, "orig": 54, "q": "Chức năng thực tiễn của kinh tế chính trị Mác – Lênin là:", "opts": ["Vận dụng quy luật kinh tế vào phát triển kinh tế - xã hội", "Phân tích văn hóa tiêu dùng", "Xây dựng chiến lược marketing", "Tăng giá trị xuất khẩu"], "ans": 0}, {"id": 236, "part": 3, "orig": 55, "q": "Nguồn gốc của tư bản cho vay là:", "opts": ["Tư bản sử dụng trong lĩnh vực thương mại", "Tư bản sử dụng trong đầu tư tài chính", "Tư bản sử dụng trong lĩnh vực sản xuất", "Tư bản tiền tệ tạm thời nhàn rỗi"], "ans": 3}, {"id": 237, "part": 3, "orig": 56, "q": "Chọn đáp án sai về tác động tiêu cực của hội nhập kinh tế quốc tế:", "opts": ["Hội nhập kinh tế quốc tế làm tăng cơ hội cho các doanh nghiệp trong nước tiếp cận thị trường quốc tế, nguồn tín dụng và các đối tác quốc tế.", "Hội nhập kinh tế quốc tế làm gia tăng sự phụ thuộc của nền kinh tế quốc gia vào thị trường bên ngoài.", "Hội nhập kinh tế quốc tế làm gia tăng sự cạnh tranh gay gắt khiến nhiều doanh nghiệp và ngành kinh tế gặp khó khăn trong phát triển.", "Hội nhập kinh tế quốc tế dẫn tới các nước đang phát triển đối mặt với nguy cơ chuyển dịch cơ cấu kinh tế tự nhiên bất lợi."], "ans": 0}, {"id": 238, "part": 3, "orig": 57, "q": "Chọn đáp án đúng: Việt Nam gia nhập Tổ chức Thương mại thế giới (WTO) năm nào?", "opts": ["2006", "2005", "2004", "2007"], "ans": 3}, {"id": 239, "part": 3, "orig": 58, "q": "Việt Nam không tham gia tổ chức nào sau đây:", "opts": ["APEC", "OPEC", "ASEAN", "WTO"], "ans": 1}, {"id": 240, "part": 3, "orig": 59, "q": "Đặc điểm nổi bật của chủ nghĩa tư bản hiện nay về mặt sở hữu là?", "opts": ["Đa dạng hóa sở hữu (công ty cổ phần, sở hữu nhà nước, tư nhân)", "Chỉ có sở hữu nhà nước", "Chỉ có sở hữu tư nhân nhỏ", "Chỉ có sở hữu tập thể"], "ans": 0}, {"id": 241, "part": 3, "orig": 60, "q": "Trong các hình thức tư bản dưới đây, tư bản cho vay không bắt nguồn từ hình thức nào?", "opts": ["Tiền gửi tiết kiệm của người lao động", "Tư bản công nghiệp tham gia sản xuất trực tiếp", "Tư bản tạm thời nhàn rỗi của các công ty", "Vốn tích luỹ từ ngân sách nhà nước"], "ans": 1}, {"id": 242, "part": 3, "orig": 61, "q": "Nếu lượng tiền phát hành vượt quá lượng tiền cần thiết cho lưu thông sẽ dẫn đến hiện tượng", "opts": ["Lạm phát", "Giá cả ổn định", "Tăng trưởng kinh tế bền vững", "Giảm phát"], "ans": 0}, {"id": 243, "part": 3, "orig": 62, "q": "Tỷ suất lợi tức phụ thuộc vào yếu tố nào?", "opts": ["Mức lợi nhuận bình quân và quan hệ cung cầu về tư bản cho vay", "Tỷ suất lợi nhuận trung bình trong lĩnh vực thương nghiệp", "Năng suất lao động", "Giá cả thị trường"], "ans": 0}, {"id": 244, "part": 3, "orig": 63, "q": "Mục tiêu chính của chính sách phân phối thu nhập của nhà nước là?", "opts": ["Tăng cường vai trò của Nhà nước trong việc phân phối lại của cải", "Đảm bảo cán cân thanh toán quốc tế và ổn định kinh tế vĩ mô", "Giảm thiểu sự phân hóa giàu nghèo, đảm bảo công bằng xã hội", "Tạo ra sự bình đẳng tuyệt đối về thu nhập giữa các tầng lớp dân cư"], "ans": 2}, {"id": 245, "part": 3, "orig": 64, "q": "Hội nhập kinh tế quốc tế mang tính tất yếu khách quan vì:", "opts": ["Hội nhập kinh tế quốc tế là xu hướng phát triển riêng của các nước lớn trên thế giới", "Hội nhập kinh tế quốc tế góp phần hạn chế chủ quyền quốc gia của các nước kém phát triển", "Hội nhập kinh tế quốc tế là phương thức phát triển phổ biến của các nước", "Hội nhập kinh tế quốc tế không phải là con đường giúp các nước kém phát triển khắc phục nguy cơ tụt hậu"], "ans": 2}, {"id": 246, "part": 3, "orig": 65, "q": "Địa tô tư bản chủ nghĩa là gì?", "opts": ["Lợi nhuận mà người nông dân thu được", "Giá trị của đất đai", "Phần giá trị thặng dư dôi ra ngoài lợi nhuận bình quân, do nhà tư bản nông nghiệp nộp cho địa chủ", "Thuế mà nhà nước thu từ đất đai"], "ans": 2}, {"id": 247, "part": 3, "orig": 66, "q": "Thị trường chứng khoán là nơi diễn ra hoạt động gì?", "opts": ["Mua bán hàng hóa tiêu dùng", "Mua bán bất động sản", "Mua bán, trao đổi các giấy tờ có giá (cổ phiếu, trái phiếu, ...)", "Mua bán ngoại tệ"], "ans": 2}, {"id": 248, "part": 3, "orig": 67, "q": "Cổ phiếu là gì?", "opts": ["Giấy tờ mua bán hàng hóa", "Giấy tờ xác nhận quyền sở hữu một phần tư bản của công ty và quyền hưởng cổ tức", "Giấy tờ xác nhận một khoản vay nợ của công ty", "Chứng chỉ vay nợ của công ty"], "ans": 1}, {"id": 249, "part": 3, "orig": 68, "q": "Động lực trực tiếp của các chủ thể và hoạt động kinh tế - xã hội là:", "opts": ["Lợi ích văn hoá", "Lợi ích tinh thần", "Lợi ích chính trị xã hội", "Lợi ích kinh tế"], "ans": 3}, {"id": 250, "part": 3, "orig": 69, "q": "Chọn đáp án đúng nhất: Hội nhập kinh tế quốc tế có tác động tích cực như thế nào tới Việt Nam?", "opts": ["Tạo điều kiện mở rộng thị trường, tiếp thu khoa học công nghệ, vốnn nâng cao chất lượng nguồn nhân lực cho Việt Nam.", "Giúp mở rộng cơ hội hợp tác để giao lực văn hoá và nâng cao năng lực quốc phòng.", "Giúp Việt Nam mở rộng hợp tác với các nước, tham gia vào các tổ chức kinh tế quốc tế.", "Giúp Việt Nam khẳng định vị thế và uy tín trên trường quốc tế."], "ans": 0}, {"id": 251, "part": 3, "orig": 70, "q": "Để thích nghi với hội nhập, Việt Nam cần:", "opts": ["Tự sản xuất toàn bộ sản phẩm mà không tham gia thương mại quốc tế", "Đổi mới tư duy, cải cách thể chế, nâng cao năng lực cạnh tranh", "Cấm các hoạt động đầu tư từ khu vực doanh nghiệp nước ngoài", "Hạn chế việc tiếp cận và ứng dụng các tiến bộ khoa học – công nghệ mới"], "ans": 1}, {"id": 252, "part": 3, "orig": 71, "q": "Chọn đáp án đúng nhất: Tại sao các quốc gia phải đẩy mạnh hội nhập kinh tế quốc tế?", "opts": ["Do hội nhập giúp các quốc gia phát huy lợi thế và tăng trưởng kinh tế", "Do sự phát triển của phân công lao động quốc tế", "Do các yếu tố sản xuất ngày càng mang tính toàn cầu", "Do nhu cầu hợp tác để giải quyết các vấn đề chung của nhân loại"], "ans": 1}, {"id": 253, "part": 3, "orig": 72, "q": "Hình thức tổ chức độc quyền tờ-rớt khác với các-ten ở chỗ?", "opts": ["Tờ-rớt sáp nhập các doanh nghiệp, mất quyền tự chủ sản xuất và kinh doanh", "Tờ-rớt là thỏa thuận không chính thức", "Tờ-rớt chỉ hoạt động trong một ngành duy nhất", "Tờ-rớt chỉ kiểm soát giá cả"], "ans": 0}, {"id": 254, "part": 3, "orig": 73, "q": "Dựa vào căn cứ nào để chia tư bản thành tư bản bất biến và tư bản khả biến?", "opts": ["Vai trò các bộ phận tư bản trong quá trình sản xuất giá trị thặng dư", "Tốc độ chu chuyển của tư bản", "Phương thức chuyển giá trị các bộ phận tư bản vào giá trị sản phẩm", "Mức độ hao mòn của tư bản cố định"], "ans": 0}, {"id": 255, "part": 3, "orig": 74, "q": "Đâu không phải là đặc điểm kinh tế của độc quyền trong chủ nghĩa tư bản?", "opts": ["Tư bản tài chính hình thành", "Sự tập trung sản xuất và các tổ chức độc quyền đóng vai trò quyết định", "Xuất khẩu tư bản", "Cạnh tranh tự do hoàn toàn"], "ans": 3}, {"id": 256, "part": 3, "orig": 75, "q": "Chức năng tư tưởng của kinh tế chính trị Mác - Lênin là:", "opts": ["Xây dựng lý tưởng khoa học nhằm xây dựng chế độ xã hội tốt đẹp, hướng tới giải phóng con người, xóa bỏ áp bức, bất công.", "Định hướng tư tưởng cho các tổ chức kinh tế", "Vận dụng quy luật kinh tế vào phát triển kinh tế - xã hội", "Tuyên truyền các chính sách kinh tế của Nhà nước"], "ans": 0}, {"id": 257, "part": 3, "orig": 76, "q": "Các-ten là hình thức tổ chức độc quyền mà ở đó có sự thỏa thuận giữa các doanh nghiệp về?", "opts": ["Tiền lương công nhân", "Công nghệ sản xuất", "Giá cả, sản lượng, thị trường tiêu thụ", "Sáp nhập toàn bộ"], "ans": 2}, {"id": 258, "part": 3, "orig": 77, "q": "Mục đích nghiên cứu cao nhất của kinh tế chính trị Mác – Lênin là gì?", "opts": ["Thúc đẩy tiêu dùng", "Tăng trưởng kinh tế nhanh", "Tăng hiệu quả của chính sách tài khóa", "Phát hiện ra các quy luật chi phối quan hệ giữa người với người trong sản xuất và trao đổi"], "ans": 3}, {"id": 259, "part": 3, "orig": 78, "q": "Chọn đáp án đúng nhất: Lợi ích kinh tế là:", "opts": ["Là lợi ích thu được khi thực hiện các hoạt động kinh tế", "Là các khoản thu nhập của người lao động", "Là lợi ích vật chất, lợi ích thu được khi thực hiện các hoạt động kinh tế của con người.", "Là lợi nhuận từ đầu tư sản xuất kinh doanh"], "ans": 2}, {"id": 260, "part": 3, "orig": 79, "q": "Địa tô tuyệt đối là loại địa tô thu được trên?", "opts": ["Đất có độ màu mỡ và vị trí tốt nhất", "Đất đai thuộc sở hữu nhà nước", "Tất cả mọi loại đất đai", "Đất đai có độ màu mỡ kém nhất"], "ans": 2}, {"id": 261, "part": 3, "orig": 80, "q": "Nguyên tắc cơ bản của giải quyết những mấu thuẫn trong quan hệ lợi ích kinh tế tại Việt Nam hiện nay là?", "opts": ["Sử dụng biện pháp hành chính để chấm dứt mâu thuẫn.", "Đặt lợi ích quốc gia - dân tộc lên trên hết, đồng thời phải có sự tham gia và tôn trọng lợi ích chính đáng của tất cả các bên", "Ưu tiên tuyệt đối lợi ích cá nhân để tạo động lực phát triển kinh tế", "Nhà nước tham gia giải quyết khi mâu thuẫn đã trở nên gay gắt"], "ans": 1}, {"id": 262, "part": 3, "orig": 81, "q": "Sự hình thành tư bản tài chính trong chủ nghĩa tư bản làm cho?", "opts": ["Ngân hàng và công nghiệp hoàn toàn độc lập", "Nền kinh tế trở nên phân tán", "Các tập đoàn công nghiệp và ngân hàng gắn bó chặt chẽ, tạo ra quyền lực tài chính", "Các doanh nghiệp nhỏ chiếm ưu thế"], "ans": 2}, {"id": 263, "part": 3, "orig": 82, "q": "Khi trên thị trường cầu lớn hơn cung, giá cả hàng hóa sẽ có xu hướng?", "opts": ["Ổn định", "Giảm", "Tăng hoặc giảm tùy thuộc vào loại hàng hóa", "Tăng"], "ans": 2}, {"id": 264, "part": 3, "orig": 83, "q": "Các ngân hàng trong giai đoạn độc quyền?", "opts": ["Không có vai trò quan trọng", "Chỉ thực hiện chức năng thanh toán", "Chỉ cho vay tiêu dùng", "Trở thành những người khổng lồ, chi phối tư bản công nghiệp"], "ans": 3}, {"id": 265, "part": 3, "orig": 84, "q": "Để khai thác hiệu quả các Hiệp định thương mại tự do (FTA), Việt Nam cần?", "opts": ["Tăng cường nhập khẩu từ các quốc gia đối tác FTA", "Hạn chế hoạt động xuất khẩu để bảo vệ thị trường trong nước", "Nâng cao năng lực cạnh tranh, đa dạng hóa thị trường, nâng cao chất lượng sản phẩm", "Chỉ tập trung vào phát triển một thị trường duy nhất để giảm rủi ro"], "ans": 2}, {"id": 266, "part": 3, "orig": 85, "q": "Phương thức cơ bản để thực hiện lợi ích kinh tế tại Việt Nam hiện nay là", "opts": ["Nhà nước quy định tỷ lệ thanh toán tiền lương cho các ngành", "Thực hiện lợi ích kinh tế theo nguyên tắc của các tổ chức quốc tế", "Thực hiện lợi ích kinh tê theo nguyên tắc thị trường", "Thực hiện lợi ích kinh tế theo nguyên tắc của các tổ chức chính trị"], "ans": 2}, {"id": 267, "part": 3, "orig": 86, "q": "Để thành công trong hội nhập, Việt Nam cần chú trọng đến việc?", "opts": ["Tăng cường các biện pháp phòng vệ và hạn chế mở cửa thị trường", "Nâng cao chất lượng nguồn nhân lực, đặc biệt là nhân lực có trình độ cao", "Giảm dần các hoạt động trao đổi và hợp tác quốc tế", "Chỉ dựa vào khai thác tài nguyên thiên nhiên để phát triển kinh tế"], "ans": 1}, {"id": 268, "part": 3, "orig": 87, "q": "Ý nào dưới đây là đúng nhất theo lý luận Mác về địa tô?", "opts": ["Địa tô xuất hiện nhờ cải cách ruộng đất", "Địa tô chênh lệch hình thành do giá cả thị trường", "Địa tô tuyệt đối gắn liền với độc quyền tư hữu ruộng đất", "Địa tô là sản phẩm của nền kinh tế kế hoạch"], "ans": 2}, {"id": 269, "part": 3, "orig": 88, "q": "Hội nhập kinh tế quốc tế có tác động như thế nào đến quan hệ lợi ích kinh tế trong nước?", "opts": ["Mở rộng thị trường, tạo cơ hội cho các chủ thể kinh tế đồng thời gia tăng áp lực cạnh tranh", "Kìm hãm sự phát triển của lực lượng sản xuất", "Đảm bảo vai trò chủ đạo của kinh tế nhà nước", "Tăng tỷ lệ thất nghiệp"], "ans": 0}, {"id": 270, "part": 3, "orig": 89, "q": "Vai trò định hướng sản xuất của người tiêu dùng được thể hiện thông qua?", "opts": ["Việc họ kiểm soát giá cả thị trường", "Việc họ tham gia vào các chính sách của nhà nước", "Sự lựa chọn và quyết định mua hàng của họ", "Việc họ sản xuất ra sản phẩm mới"], "ans": 2}, {"id": 271, "part": 3, "orig": 90, "q": "Khái niệm “Cung” trong nền kinh tế thị trường được hiểu là:", "opts": ["Người cung cấp hàng hóa, dịch vụ", "Người mua hàng hóa, dịch vụ", "Số lượng hàng hóa, dịch vụ mà người sản xuất sẵn sàng và có khả năng cung cấp ra thị trường tại các mức giá khác nhau trong một khoảng thời gian nhất định", "Tổng sản phẩm quốc nội"], "ans": 2}, {"id": 272, "part": 3, "orig": 91, "q": "Địa vị độc quyền cho phép các tổ chức độc quyền trong chủ nghĩa tư bản có khả năng?", "opts": ["Hỗ trợ doanh nghiệp nhỏ", "Chi phối giá cả, thị trường, thu lợi nhuận độc quyền cao", "Hạn chế cạnh tranh", "Đảm bảo công bằng xã hội"], "ans": 2}, {"id": 273, "part": 3, "orig": 92, "q": "Chức năng nhận thức của kinh tế chính trị Mác – Lênin là gì?", "opts": ["Hiểu bản chất và quy luật của các quan hệ kinh tế", "Tổ chức bộ máy sản xuất kinh doanh", "Thúc đẩy đầu tư", "Tạo ra của cải vật chất"], "ans": 0}, {"id": 274, "part": 3, "orig": 93, "q": "Chính sách tài khóa có thể tác động đến tăng trưởng kinh tế thông qua:", "opts": ["Thay đổi lãi suất", "Kiểm soát lạm phát", "Điều chỉnh thuế và chi tiêu chính phủ", "Thu hút đầu tư nước ngoài"], "ans": 2}, {"id": 275, "part": 3, "orig": 94, "q": "Nguyên nhân sâu xa dẫn đến mâu thuẫn trong quan hệ lợi ích kinh tế là?", "opts": ["Sự phát triển không đồng đều giữa các vùng kinh tế", "Sự khác biệt về trình độ và kỹ năng của người lao động", "Quan hệ sản xuất và phương thức chiếm hữu tư liệu sản xuất", "Chính sách phân phối thu nhập của nhà nước"], "ans": 2}, {"id": 276, "part": 3, "orig": 95, "q": "Mục đích cốt lõi của chính sách an sinh xã hội ở Việt Nam là gì?", "opts": ["Chỉ tập trung vào người già và trẻ em", "Tăng cường năng lực cạnh tranh của khu vực kinh tế tư nhân", "Chuyển dịch cơ cấu lao động và phát triển kinh tế tri thức", "Phòng ngừa, hạn chế và khắc phục rủi ro, bảo đảm an toàn thu nhập và cuộc sống cho mọi người"], "ans": 3}, {"id": 277, "part": 3, "orig": 96, "q": "Khi Lượng cầu về hàng hóa tăng, giá cả hàng hóa sẽ có xu hướng:", "opts": ["Tăng hoặc giảm tùy thuộc vào loại hàng hóa", "Giảm", "Tăng", "Không thay đổi"], "ans": 2}, {"id": 278, "part": 3, "orig": 97, "q": "Lợi ích kinh tế của người sử dụng lao động trong quan hệ lao động là?", "opts": ["Tiền lãi từ sở hữu trái phiếu doanh nghiệp", "Sự gắn bó của người lao động với doanh nghiệp", "Lợi nhuận và giá trị doanh nghiệp", "Tiền lương và các khoản thu nhập theo lương"], "ans": 2}, {"id": 279, "part": 3, "orig": 98, "q": "Nhiệm vụ nào dưới đây được coi là nhiệm vụ trọng tâm nhằm xây dựng nền kinh tế độc lập, tự chủ, xây dựng cơ sở vật chất cho chủ nghĩa xã hội, giúp Việt Nam đi tắt, đón đầu, tránh nguy cơ tụt hậu xa hơn về kinh tế so với các nước khác?", "opts": ["Đẩy mạnh quan hệ kinh tế đối ngoại và chủ động hội nhập kinh tế quốc tế", "Kết hợp chặt chẽ kinh tế với quốc phòng, an ninh và đối ngoại trong hội nhập quốc tế", "Đổi mới, hoàn thiện thể chế kinh tế, hành chính để tăng cường năng lực cạnh tranh của nền kinh tế", "Đẩy mạnh công nghiệp hóa, hiện đại hóa đất nước"], "ans": 3}, {"id": 280, "part": 3, "orig": 99, "q": "Công ty cổ phần là hình thức tổ chức kinh doanh nào?", "opts": ["Công ty trách nhiệm hữu hạn hai thành viên trở lên", "Công ty tư nhân", "Công ty hợp danh", "Công ty mà tư bản của nó được chia thành nhiều phần bằng nhau gọi là cổ phần"], "ans": 3}, {"id": 281, "part": 3, "orig": 100, "q": "Chính sách kinh tế nào sau đây không phải là sự vận dụng quy luật cung cầu trong kích thích tăng trưởng kinh tế", "opts": ["Chính sách kích cầu", "Chính sách tiền tệ nới lỏng", "Chính sách tăng cường đầu tư công", "Chính sách tiền tệ thắt chặt"], "ans": 3}, {"id": 282, "part": 3, "orig": 101, "q": "Việt Nam ra nhập Hiệp hội các quốc gia Đông Nam Á ( ASEAN) vào năm nào?", "opts": ["1997", "1998", "1995", "1996"], "ans": 2}];
+const WRONG_KEY = "huce_ktct_wrong_ids";
+const THEME_KEY = "huce_hub_theme";
+const LETTERS = ["A", "B", "C", "D"];
+
+let activePart = 0;
+let quizItems = [];
+let curIdx = 0;
+let userAns = [];
+let submitted = false;
+let currentMode = "exam40";
+let timerInterval = null;
+let startTime = 0;
+let timeLimitSec = 0;
+let reviewOnlyWrong = false;
+
+function initTheme() {
+  const saved = localStorage.getItem(THEME_KEY) || "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  document.getElementById("themeBtn").textContent = saved === "dark" ? "☀️ Sáng" : "🌙 Tối";
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  localStorage.setItem(THEME_KEY, cur);
+  document.getElementById("themeBtn").textContent = cur === "dark" ? "☀️ Sáng" : "🌙 Tối";
+}
+initTheme();
+
+function getWrongSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(WRONG_KEY) || "[]")); }
+  catch { return new Set(); }
+}
+function saveWrongSet(set) {
+  localStorage.setItem(WRONG_KEY, JSON.stringify([...set]));
+  updateWrongBadges();
+}
+function updateWrongBadges() {
+  const n = getWrongSet().size;
+  document.getElementById("wrongCountBadge").textContent = "Câu hay sai: " + n;
+  document.getElementById("wrongBtnCount").textContent = n;
+}
+function clearWrongList() {
+  if (confirm("Xóa toàn bộ danh sách câu làm sai?")) saveWrongSet(new Set());
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function setPart(p, btn) {
+  activePart = p;
+  document.querySelectorAll(".part-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+function switchTab(tab) {
+  ["home", "quiz", "bank"].forEach(t => {
+    document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+  });
+  document.querySelectorAll(".tab-btn").forEach((b, i) => {
+    b.classList.toggle("active", ["home", "quiz", "bank"][i] === tab);
+  });
+  if (tab === "bank") renderBank();
+}
+function buildPool(mode) {
+  const base = activePart ? RAW_QUESTIONS.filter(q => q.part === activePart) : RAW_QUESTIONS;
+  if (mode === "wrong") {
+    const ws = getWrongSet();
+    return RAW_QUESTIONS.filter(q => ws.has(q.id));
+  }
+  return base;
+}
+function startQuiz(mode) {
+  currentMode = mode;
+  let pool = buildPool(mode);
+  if (!pool.length) {
+    alert(mode === "wrong" ? "Bạn chưa có câu nào làm sai!" : "Không có câu hỏi trong phạm vi này.");
+    return;
+  }
+  const shQ = document.getElementById("optShuffleQ").checked;
+  const shA = document.getElementById("optShuffleA").checked;
+  pool = shQ ? shuffle(pool) : pool.slice();
+  if (mode === "exam40") { pool = pool.slice(0, Math.min(40, pool.length)); timeLimitSec = 45 * 60; }
+  else if (mode === "exam50") { pool = pool.slice(0, Math.min(50, pool.length)); timeLimitSec = 50 * 60; }
+  else { timeLimitSec = 0; }
+
+  quizItems = pool.map(q => {
+    const indices = shA ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3];
+    return { ...q, dispOpts: indices.map(i => q.opts[i]), dispAns: indices.indexOf(q.ans) };
+  });
+  curIdx = 0;
+  userAns = new Array(quizItems.length).fill(-1);
+  submitted = false;
+  startTime = Date.now();
+  clearInterval(timerInterval);
+  if (timeLimitSec > 0) {
+    timerInterval = setInterval(updateTimer, 500);
+    updateTimer();
+  } else {
+    document.getElementById("timerBox").textContent = "∞";
+  }
+  document.getElementById("quizActiveArea").classList.remove("hidden");
+  document.getElementById("quizResultArea").classList.add("hidden");
+  switchTab("quiz");
+  renderQuestion();
+  renderGrid();
+}
+function reshuffleCurrentMode() { startQuiz(currentMode); }
+function updateTimer() {
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const rem = Math.max(0, timeLimitSec - elapsed);
+  const m = String(Math.floor(rem / 60)).padStart(2, "0");
+  const s = String(rem % 60).padStart(2, "0");
+  document.getElementById("timerBox").textContent = m + ":" + s;
+  if (rem === 0 && !submitted) submitQuiz();
+}
+function renderQuestion() {
+  const item = quizItems[curIdx];
+  const instant = document.getElementById("optInstant").checked;
+  const chosen = userAns[curIdx];
+  document.getElementById("qCounter").textContent = `Câu ${curIdx + 1} / ${quizItems.length}`;
+  document.getElementById("qOrigId").textContent = `Phần ${["","I","II","III"][item.part]} • Câu gốc #${item.orig}`;
+  document.getElementById("qText").textContent = item.q;
+  const optsEl = document.getElementById("qOptions");
+  optsEl.innerHTML = "";
+  item.dispOpts.forEach((txt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    if (chosen === idx) btn.classList.add("selected");
+    if (instant && chosen !== -1) {
+      if (idx === item.dispAns) btn.classList.add("correct");
+      else if (idx === chosen) btn.classList.add("wrong");
+    }
+    btn.innerHTML = `<span class="opt-key">${LETTERS[idx]}</span><span>${escapeHtml(txt)}</span>`;
+    btn.onclick = () => selectOpt(idx);
+    optsEl.appendChild(btn);
+  });
+  const fb = document.getElementById("instantFeedback");
+  if (instant && chosen !== -1) {
+    const ok = chosen === item.dispAns;
+    fb.className = "feedback-banner " + (ok ? "ok" : "bad");
+    fb.textContent = ok ? "✓ Chính xác!" : `✗ Chưa đúng. Đáp án đúng là ${LETTERS[item.dispAns]}.`;
+  } else {
+    fb.className = "feedback-banner hidden";
+  }
+  document.getElementById("answeredCount").textContent = userAns.filter(x => x !== -1).length;
+  document.getElementById("totalCount").textContent = quizItems.length;
+  renderGrid();
+}
+function selectOpt(idx) {
+  if (submitted) return;
+  userAns[curIdx] = idx;
+  renderQuestion();
+}
+function prevQ() { if (curIdx > 0) { curIdx--; renderQuestion(); } }
+function nextQ() { if (curIdx < quizItems.length - 1) { curIdx++; renderQuestion(); } }
+function renderGrid() {
+  const g = document.getElementById("qGrid");
+  const instant = document.getElementById("optInstant").checked;
+  g.innerHTML = "";
+  quizItems.forEach((item, i) => {
+    const b = document.createElement("button");
+    b.className = "q-dot";
+    b.textContent = i + 1;
+    if (i === curIdx) b.classList.add("active");
+    if (userAns[i] !== -1) {
+      if (instant) b.classList.add(userAns[i] === item.dispAns ? "ok" : "bad");
+      else b.classList.add("done");
+    }
+    b.onclick = () => { curIdx = i; renderQuestion(); };
+    g.appendChild(b);
+  });
+}
+function submitQuiz() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const ws = getWrongSet();
+  let right = 0;
+  quizItems.forEach((item, i) => {
+    if (userAns[i] === item.dispAns) { right++; ws.delete(item.id); }
+    else { ws.add(item.id); }
+  });
+  saveWrongSet(ws);
+  const score = ((right / quizItems.length) * 10).toFixed(2);
+  document.getElementById("resScore").textContent = score;
+  document.getElementById("resRight").textContent = right;
+  document.getElementById("resWrong").textContent = quizItems.length - right;
+  document.getElementById("resTime").textContent =
+    String(Math.floor(elapsed / 60)).padStart(2, "0") + ":" + String(elapsed % 60).padStart(2, "0");
+  document.getElementById("quizActiveArea").classList.add("hidden");
+  document.getElementById("quizResultArea").classList.remove("hidden");
+  renderReview();
+}
+function toggleReviewFilter() {
+  reviewOnlyWrong = !reviewOnlyWrong;
+  document.getElementById("filterLabel").textContent = reviewOnlyWrong ? "Hiện tất cả câu" : "Chỉ hiện câu sai";
+  renderReview();
+}
+function renderReview() {
+  const box = document.getElementById("reviewList");
+  box.innerHTML = "";
+  quizItems.forEach((item, i) => {
+    const ok = userAns[i] === item.dispAns;
+    if (reviewOnlyWrong && ok) return;
+    const div = document.createElement("div");
+    div.className = "review-item " + (ok ? "is-right" : "is-wrong");
+    const chosenTxt = userAns[i] === -1 ? "<i>Bỏ trống</i>" : `<b>${LETTERS[userAns[i]]}.</b> ${escapeHtml(item.dispOpts[userAns[i]])}`;
+    div.innerHTML = `
+      <div style="font-weight:700; margin-bottom:6px;">Câu ${i+1} (P${item.part} #${item.orig}): ${escapeHtml(item.q)}</div>
+      <div style="font-size:0.9rem;">Bạn chọn: ${chosenTxt}</div>
+      <div style="font-size:0.9rem; color:var(--green); font-weight:600;">Đáp án đúng: ${LETTERS[item.dispAns]}. ${escapeHtml(item.dispOpts[item.dispAns])}</div>
+    `;
+    box.appendChild(div);
+  });
+}
+function renderBank() {
+  const q = (document.getElementById("bankSearch").value || "").trim().toLowerCase();
+  const list = RAW_QUESTIONS.filter(item =>
+    !q || item.q.toLowerCase().includes(q) || item.opts.some(o => o.toLowerCase().includes(q))
+  );
+  document.getElementById("bankCount").textContent = `Hiển thị ${list.length} / ${RAW_QUESTIONS.length} câu hỏi`;
+  const box = document.getElementById("bankList");
+  box.innerHTML = list.map(item => `
+    <div class="review-item is-right">
+      <div style="font-weight:700; margin-bottom:6px;">[Phần ${["","I","II","III"][item.part]} • Câu ${item.orig}] ${escapeHtml(item.q)}</div>
+      <div style="display:grid; gap:4px; font-size:0.9rem;">
+        ${item.opts.map((o, idx) => `<div style="${idx === item.ans ? 'color:var(--green); font-weight:700;' : 'color:var(--muted);'}">${LETTERS[idx]}. ${escapeHtml(o)} ${idx === item.ans ? '✓' : ''}</div>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+updateWrongBadges();
+</script>
+<script src="../assets/liquid-glass.js"></script>
+</body>
+</html>

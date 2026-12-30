@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối kỳ — LTHTM</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #0284c7;
+    --accent-soft: #e0f2fe;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: #0f172a; color: #fff;
+    padding: 10px 24px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .topbar .brand { font-weight: 700; font-size: 15px; color: #38bdf8; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-links a {
+    color: #cbd5e1; text-decoration: none; font-size: 13.5px;
+    padding: 6px 12px; border-radius: 6px; transition: .15s;
+  }
+  .nav-links a:hover { background: #1e293b; color: #fff; }
+  .nav-links a.active { background: var(--accent); color: #fff; font-weight: 600; }
+  .layout {
+    max-width: 1220px; margin: 24px auto; padding: 0 20px;
+    display: grid; grid-template-columns: 270px 1fr; gap: 24px; align-items: start;
+  }
+  .sidebar {
+    position: sticky; top: 68px; max-height: calc(100vh - 90px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px;
+  }
+  .sidebar h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+  .sidebar a {
+    display: block; text-decoration: none; color: var(--text);
+    font-size: 13.5px; padding: 5px 8px; border-radius: 6px; margin-bottom: 2px;
+  }
+  .sidebar a.sub { padding-left: 18px; color: var(--muted); font-size: 12.8px; }
+  .sidebar a:hover { background: var(--accent-soft); color: #0369a1; }
+  .content {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 36px 44px; box-shadow: 0 1px 4px rgba(15,23,42,.04);
+    min-width: 0;
+  }
+  h1 { font-size: 26px; color: #0f172a; border-bottom: 3px solid var(--accent); padding-bottom: 10px; margin-top: 0; }
+  h2 { font-size: 20px; color: #0369a1; margin-top: 32px; border-left: 4px solid var(--accent); padding-left: 12px; }
+  h3 { font-size: 17px; color: #0f172a; margin-top: 22px; }
+  h4 { font-size: 15px; color: #334155; margin-top: 16px; }
+  p { margin: 10px 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 5px 0; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+  code {
+    background: #f1f5f9; color: #be123c; padding: 2px 6px; border-radius: 4px;
+    font-family: Consolas, "Cascadia Code", monospace; font-size: 0.9em;
+  }
+  pre {
+    background: var(--code-bg); color: var(--code-text);
+    padding: 14px 16px; border-radius: 8px; overflow-x: auto;
+    font-family: Consolas, "Cascadia Code", monospace; font-size: 13.5px; line-height: 1.5;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); color: #0c4a6e; font-weight: 600; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  blockquote {
+    margin: 14px 0; padding: 12px 16px; border-left: 4px solid #94a3b8;
+    background: #f8fafc; color: #334155; border-radius: 0 8px 8px 0;
+  }
+  .alert {
+    margin: 14px 0; padding: 12px 16px; border-radius: 8px; border-left: 4px solid;
+  }
+  .alert-note { background: #eff6ff; border-color: #3b82f6; color: #1e3a8a; }
+  .alert-warning { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+  .mermaid-wrap {
+    margin: 18px 0; padding: 16px; background: #ffffff; border: 1px solid var(--border);
+    border-radius: 10px; overflow-x: auto; text-align: center;
+  }
+  .math-block { margin: 12px 0; text-align: center; overflow-x: auto; }
+  @media (max-width: 920px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .content { padding: 22px 18px; }
+  }
+  @media print {
+    .topbar, .sidebar { display: none; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .content { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">LTHTM — Tài liệu Ôn tập</div>
+  <nav class="nav-links"><a href="1_On_Tap_Giua_Ky.html" class="">1. Ôn tập Giữa kỳ</a><a href="2_On_Tap_Cuoi_Ky.html" class="active">2. Ôn tập Cuối kỳ</a><a href="3_On_Tap_Do_An_Client.html" class="">3. Đồ án Client</a></nav>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <h4>Mục lục nhanh</h4>
+    <a href="#sec-6" class="">CHUYÊN ĐỀ 1. KIẾN TRÚC INTERNET, OSI – TCP/IP &amp; MÔ HÌNH CLIENT–SERVER</a>
+<a href="#sec-8" class="sub">1.1. So sánh Mô hình OSI (7 tầng) và TCP/IP (4 tầng) — Học kỹ</a>
+<a href="#sec-19" class="sub">1.2. Internet gồm những gì?</a>
+<a href="#sec-40" class="sub">1.3. Mô hình Client–Server — Học kỹ</a>
+<a href="#sec-47" class="">CHUYÊN ĐỀ 2. BÀI TẬP GIAO THỨC TẦNG ỨNG DỤNG (HTTP, SMTP, POP3)</a>
+<a href="#sec-49" class="sub">2.1. Giao thức HTTP (Web — Cổng 80, chạy trên TCP)</a>
+<a href="#sec-99" class="sub">2.2. Giao thức SMTP (Gửi thư — Cổng 25, chạy trên TCP, Stateful)</a>
+<a href="#sec-143" class="sub">2.3. Giao thức POP3 (Tải thư — Cổng 110, chạy trên TCP)</a>
+<a href="#sec-162" class="">CHUYÊN ĐỀ 3. WINSOCK API &amp; SƠ ĐỒ CLIENT–SERVER (Thuộc lòng)</a>
+<a href="#sec-164" class="sub">3.1. Chuyển đổi Byte Order: htons() và ntohs()</a>
+<a href="#sec-169" class="sub">3.2. Các hàm Socket API cốt lõi</a>
+<a href="#sec-181" class="sub">3.3. Sơ đồ trình tự gọi hàm Client–Server (Học thuộc lòng)</a>
+<a href="#sec-200" class="">CHUYÊN ĐỀ 4. KIẾN TRÚC TOÀN BỘ FRAMEWORK THẦY PHONG (Theo sơ đồ bảng)</a>
+<a href="#sec-202" class="sub">4.1. Sơ đồ Class toàn hệ thống Thầy vẽ trên bảng</a>
+<a href="#sec-270" class="sub">4.2. Hai lưu đồ startNewSession Thầy vẽ trên bảng (Ảnh 2 &amp; Ảnh 5)</a>
+<a href="#sec-303" class="">CHUYÊN ĐỀ 5. TỰ LUẬN CODE (&gt; 3 ĐIỂM) — CLI HƯỚNG ĐỐI TƯỢNG &amp; EchoTcpClient</a>
+<a href="#sec-305" class="sub">5.1. Cách triển khai CLI hướng đối tượng (CmdLineInterface)</a>
+<a href="#sec-324" class="sub">5.2. Code mẫu chuẩn EchoTcpClient &amp; EchoCLI (Phải thuộc cách viết)</a>
+<a href="#sec-426" class="">CHUYÊN ĐỀ 6. ĐỀ THI THỬ CUỐI KỲ (TỰ LUYỆN CÓ ĐÁP ÁN)</a>
+<a href="#sec-428" class="sub">Phần I. Câu hỏi lý thuyết &amp; bài tập ngắn</a>
+<a href="#sec-456" class="sub">Phần II. Tự luận lập trình (&gt; 3 điểm)</a>
+  </aside>
+  <main class="content">
+    <h1 id="sec-1">TÀI LIỆU ÔN THI CUỐI KỲ — LẬP TRÌNH HỆ THỐNG MẠNG</h1>
+<p><em>(Bám sát 100% nội dung Thầy khoanh vùng trên bảng và ghi chú ôn tập — đặc biệt phần Tự luận &gt; 3 điểm)</em></p>
+<hr>
+<h2 id="sec-6">CHUYÊN ĐỀ 1. KIẾN TRÚC INTERNET, OSI – TCP/IP &amp; MÔ HÌNH CLIENT–SERVER</h2>
+<h3 id="sec-8">1.1. So sánh Mô hình OSI (7 tầng) và TCP/IP (4 tầng) — <em>Học kỹ</em></h3>
+<div class="table-wrap"><table><thead><tr><th>OSI (7 tầng)</th><th>TCP/IP (4 tầng)</th><th>Chức năng &amp; Giao thức / Thiết bị tiêu biểu</th></tr></thead><tbody><tr><td>7. Application</td><td><strong>4. Application</strong> <em>(Ứng dụng)</em></td><td>Cung cấp dịch vụ mạng cho người dùng: <strong>HTTP, FTP, SMTP, POP3, DNS, Telnet</strong> <em>(Phạm vi môn LTHTM)</em></td></tr><tr><td>6. Presentation</td><td><em>(gộp vào Application)</em></td><td>Mã hóa, nén, biểu diễn dữ liệu</td></tr><tr><td>5. Session</td><td><em>(gộp vào Application)</em></td><td>Thiết lập, quản lý, kết thúc phiên</td></tr><tr><td>4. Transport</td><td><strong>3. Transport</strong> <em>(Giao vận)</em></td><td>Truyền dữ liệu giữa các tiến trình: <strong>TCP</strong> (tin cậy, có kết nối) &amp; <strong>UDP</strong> (nhanh, không kết nối)</td></tr><tr><td>3. Network</td><td><strong>2. Internet</strong> <em>(Mạng)</em></td><td>Định tuyến gói tin từ nguồn tới đích qua <strong>IP</strong>, <strong>Router</strong></td></tr><tr><td>2. Data Link</td><td><strong>1. Network Interface</strong> <em>(Truy nhập mạng)</em></td><td>Truyền khung dữ liệu giữa 2 nút kề nhau: Ethernet, WiFi 802.11, <strong>Switch</strong></td></tr><tr><td>1. Physical</td><td><em>(gộp vào Network Interface)</em></td><td>Truyền bit (0/1) trên cáp đồng, cáp quang, sóng</td></tr></tbody></table></div>
+<h3 id="sec-19">1.2. Internet gồm những gì?</h3>
+<ol><li><strong>Biên mạng (Edge):</strong><ul><li>Các thiết bị cuối (<em>end system / host</em>): PC, Laptop, Server, Smartphone, thiết bị IoT — nơi chạy các ứng dụng mạng.</li><li>Mạng truy nhập (<em>Access Network</em>): mạng LAN có dây (qua <strong>Switch</strong>) và WiFi 802.11 (qua <strong>Access Point</strong>).</li></ul></li><li><strong>Lõi mạng (Core):</strong><ul><li>Là mạng lưới các <strong>Router</strong> kết nối với nhau, truyền dữ liệu theo nguyên lý <strong>Chuyển mạch gói (Packet Switching)</strong>:<ul><li>Dữ liệu được cắt thành các gói tin (<em>packet</em>).</li><li><strong>Store-and-Forward:</strong> Router phải nhận đủ cả gói <span class="math-inline">$L$</span> bit rồi mới chuyển tiếp sang đường truyền kế tiếp tốc độ <span class="math-inline">$R$</span> bps.</li><li>Độ trễ truyền 1 chặng: <span class="math-inline">$\frac{L}{R}$</span>. Qua <span class="math-inline">$N$</span> chặng (tức <span class="math-inline">$N-1$</span> router) <span class="math-inline">$\Rightarrow \text{Delay} = N \cdot \frac{L}{R}$</span>.</li><li><strong>Dồn kênh thống kê:</strong> Chia sẻ băng thông theo nhu cầu, dùng hàng đợi (có thể gây trễ hàng đợi hoặc mất gói khi tắc nghẽn).</li></ul></li></ul></li><li><strong>Hệ thống nhà cung cấp dịch vụ (ISP toàn cầu &amp; ISP địa phương):</strong><ul><li><strong>ISP địa phương (Access ISP / Regional ISP):</strong> Nối các mạng gia đình, trường học, công ty lên mạng vùng.</li><li><strong>ISP toàn cầu (Tier-1 ISP):</strong> Các nhà mạng xương sống phủ toàn cầu, nối trực tiếp với nhau (peering) hoặc qua điểm trung chuyển <strong>IXP (Internet Exchange Point)</strong>.</li></ul></li></ol>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    H1[&quot;Máy trạm A&quot;] --&gt; AI1[&quot;Access ISP&quot;] --&gt; RI1[&quot;Regional ISP&quot;] --&gt; T1[&quot;Tier-1 ISP (Toàn cầu)&quot;]
+    T1 &lt;--&gt;|&quot;IXP (Điểm trung chuyển)&quot;| T2[&quot;Tier-1 ISP (Toàn cầu)&quot;]
+    T2 --&gt; RI2[&quot;Regional ISP&quot;] --&gt; AI2[&quot;Access ISP&quot;] --&gt; H2[&quot;Máy chủ B&quot;]</div></div>
+<h3 id="sec-40">1.3. Mô hình Client–Server — <em>Học kỹ</em></h3>
+<ul><li><strong>Tiến trình Server:</strong> Luôn chạy ở trạng thái &quot;sẵn sàng&quot; chờ phục vụ; có <strong>địa chỉ IP tĩnh và số cổng (Port) xác định</strong>; phục vụ nhiều Client cùng lúc nên cần máy cấu hình mạnh.</li><li><strong>Tiến trình Client:</strong> Chủ động khởi tạo kết nối và gửi yêu cầu khi cần; chỉ nối tới 1 hoặc vài Server; có thể dùng <strong>IP động</strong> và cổng tạm do hệ điều hành cấp.</li><li><strong>Địa chỉ của một tiến trình trên mạng:</strong> <code>Địa chỉ IP + Số hiệu cổng (Port)</code>.</li></ul>
+<hr>
+<h2 id="sec-47">CHUYÊN ĐỀ 2. BÀI TẬP GIAO THỨC TẦNG ỨNG DỤNG (HTTP, SMTP, POP3)</h2>
+<h3 id="sec-49">2.1. Giao thức HTTP (Web — Cổng <code>80</code>, chạy trên TCP)</h3>
+<ul><li><strong>Tính phi trạng thái (Stateless):</strong> Server <strong>không lưu</strong> trạng thái/lịch sử của các phiên làm việc trước đó của Client.</li><li><strong>2 chế độ kết nối (liên quan bài tập RTT):</strong><ul><li><strong>RTT (Round-Trip Time):</strong> Thời gian để một gói tin nhỏ đi từ Client tới Server rồi quay lại Client.</li><li><strong>Nonpersistent HTTP (HTTP/1.0 mặc định):</strong> Mỗi kết nối TCP chỉ tải <strong>1 đối tượng</strong>.<ul><li>1 đối tượng tốn: <span class="math-inline">$1\text{ RTT}$</span> (mở TCP) <span class="math-inline">$+ 1\text{ RTT}$</span> (gửi request &amp; nhận response) <span class="math-inline">$+ t_{\text{truyền file}} = 2\text{RTT} + t_{\text{file}}$</span>.</li></ul></li><li><strong>Persistent HTTP (HTTP/1.1 mặc định, <code>Connection: keep-alive</code>):</strong> Giữ nguyên 1 kết nối TCP để tải nhiều đối tượng liên tiếp <span class="math-inline">$\Rightarrow$</span> chỉ tốn <span class="math-inline">$1\text{ RTT}$</span> mở TCP ban đầu.</li></ul></li></ul>
+<div class="mermaid-wrap"><div class="mermaid">sequenceDiagram
+    participant C as Trình duyệt (Client)
+    participant S as Web Server (Port 80)
+    Note over C,S: Nonpersistent (mỗi file mở 1 TCP = 2 RTT)
+    C-&gt;&gt;S: TCP Handshake (1 RTT)
+    C-&gt;&gt;S: GET index.html
+    S--&gt;&gt;C: index.html (1 RTT)
+    C-&gt;&gt;S: TCP Handshake mới cho pic1.jpg (1 RTT)
+    C-&gt;&gt;S: GET pic1.jpg
+    S--&gt;&gt;C: pic1.jpg (1 RTT + t_ảnh)
+    Note over C,S: Persistent (dùng chung 1 TCP)
+    C-&gt;&gt;S: TCP Handshake (1 RTT)
+    C-&gt;&gt;S: GET index.html
+    S--&gt;&gt;C: index.html
+    C-&gt;&gt;S: GET pic1.jpg .. pic5.jpg
+    S--&gt;&gt;C: 5 ảnh liên tiếp</div></div>
+<h4 id="sec-76">Bài tập tính thời gian phản hồi RTT (Chắc chắn phải biết làm)</h4>
+<blockquote><strong>Đề mẫu:</strong> Một trang Web <code>index.html</code> có kích thước nhỏ (thời gian truyền <span class="math-inline">$\approx 0$</span>) và chứa tham chiếu đến <strong><span class="math-inline">$5$</span> bức ảnh JPEG</strong> trên cùng Server. Thời gian truyền mỗi ảnh là <span class="math-inline">$t_{\text{ảnh}}$</span>, thời gian khứ hồi là <span class="math-inline">$\text{RTT}$</span>. Tính tổng thời gian tải xong trang Web (gồm <code>index.html</code> + 5 ảnh) trong các trường hợp:<br>1. <strong>Nonpersistent HTTP (mở tuần tự từng kết nối):</strong><br>   * Tải <code>index.html</code>: <span class="math-inline">$2\text{RTT}$</span><br>   * Tải 5 ảnh tuần tự: <span class="math-inline">$5 \times (2\text{RTT} + t_{\text{ảnh}})$</span><br>   * <strong>Tổng = <span class="math-inline">$12\text{RTT} + 5\,t_{\text{ảnh}}$</span></strong><br>2. <strong>Nonpersistent HTTP (trình duyệt mở 5 kết nối TCP song song để tải 5 ảnh):</strong><br>   * Tải <code>index.html</code>: <span class="math-inline">$2\text{RTT}$</span><br>   * Tải 5 ảnh song song cùng lúc: <span class="math-inline">$2\text{RTT} + t_{\text{ảnh}}$</span><br>   * <strong>Tổng = <span class="math-inline">$4\text{RTT} + t_{\text{ảnh}}$</span></strong><br>3. <strong>Persistent HTTP (không pipelining — gửi từng ảnh một trên cùng 1 kết nối):</strong><br>   * Mở TCP + tải <code>index.html</code>: <span class="math-inline">$2\text{RTT}$</span><br>   * Tải lần lượt 5 ảnh (không cần mở lại TCP): <span class="math-inline">$5 \times (\text{RTT} + t_{\text{ảnh}})$</span><br>   * <strong>Tổng = <span class="math-inline">$7\text{RTT} + 5\,t_{\text{ảnh}}$</span></strong><br>4. <strong>Persistent HTTP (có pipelining — gửi liên tiếp 5 request cùng lúc):</strong><br>   * Mở TCP + tải <code>index.html</code>: <span class="math-inline">$2\text{RTT}$</span><br>   * Gửi 1 lượt 5 request và nhận 5 ảnh: <span class="math-inline">$1\text{RTT} + 5\,t_{\text{ảnh}}$</span><br>   * <strong>Tổng = <span class="math-inline">$3\text{RTT} + 5\,t_{\text{ảnh}}$</span></strong></blockquote>
+<p><em>(Lưu ý: Nếu đề chỉ hỏi thời gian tải 5 ảnh khi đã có HTML thì trừ đi <span class="math-inline">$2\text{RTT}$</span> của <code>index.html</code>)</em></p>
+<hr>
+<h3 id="sec-99">2.2. Giao thức SMTP (Gửi thư — Cổng <code>25</code>, chạy trên TCP, Stateful)</h3>
+<ul><li><strong>Kiến trúc Mail Server:</strong><ul><li><strong>Hòm thư người dùng (Mailbox):</strong> Lưu thư đến của từng tài khoản.</li><li><strong>Hàng đợi máy chủ mail (Message Queue):</strong> Lưu thư đang chờ gửi đi sang Mail Server khác (nếu gửi lỗi sẽ thử lại theo chu kỳ).</li></ul></li></ul>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    C1[&quot;User Agent&lt;br/&gt;(Người gửi)&quot;] --&gt;|&quot;SMTP (Port 25)&quot;| MS1[(&quot;Mail Server Gửi&lt;br/&gt;Message Queue&quot;)]
+    MS1 --&gt;|&quot;SMTP (Port 25)&quot;| MS2[(&quot;Mail Server Nhận&lt;br/&gt;Mailbox người dùng&quot;)]
+    MS2 --&gt;|&quot;POP3 (Port 110)&quot;| C2[&quot;User Agent&lt;br/&gt;(Người nhận)&quot;]</div></div>
+<ul><li><strong>Quy tắc phiên SMTP chuẩn:</strong><ul><li>Lệnh Client: <code>HELO &lt;tên&gt;</code>, <code>MAIL FROM:&lt;email_gửi&gt;</code>, <code>RCPT TO:&lt;email_nhận&gt;</code>, <code>DATA</code>, nội dung thư kết thúc bằng <strong>một dòng chỉ có dấu chấm</strong> (<code>\r\n.\r\n</code>), <code>QUIT</code>.</li><li>Mã Server: <code>220</code> (Sẵn sàng), <code>250</code> (Thành công / OK), <code>354</code> (Bắt đầu nhập nội dung sau <code>DATA</code>), <code>221</code> (Đóng kết nối).</li></ul></li></ul>
+<h4 id="sec-114">Dạng bài tập: Cho phiên SMTP bị xóa đi vài dòng, phải viết lại cho đúng!</h4>
+<blockquote><strong>Đề luyện tập 1 (Điền vào chỗ <code>...</code>):</strong><br>```text<br>S: 220 huce.edu.vn ESMTP Ready<br>C: (1) _________________________<br>S: 250 Hello sinhvien<br>C: MAIL FROM:&lt;an@ktht.net&gt;<br>S: (2) _________________________<br>C: (3) _________________________<br>S: 250 bao@huce.edu.vn... Recipient OK<br>C: DATA<br>S: (4) _________________________<br>C: Chao Bao, mai thi cuoi ky nhe!<br>C: (5) _________________________<br>S: 250 Message accepted for delivery<br>C: (6) _________________________<br>S: (7) _________________________<br>```<br><strong>Đáp án chuẩn:</strong><br>* <code>(1)</code> <code>HELO sinhvien</code><br>* <code>(2)</code> <code>250 an@ktht.net... Sender OK</code><br>* <code>(3)</code> <code>RCPT TO:&lt;bao@huce.edu.vn&gt;</code><br>* <code>(4)</code> <code>354 Enter mail, end with &quot;.&quot; on a line by itself</code><br><em> <code>(5)</code> <code>.</code> </em>(hoặc <code>\r\n.\r\n</code>)*<br>* <code>(6)</code> <code>QUIT</code><br>* <code>(7)</code> <code>221 huce.edu.vn closing connection</code></blockquote>
+<hr>
+<h3 id="sec-143">2.3. Giao thức POP3 (Tải thư — Cổng <code>110</code>, chạy trên TCP)</h3>
+<ul><li><strong>3 pha của một phiên POP3:</strong><ol><li><strong>Authentication (Xác thực):</strong> <code>USER &lt;tên&gt;</code> <span class="math-inline">$\to$</span> <code>PASS &lt;mật khẩu&gt;</code>.</li><li><strong>Transaction (Giao dịch):</strong> <code>STAT</code> (xem số thư + tổng byte), <code>LIST</code> (liệt kê STT và kích thước từng thư), <code>RETR &lt;số&gt;</code> (tải thư), <code>DELE &lt;số&gt;</code> (đánh dấu xóa), <code>RSET</code> (hủy đánh dấu xóa).</li><li><strong>Update (Cập nhật):</strong> <code>QUIT</code> — lúc này Server mới <strong>xóa thật</strong> các thư đã đánh dấu <code>DELE</code>.</li></ol></li><li><strong>Mã phản hồi POP3 chỉ có 2 dạng:</strong> <strong><code>+OK</code></strong> (thành công) và <strong><code>-ERR</code></strong> (lỗi).</li><li><strong>Ví dụ phiên POP3 chuẩn:</strong><pre><code>  S: +OK POP3 server ready
+  C: USER bao456              -&gt; S: +OK
+  C: PASS happy               -&gt; S: +OK successfully logged
+  C: LIST                     -&gt; S: +OK / 1 498 / 2 912 / .
+  C: RETR 1                   -&gt; S: +OK &lt;noi dung thu 1&gt; \r\n.\r\n
+  C: DELE 1                   -&gt; S: +OK email 1 marked
+  C: QUIT                     -&gt; S: +OK Goodbye</code></pre></li></ul>
+<hr>
+<h2 id="sec-162">CHUYÊN ĐỀ 3. WINSOCK API &amp; SƠ ĐỒ CLIENT–SERVER <em>(Thuộc lòng)</em></h2>
+<h3 id="sec-164">3.1. Chuyển đổi Byte Order: <code>htons()</code> và <code>ntohs()</code></h3>
+<ul><li>Các máy tính khác nhau lưu số nguyên nhiều byte theo thứ tự khác nhau (Little-Endian vs Big-Endian), nên chuẩn mạng quy định dùng chung <strong>Network Byte Order (Big-Endian)</strong>.</li><li><strong><code>htons(hostshort)</code></strong> (<em>Host to Network Short</em>): Chuyển số cổng 16-bit từ máy sang dạng mạng <strong>trước khi</strong> gán vào <code>sockaddr_in.sin_port</code> để gửi/bind.</li><li><strong><code>ntohs(netshort)</code></strong> (<em>Network to Host Short</em>): Chuyển số cổng 16-bit từ dạng mạng về dạng máy <strong>sau khi</strong> nhận.</li></ul>
+<h3 id="sec-169">3.2. Các hàm Socket API cốt lõi</h3>
+<div class="table-wrap"><table><thead><tr><th>Hàm</th><th>Chức năng</th><th>Phía dùng</th></tr></thead><tbody><tr><td><code>socket(AF_INET, SOCK_STREAM, 0)</code></td><td>Tạo socket TCP mới, trả về descriptor</td><td>Cả Client &amp; Server</td></tr><tr><td><code>connect(s, &amp;addr, len)</code></td><td>Thiết lập kết nối TCP tới Server (<code>host</code>, <code>port</code>)</td><td><strong>Chỉ Client</strong></td></tr><tr><td><code>bind(s, &amp;addr, len)</code></td><td>Gắn địa chỉ IP và cổng cố định cho Master socket</td><td><strong>Chỉ Server</strong></td></tr><tr><td><code>listen(s, backlog)</code></td><td>Đưa Master socket vào trạng thái lắng nghe</td><td><strong>Chỉ Server</strong></td></tr><tr><td><code>accept(s, &amp;addr, &amp;len)</code></td><td>Chấp nhận kết nối từ Client, trả về <strong>Slave socket</strong></td><td><strong>Chỉ Server</strong></td></tr><tr><td><code>send(s, buf, len, 0)</code></td><td>Gửi dữ liệu qua socket đã kết nối</td><td>Cả Client &amp; Server</td></tr><tr><td><code>recv(s, buf, len, 0)</code></td><td>Nhận dữ liệu từ socket (trả <code>0</code> nếu bên kia đóng, <code>-1</code> nếu lỗi)</td><td>Cả Client &amp; Server</td></tr><tr><td><code>closesocket(s)</code></td><td>Đóng kết nối và giải phóng socket</td><td>Cả Client &amp; Server</td></tr></tbody></table></div>
+<h3 id="sec-181">3.3. Sơ đồ trình tự gọi hàm Client–Server <em>(Học thuộc lòng)</em></h3>
+<div class="mermaid-wrap"><div class="mermaid">sequenceDiagram
+    participant SV as SERVER (Master &amp; Slave)
+    participant CL as CLIENT
+    Note over SV: 1. socket()&lt;br/&gt;2. bind(IP, port)&lt;br/&gt;3. listen()
+    Note over CL: 1. socket()
+    CL-&gt;&gt;SV: 2. connect(IP_Server, port)  &lt;--&gt;  4. accept() tạo Slave socket
+    loop Trao đổi dữ liệu
+        CL-&gt;&gt;SV: 3. send(yêu cầu)  --&gt;  5. recv() nhận yêu cầu
+        SV-&gt;&gt;CL: 6. send(phản hồi) --&gt;  4. recv() nhận phản hồi
+    end
+    Note over CL: 5. closesocket()
+    Note over SV: 7. closesocket(slave)&lt;br/&gt;quay lại accept()</div></div>
+<hr>
+<h2 id="sec-200">CHUYÊN ĐỀ 4. KIẾN TRÚC TOÀN BỘ FRAMEWORK THẦY PHONG <em>(Theo sơ đồ bảng)</em></h2>
+<h3 id="sec-202">4.1. Sơ đồ Class toàn hệ thống Thầy vẽ trên bảng</h3>
+<div class="mermaid-wrap"><div class="mermaid">classDiagram
+    class CmdLineInterface {
+        #initCmd()
+        +addCmd(name, func)
+        +run()
+    }
+    class MyClientCLI
+    class MyServerCLI
+    CmdLineInterface &lt;|-- MyClientCLI
+    CmdLineInterface &lt;|-- MyServerCLI
+
+    class Socket {
+        +startUp()
+        +cleanUp()
+        +close()
+    }
+    class TcpSocket {
+        +connect()
+        +send()
+        +recv()
+        +recvLine()
+    }
+    class TcpServerSocket {
+        +setListen()
+        +accept()
+    }
+    Socket &lt;|-- TcpSocket
+    Socket &lt;|-- TcpServerSocket
+
+    class TcpClient {
+        #TcpSocket localsocket
+        +open()
+        +close()
+        +sendStringRequest()
+        +recvDataBuffer()
+    }
+    class MyClient
+    TcpClient &lt;|-- MyClient
+    TcpClient o-- TcpSocket
+    MyClientCLI o-- MyClient
+
+    class TCPServer {
+        #TcpServerSocket master
+        +start()
+        +stop()
+        +run()
+        #startNewSession(slave)
+    }
+    class MyServer
+    class Session {
+        #TcpSocket slave
+        +isQuit()
+    }
+    class MySession
+    class ServerConfig
+    class Account
+    TCPServer &lt;|-- MyServer
+    Session &lt;|-- MySession
+    TCPServer o-- TcpServerSocket
+    TCPServer --&gt; TcpSocket
+    TCPServer --&gt; Session
+    TCPServer o-- ServerConfig
+    ServerConfig o-- Account
+    MyServerCLI o-- MyServer</div></div>
+<h3 id="sec-270">4.2. Hai lưu đồ <code>startNewSession</code> Thầy vẽ trên bảng (Ảnh 2 &amp; Ảnh 5)</h3>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    subgraph M1[&quot;Mô hình 1: Phiên lặp giữ kết nối (Ảnh 2)&quot;]
+        A1([&quot;StartNewSession&quot;]) --&gt; A2[/&quot;Nhận Slave socket&quot;/] --&gt; A3{&quot;isConnected?&quot;}
+        A3 --&gt;|&quot;Đúng&quot;| A4[&quot;send / recv&quot;] --&gt; A3
+        A3 --&gt;|&quot;Sai&quot;| A5([&quot;quit&quot;])
+    end
+    subgraph M2[&quot;Mô hình 2: Phiên hỏi-đáp 1 lần (Ảnh 5)&quot;]
+        B1([&quot;StartNewSession&quot;]) --&gt; B2[/&quot;Nhận Slave socket&quot;/] --&gt; B3[&quot;recv()&quot;] --&gt; B4[&quot;Xử lý yêu cầu&quot;] --&gt; B5[&quot;send()&quot;] --&gt; B6([&quot;quit&quot;])
+    end</div></div>
+<pre><code class="language-cpp">// Code chuẩn Mô hình 1 (EchoTcpServer — giữ kết nối cho tới khi Client đóng):
+void EchoTcpServer::startNewSession(TcpSocket slave) {
+    char buf[256];
+    try {
+        while (true) {
+            int n = slave.recv(buf, sizeof(buf));
+            if (n &lt;= 0) break;       // Client đóng hoặc lỗi -&gt; thoát
+            slave.send(buf, n);      // Gửi trả lại đúng dữ liệu vừa nhận
+        }
+    } catch (SocketException&amp; e) {
+        cerr &lt;&lt; e.what() &lt;&lt; endl;
+    }
+    slave.close();
+}</code></pre>
+<hr>
+<h2 id="sec-303">CHUYÊN ĐỀ 5. TỰ LUẬN CODE (&gt; 3 ĐIỂM) — CLI HƯỚNG ĐỐI TƯỢNG &amp; <code>EchoTcpClient</code></h2>
+<h3 id="sec-305">5.1. Cách triển khai CLI hướng đối tượng (<code>CmdLineInterface</code>)</h3>
+<ul><li><strong>Nguyên lý hoạt động của <code>run()</code>:</strong> Vòng lặp <code>while (bRunning)</code>:<ol><li><code>showCmdPrompt()</code> (in dấu nhắc, vd <code>Echo&gt;</code>).</li><li><code>readCmd(cmd)</code> (đọc dòng lệnh từ bàn phím).</li><li><code>parseCmd(cmd, cmd_argv, cmd_argc)</code> (tách từ vào <code>cmd_argv[]</code>, <code>cmd_argv[0]</code> là tên lệnh).</li><li><code>doCmd(...)</code> gọi con trỏ hàm đã đăng ký trong <code>addCmd(...)</code> qua macro <code>CLI_CAST</code>.</li></ol></li></ul>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    A([&quot;run()&quot;]) --&gt; B[&quot;showCmdPrompt()&lt;br/&gt;in dấu nhắc&quot;] --&gt; C[&quot;readCmd()&lt;br/&gt;đọc phím&quot;] --&gt; D[&quot;parseCmd()&lt;br/&gt;tách cmd_argv, cmd_argc&quot;] --&gt; E[&quot;doCmd()&lt;br/&gt;gọi hàm qua CLI_CAST&quot;] --&gt; B</div></div>
+<ul><li><strong>Lệnh <code>addCmd</code> ở Client gửi lên / Đăng ký lệnh mới:</strong><ol><li>Khai báo hàm thành phần <code>void doTenLenh(string cmd_argv[], int cmd_argc);</code> trong lớp <code>...CLI</code>.</li><li>Trong <code>initCmd()</code>, đăng ký bằng:<pre><code>     addCmd(&quot;tenlenh&quot;, CLI_CAST(&amp;MyCLI::doTenLenh));</code></pre></li><li>Viết thân hàm <code>doTenLenh</code> kiểm tra <code>cmd_argc</code> và gọi phương thức của đối tượng <code>client</code> (ví dụ <code>client.echo(...)</code>).</li></ol></li></ul>
+<h3 id="sec-324">5.2. Code mẫu chuẩn <code>EchoTcpClient</code> &amp; <code>EchoCLI</code> <em>(Phải thuộc cách viết)</em></h3>
+<h4 id="sec-326">A. Lớp <code>EchoTcpClient</code> kế thừa <code>TcpClient</code></h4>
+<pre><code class="language-cpp">// echotcpclient.h
+#include &quot;tcpclient.h&quot;
+
+class EchoTcpClient : public TcpClient {
+private:
+    string myMsg = &quot;Hello Echo Client&quot;;
+public:
+    EchoTcpClient() : TcpClient() {}
+    string echo(const string&amp; message);
+    string echo() { return echo(myMsg); }
+};
+
+// echotcpclient.cpp
+string EchoTcpClient::echo(const string&amp; message) {
+    this-&gt;sendStringRequest(message);               // Gửi bản tin
+    char buffer[256];
+    int bytes = this-&gt;recvDataBuffer(buffer, 255);  // Chừa 1 byte cho &#x27;\0&#x27;
+    if (bytes &gt; 0) {
+        buffer[bytes] = &#x27;\0&#x27;;
+    } else {
+        buffer[0] = &#x27;\0&#x27;;
+    }
+    return string(buffer);
+}</code></pre>
+<h4 id="sec-354">B. Lớp <code>EchoCLI</code> kế thừa <code>CmdLineInterface</code> + Thêm lệnh bằng <code>addCmd</code></h4>
+<pre><code class="language-cpp">// echocli.h
+#include &quot;cli.h&quot;
+#include &quot;echotcpclient.h&quot;
+
+class EchoCLI : public CmdLineInterface {
+private:
+    EchoTcpClient client;
+public:
+    EchoCLI() : CmdLineInterface(&quot;Echo&gt; &quot;) { initCmd(); }
+protected:
+    void initCmd() override {
+        addCmd(&quot;open&quot;,  CLI_CAST(&amp;EchoCLI::doOpen));
+        addCmd(&quot;echo&quot;,  CLI_CAST(&amp;EchoCLI::doEcho));
+        addCmd(&quot;close&quot;, CLI_CAST(&amp;EchoCLI::doClose));
+        addCmd(&quot;help&quot;,  CLI_CAST(&amp;EchoCLI::doHelp));
+    }
+private:
+    void doOpen(string cmd_argv[], int cmd_argc);
+    void doEcho(string cmd_argv[], int cmd_argc);
+    void doClose(string cmd_argv[], int cmd_argc);
+    void doHelp(string cmd_argv[], int cmd_argc);
+};</code></pre>
+<pre><code class="language-cpp">// Cài đặt xử lý open &amp; echo
+void EchoCLI::doOpen(string cmd_argv[], int cmd_argc) {
+    if (cmd_argc != 3) {
+        cerr &lt;&lt; &quot;Cu phap: open &lt;hostname&gt; &lt;port&gt;\n&quot;;
+        return;
+    }
+    if (client.isConnected()) {
+        cout &lt;&lt; &quot;Da ket noi roi!\n&quot;;
+        return;
+    }
+    if (client.open(cmd_argv[1], (unsigned short)atoi(cmd_argv[2].c_str())))
+        cout &lt;&lt; &quot;Connected.\n&quot;;
+}
+
+void EchoCLI::doEcho(string cmd_argv[], int cmd_argc) {
+    if (!client.isConnected()) {
+        cout &lt;&lt; &quot;Not connected\n&quot;;
+        return;
+    }
+    if (cmd_argc == 2) {
+        cout &lt;&lt; &quot;Server response: &quot; &lt;&lt; client.echo(cmd_argv[1]) &lt;&lt; endl;
+    } else if (cmd_argc == 1) {
+        cout &lt;&lt; &quot;Message: &quot;;
+        string msg;
+        getline(cin, msg);
+        cout &lt;&lt; &quot;Server response: &quot; &lt;&lt; client.echo(msg) &lt;&lt; endl;
+    } else {
+        cerr &lt;&lt; &quot;Cu phap: echo [msg]\n&quot;;
+    }
+}</code></pre>
+<h4 id="sec-413">C. Hàm <code>main()</code> chuẩn chạy chương trình Client</h4>
+<pre><code class="language-cpp">int main() {
+    Socket::startUp();
+    EchoCLI cli;
+    cli.run();
+    Socket::cleanUp();
+    return 0;
+}</code></pre>
+<hr>
+<h2 id="sec-426">CHUYÊN ĐỀ 6. ĐỀ THI THỬ CUỐI KỲ (TỰ LUYỆN CÓ ĐÁP ÁN)</h2>
+<h3 id="sec-428">Phần I. Câu hỏi lý thuyết &amp; bài tập ngắn</h3>
+<ol><li><strong>Lõi Internet sử dụng thiết bị gì và kỹ thuật chuyển mạch nào?</strong><ul><li><em>Đáp án:</em> <strong>Router</strong> và <strong>Chuyển mạch gói (Packet Switching)</strong> theo nguyên lý Store-and-Forward.</li></ul></li><li><strong>Nếu một trang Web có 1 file HTML + 3 ảnh, tổng thời gian tải bằng Nonpersistent HTTP (tuần tự) là bao nhiêu RTT (bỏ qua <span class="math-inline">$t_{\text{file}}$</span>)?</strong><ul><li><em>Đáp án:</em> <span class="math-inline">$(1 + 3) \times 2\text{RTT} = \mathbf{8\text{RTT}}$</span>. <em>(Nếu dùng Persistent HTTP không pipeline: <span class="math-inline">$2 + 3 = 5\text{RTT}$</span>; có pipeline: <span class="math-inline">$2 + 1 = 3\text{RTT}$</span>)</em>.</li></ul></li><li><strong>Điền 3 dòng bị thiếu trong phiên SMTP sau:</strong><pre><code>   S: 220 mail.huce.edu.vn Ready
+   C: HELO An
+   S: 250 Hello An
+   C: (1) _______________
+   S: 250 Sender OK
+   C: RCPT TO:&lt;binh@huce.edu.vn&gt;
+   S: 250 Recipient OK
+   C: (2) _______________
+   S: 354 Start mail input; end with &lt;CRLF&gt;.&lt;CRLF&gt;
+   C: Xin chao Binh
+   C: (3) _______________
+   S: 250 OK</code></pre><ul><li><em>Đáp án:</em> <code>(1) MAIL FROM:&lt;an@huce.edu.vn&gt;</code>, <code>(2) DATA</code>, <code>(3) .</code> (hoặc <code>\r\n.\r\n</code>).</li></ul></li><li><strong>Trong POP3, lệnh nào đánh dấu xóa thư và lệnh nào xóa thư thật sự?</strong><ul><li><em>Đáp án:</em> <code>DELE &lt;id&gt;</code> chỉ đánh dấu xóa; <strong><code>QUIT</code></strong> (pha Update) mới xóa thật.</li></ul></li><li><strong>Viết đúng thứ tự các hàm Socket API bên Server TCP:</strong><ul><li><em>Đáp án:</em> <code>socket()</code> <span class="math-inline">$\to$</span> <code>bind()</code> <span class="math-inline">$\to$</span> <code>listen()</code> <span class="math-inline">$\to$</span> <code>accept()</code> <span class="math-inline">$\to$</span> <code>recv()</code> / <code>send()</code> <span class="math-inline">$\to$</span> <code>closesocket(slave)</code>.</li></ul></li><li><strong>Vì sao phải dùng <code>htons(port)</code> trước khi gán vào <code>sin_port</code>?</strong><ul><li><em>Đáp án:</em> Để đổi số nguyên 16-bit từ định dạng bộ nhớ máy (<em>Host Byte Order</em>) sang chuẩn mạng (<em>Network Byte Order — Big-Endian</em>).</li></ul></li></ol>
+<h3 id="sec-456">Phần II. Tự luận lập trình (&gt; 3 điểm)</h3>
+<blockquote><strong>Đề tự luận mẫu:</strong> Sử dụng bộ thư viện <code>CmdLineInterface</code> và <code>TcpClient</code> của môn học:<br>1. Khai báo lớp <code>EchoTcpClient</code> kế thừa <code>TcpClient</code> và viết phương thức <code>string echo(const string&amp; msg)</code> gửi thông điệp lên Server và nhận phản hồi (tối đa 255 ký tự).<br>2. Khai báo lớp <code>EchoCLI</code> kế thừa <code>CmdLineInterface</code>, đăng ký thêm lệnh <code>&quot;ping&quot;</code> bằng <code>addCmd</code> sao cho khi người dùng gõ <code>ping</code>, Client gửi chuỗi <code>&quot;PING\r\n&quot;</code> lên Server và in kết quả trả về (nếu chưa kết nối thì báo <code>&quot;Chua ket noi&quot;</code>).<br><strong>Đáp án gợi ý:</strong><br>* Câu 1: Xem mục 5.2.A ở trên.<br>* Câu 2:<br>  * Trong <code>EchoCLI</code> khai báo <code>void doPing(string cmd_argv[], int cmd_argc);</code><br>  * Trong <code>initCmd()</code> thêm: <code>addCmd(&quot;ping&quot;, CLI_CAST(&amp;EchoCLI::doPing));</code><br>  * Cài đặt:<br>    ```cpp<br>    void EchoCLI::doPing(string cmd_argv[], int cmd_argc) {<br>        if (!client.isConnected()) {<br>            cout &lt;&lt; &quot;Chua ket noi&quot; &lt;&lt; endl;<br>            return;<br>        }<br>        cout &lt;&lt; &quot;Phan hoi: &quot; &lt;&lt; client.echo(&quot;PING\r\n&quot;) &lt;&lt; endl;<br>    }<br>    ```</blockquote>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</body>
+</html>
