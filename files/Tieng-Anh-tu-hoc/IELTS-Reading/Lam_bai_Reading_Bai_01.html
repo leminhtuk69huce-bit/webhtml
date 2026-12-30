@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading — Bài Đọc Số 01</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    --border: #cbd5e1;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --bad: #dc2626;
+    --bad-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: #0f172a; color: #fff;
+    padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  header h1 { margin: 0; font-size: 17px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 6px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .timer-box { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  #timer { font-size: 17px; font-weight: 700; background: #1e293b; padding: 4px 10px; border-radius: 6px; }
+  button { cursor: pointer; border: none; border-radius: 6px; font-weight: 600; }
+  .btn-sm { background: #334155; color: #fff; padding: 5px 10px; font-size: 12.5px; }
+  .btn-primary { background: var(--accent); color: #fff; padding: 11px 22px; font-size: 15px; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { background: #0f172a; color: #fff; padding: 10px 18px; font-size: 14px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .split {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 14px;
+    padding: 14px;
+    height: calc(100vh - 60px);
+  }
+  .pane {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    overflow-y: auto;
+  }
+  .pane h2 { margin-top: 0; font-size: 19px; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+  .pane h3 { color: #0f766e; margin-top: 18px; font-size: 15.5px; }
+  .instruction { background: #f0fdfa; border-left: 4px solid var(--accent); padding: 9px 12px; border-radius: 4px; margin: 12px 0; font-size: 13.5px; }
+  .q-item { margin: 12px 0; padding-bottom: 10px; border-bottom: 1px dashed #e2e8f0; font-size: 14.5px; }
+  .q-item label { display: block; margin: 3px 0; cursor: pointer; padding: 2px 5px; border-radius: 4px; }
+  .q-item label:hover { background: #f8fafc; }
+  input[type="text"], select {
+    border: 1.5px solid #94a3b8; border-radius: 5px; padding: 4px 8px; font-size: 14px; background: #fff;
+  }
+  input[type="text"]:focus, select:focus { outline: none; border-color: var(--accent); }
+  .match-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; }
+  .actions { display: flex; gap: 10px; justify-content: center; margin: 16px 0; flex-wrap: wrap; }
+  #summary { display: none; max-width: 960px; margin: 16px auto 50px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .score-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
+  .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; text-align: center; }
+  .stat .num { font-size: 24px; font-weight: 800; color: var(--accent); }
+  .stat .lbl { font-size: 12.5px; color: var(--muted); }
+  table.review { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+  table.review th, table.review td { border: 1px solid #e2e8f0; padding: 6px 9px; text-align: left; }
+  table.review th { background: #f1f5f9; }
+  tr.ok { background: var(--ok-bg); }
+  tr.bad { background: var(--bad-bg); }
+  .badge-ok { color: var(--ok); font-weight: 700; }
+  .badge-bad { color: var(--bad); font-weight: 700; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; height: auto; } .pane { max-height: 70vh; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>IELTS Academic Reading — Bài 01</h1>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(1, this)">Passage 1 (1–13)</button>
+    <button class="tab" onclick="showTab(2, this)">Passage 2 (14–27)</button>
+    <button class="tab" onclick="showTab(3, this)">Passage 3 (28–40)</button>
+  </div>
+  <div class="timer-box">
+    <span id="timer">60:00</span>
+    <button class="btn-sm" onclick="startTimer()">Bắt đầu</button>
+    <button class="btn-sm" onclick="pauseTimer()">Dừng</button>
+    <button class="btn-sm" onclick="resetTimer()">Đặt lại</button>
+  </div>
+</header>
+
+<!-- PASSAGE 1 -->
+<section id="p1" class="panel active">
+  <div class="split">
+    <div class="pane">
+      <h2>Passage 1: The animal that regrows its head</h2>
+      <p>In a windowless lab at the University of Galway in Ireland, there’s a fish tank containing an extraordinary creature. Perched on blue cocktail sticks like lollipops, rows of seashells are coated in a strange “living hair”, buffeted by gently flowing seawater. This colony of tiny marine animals – known as “snail fur” – was harvested in Irish rockpools off the backs of hermit crabs, and is related to jellyfish, corals and sea anemones.</p>
+      <p>Each no bigger than a baby’s eyelash, they are called <em>Hydractinia</em>, and up close resemble a tree, each with a foot, a trunk and a tentacled head used for catching tasty passing detritus. They also have a superpower: when grazing fish frequently bite off those tentacle heads, they re-sprout to their former hirsute glory within a week.</p>
+      <p>It’s this talent that has captured the attention of Uri Frank and colleagues at Galway’s Regenerative Medicine Institute. Along with a growing number of researchers, he claims that the tissue regeneration seen in creatures like <em>Hydractinia</em> could be an ancient power possessed by most animals, including humans – it’s just dormant. So, how does this “snail fur” regrow itself? And could it hold the key to tissue regeneration in human beings too?</p>
+      <p>Many animals can regenerate body parts, from starfish to salamanders. But primitive snail fur is unusual, not least because its abilities are so extreme.</p>
+      <h3>Marshalling stem cells</h3>
+      <p>The key to <em>Hydractinia</em>’s regenerative talent is the fact that it retains its embryonic stem cells for life. This means that any wound healing process doesn’t just produce a scab and a scar but a whole new body part as it would in an embryo, even a head.</p>
+      <p>At a gathering of developmental biologists earlier this year, Frank showed a video of the creature’s head-budding process in action, embryonic stem cells that had been genetically altered to glow green rushing to the neck end of a headless <em>Hydractinia</em>. Attendees were agog. As one tweeted: “Uri Frank shows timelapse movie of <em>Hydractinia</em> stem cells physically moving across to head (wound site) – Wow!”</p>
+      <p>Since recording that video the Galway team have been working to understand how <em>Hydractinia</em> rebuilds its severed body and hope to publish their findings shortly in a scientific journal. While they’re keeping schtum about the details, the paper will focus on how the creature marshalls its stem cells to regrow its head – for example, how stem cells know the head’s missing – and where exactly the embryonic stem cells come from.</p>
+      <p>Studying <em>Hydractinia</em> has also led Frank and colleagues to ask a bigger question: why can only a few animals regenerate while most can’t? A salamander can regrow a lost tail but closely related frogs can’t regrow a lost limb. And if a tiny marine creature can regrow its own head, why can’t humans even regrow their adult teeth? After all, says Frank, it’s not as if human and <em>Hydractinia</em> stem cell systems are so very different.</p>
+      <h3>Ancient ancestor</h3>
+      <p>Key stem cell processes are ancient and common to many animal species. For instance, the complex “Wnt” signalling system, which controls stem cells in developing embryos and, when uncontrolled, causes cancer, is very similar in all animals, including <em>Hydractinia</em> and people. It’s one of a handful of complex stem cell systems, each involving hundreds of elements, which have remained the same since <em>Hydractinia</em> branched off the evolutionary tree that eventually led to us around 600 million years ago.</p>
+      <p>Over the past decade or so, researchers have started to believe that stem cells first evolved in a creature even more ancient than <em>Hydractinia</em>, whose soft body has long since dissolved in ancient seabeds. In this as-yet-unknown creature, the power of regeneration may have first evolved, says Frank, endowing all later animals with a basic toolkit for regrowing lost body parts – one which mainly lies dormant in present-day life.</p>
+      <p>“It’s maybe not such a crazy idea. Stem cell systems are enormously complex and 600 million years may not be long enough to reinvent another system from scratch. So it’s more likely to believe that our stem cell system and <em>Hydractinia</em>’s stem cell system were actually inherited from a common ancestor,” says Frank. “And if you think about it, <em>Hydractinia</em> can grow a new head and, although we cannot as adults, we can do that as embryos when we make our own head. So it is possible that this ability to do so is switched off in human adults and in <em>Hydractinia</em> it’s not.”</p>
+      <p>This theory ties in with a study published last year in the journal <em>Nature</em>, about two varieties of an ancient form of flatworm, the planarian. This worm has been studied for over a century because of its amazing regenerative powers. Slice them up into tiny pieces and some planarian worms can regrow their bodies from even the tiniest tailpiece. Others need most of their body intact to regrow a head. Until now, that is.</p>
+      <p>Researchers at the Max Planck Institute tested the idea that all planarian flatworms have the same regenerative superpowers but that in some it’s switched off early in development. They were right. With a relatively simple tweak to the stem cell system of a developing embryo they turned a creature that in nature couldn’t regrow a head out of a tiny tailpiece, into one that could.</p>
+      <p>In Galway, Frank hopes his research will help to explain the apparently miraculous results from planarian experiments and unravel other mysteries, too. Why, for instance, do planarians easily grow new tails when <em>Hydractinia</em> struggles to regrow its foot? One idea is that body symmetry – front/back or left-right as in planarians and humans but not snail fur – may dictate where stem cells in the body can migrate to.</p>
+      <p>In theory, it’s possible that humans may harbour the same dormant regenerative superpowers as snail fur and flatworms, however far they seem from humans. At the most basic cellular level there are striking similarities. Studying them could teach us how to regrow damaged or lost body parts too. “While there’s no market for regrowing human heads,” says Frank, “wouldn’t it be great if we could repair spinal cords, damaged hearts, damaged kidneys, hands and any other organs we might lose?”</p>
+      <p>The flatworm studies imply this might not be quite as unthinkable as once thought. The Victorian father of regenerative science, Thomas Hunt Morgan carried out flatworm experiments that showed their amazing powers to regrow a whole body from a stump in 1901. But he abandoned the study, writing: “We will never understand the phenomena of development and regeneration.”</p>
+      <p>Clearly, there are many mysteries of regeneration still to be revealed, yet now it seems that a tiny creature living in a fish tank in Galway and its ilk could help us unlock the bizarre process of regrowing body parts sooner than we thought.</p>
+    </div>
+    <div class="pane">
+      <h2>Questions 1–13</h2>
+      <div class="instruction"><strong>Questions 1–5:</strong> Choose <strong>TRUE</strong>, <strong>FALSE</strong>, or <strong>NOT GIVEN</strong>.</div>
+      <div class="q-item"><strong>1.</strong> “Snail fur” is related to jellyfish, corals and sea anemones. <select id="q1"><option value="">--</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q-item"><strong>2.</strong> <em>Hydractinia</em> can regrow its head within a day. <select id="q2"><option value="">--</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q-item"><strong>3.</strong> Uri Frank thinks that even humans can possess regenerating powers. <select id="q3"><option value="">--</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q-item"><strong>4.</strong> Snail fur is similar to salamanders and starfish. <select id="q4"><option value="">--</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q-item"><strong>5.</strong> Healing in <em>Hydractinia</em> produces a new body part. <select id="q5"><option value="">--</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+
+      <div class="instruction"><strong>Questions 6–8:</strong> Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>.</div>
+      <div class="q-item"><p><strong>6.</strong> Which of the following <strong>DIDN'T</strong> happen at a gathering of developmental biologists?</p>
+        <label><input type="radio" name="q6" value="A"> <strong>A.</strong> Uri Frank showed a video of <em>Hydractinia</em> regenerating its head.</label>
+        <label><input type="radio" name="q6" value="B"> <strong>B.</strong> Some stem cells of the creature were glowing green.</label>
+        <label><input type="radio" name="q6" value="C"> <strong>C.</strong> Attendants were astonished by the show.</label>
+        <label><input type="radio" name="q6" value="D"> <strong>D.</strong> A research conference afterwards took place.</label>
+      </div>
+      <div class="q-item"><p><strong>7.</strong> The Galway team will focus on what in their future paper?</p>
+        <label><input type="radio" name="q7" value="A"> <strong>A.</strong> How <em>Hydractinia</em> manages to regrow its head.</label>
+        <label><input type="radio" name="q7" value="B"> <strong>B.</strong> How stem cells know that the head is missing.</label>
+        <label><input type="radio" name="q7" value="C"> <strong>C.</strong> Where the stem cells come from.</label>
+        <label><input type="radio" name="q7" value="D"> <strong>D.</strong> All of the above.</label>
+      </div>
+      <div class="q-item"><p><strong>8.</strong> According to Uri Frank and his team:</p>
+        <label><input type="radio" name="q8" value="A"> <strong>A.</strong> human and <em>Hydractinia</em> stem cells are similar.</label>
+        <label><input type="radio" name="q8" value="B"> <strong>B.</strong> most organisms can regenerate themselves.</label>
+        <label><input type="radio" name="q8" value="C"> <strong>C.</strong> frogs can regrow lost limbs.</label>
+        <label><input type="radio" name="q8" value="D"> <strong>D.</strong> salamanders and frogs are not closely related.</label>
+      </div>
+
+      <div class="instruction"><strong>Questions 9–13:</strong> Write <strong>ONLY ONE WORD</strong> from the passage.</div>
+      <div class="q-item"><strong>9.</strong> The “Wnt” signalling system can cause <input type="text" id="q9"> if uncontrolled.</div>
+      <div class="q-item"><strong>10.</strong> Human and <em>Hydractinia</em> stem cells might actually be from a common <input type="text" id="q10">.</div>
+      <div class="q-item"><strong>11.</strong> The thing that dictates where stem cells in the body can migrate to might be body <input type="text" id="q11">.</div>
+      <div class="q-item"><strong>12.</strong> Humans might possibly harbour the same <input type="text" id="q12"> regenerative superpowers as snail fur and flatworms.</div>
+      <div class="q-item"><strong>13.</strong> Thomas Hunt Morgan said that we will never understand the <input type="text" id="q13"> of development and regeneration.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSAGE 2 -->
+<section id="p2" class="panel">
+  <div class="split">
+    <div class="pane">
+      <h2>Passage 2: All The Ways Women Are Still Pressured To Put Family Before Career</h2>
+      <p><strong>(A)</strong> There’s no denying that women around the world have made great strides toward equality in the past century. One hundred years ago, women in the United States still didn’t have the right to vote, and very few were allowed to pursue higher education or a meaningful career outside of their household duties. Fast forward to today, and more than 70 percent of women between the ages of 20 and 54 are active members of the national workforce. On top of this, 2015 marked the first year when women were, on average, more likely to have a bachelor’s degree than men, and this trend is on the rise.</p>
+      <p><strong>(B)</strong> But despite all this newfound opportunity, the prevailing societal attitudes about what women are historically supposed to value still have a long way to go. That’s why we’ve partnered with SK-II to learn more about all of the ways women are still pressured to stick to outdated gender norms. “Women have won unprecedented rights thanks to the feminist movement, but as a society, we still expect women to prioritize family over career, or even over their own needs,” says Silvia Dutchevici, president and founder of the Critical Therapy Center in New York City. Dutchevici says many women feel pressure to “have it all,” meaning both a thriving career and the perfect family, but that can be very difficult to achieve.</p>
+      <p><strong>(C)</strong> “Most women try to balance work and family,” Dutchevici says, “but that balance is seldom equal.” In fact, she says working mothers — even those with partners — often find themselves essentially working two full-time jobs: keeping their career together while doing the brunt of housework, cooking and child-rearing. This happens for a variety of reasons, but societal expectations about the roles of women and men at home are still very much to blame, says Tamra Lashchyk, a Wall Street executive, business coach and author of the book <em>Lose the Gum: A Survival Guide to Women on Wall Street</em>.</p>
+      <p><strong>(D)</strong> “No matter how successful she is, the burden of running a household still falls on the woman’s shoulders,” Lashchyk says. “Men get more of a pass when it comes to these duties, especially those that involve children.” Lashchyk says much of this pressure on women to conform to a more domestic lifestyle comes from friends and family.</p>
+      <p><strong>(E)</strong> “In many people’s minds, a woman’s career success pales in comparison to having a family,” she says. “Especially if the woman is single, no matter how great her professional achievements, almost every single one of her conversations with her family will include questions about her romantic life or lack thereof. I could literally tell my family I’d cured cancer and the conversation would still end with, ‘But are you dating anyone?’” While covert societal expectations might contribute to some of this inequality, workplace policies on maternity and paternity leave can hold a lot of the blame.</p>
+      <p><strong>(F)</strong> “Unfortunately, many workplace policies regarding taking time off to care for family do not reflect the changing times,” Dutchevici says. “Both men and women suffer in their careers when they prioritize family, but women carry far harsher punishments. Their choice to take time off and start a family can result in lower pay, and fewer promotions in the future. The right to family leave is not a woman’s issue, it is a society’s issue, a family’s issue.” Lashchyk agrees with this sentiment. “There should be more flexibility and benefits [in the workplace], like longer periods of time for paternity leave… If paternity leave was extended, men could share a greater responsibility in child care, and they could also spend more time bonding with their infant children, which is beneficial for the entire family.”</p>
+      <p><strong>(G)</strong> Another less visible way the modern workplace forces women to choose family over career has to do with the fact that women are pushing back pregnancy, says Jeni Mayorskaya, a fertility expert and CEO of Stork Club, an online community for women dedicated to fertility issues. “Compared to our parents, our generation is having children a decade later,” Mayorskaya says. “Unfortunately, when we hit our mid-30s and we’re finally ready for that managing position or that title of a partner at a firm we fought so hard for, we have to think about putting our career on pause and becoming a mom.”</p>
+      <p><strong>(H)</strong> So what can women do to combat these societal pressures? Finding workplaces that offer flexible schedules, work-at-home opportunities and ample maternity and paternity leave is a good first step, but Dr. Neeta Bhushan, an emotional intelligence advocate and author, says women should also learn to put themselves first. “The first step is being mindful of your emotional health in your relationships with others and the relationship you have with yourself,” Bhushan says. “When you put yourself first, you are able to make a bigger impact on your community. This is different than being selfish — think beyond you. You want to make sure that you are being taken care of so that you can take care of others.”</p>
+    </div>
+    <div class="pane">
+      <h2>Questions 14–27</h2>
+      <div class="instruction"><strong>Questions 14–21:</strong> Which paragraph (<strong>A–H</strong>) contains the following information?</div>
+      <div class="match-row"><span><strong>14.</strong> Two “jobs” that women essentially do</span><select id="q14"></select></div>
+      <div class="match-row"><span><strong>15.</strong> Question about dating</span><select id="q15"></select></div>
+      <div class="match-row"><span><strong>16.</strong> Delaying pregnancy</span><select id="q16"></select></div>
+      <div class="match-row"><span><strong>17.</strong> The first year when women were more likely to have a bachelor’s degree</span><select id="q17"></select></div>
+      <div class="match-row"><span><strong>18.</strong> The reasons to put yourself first</span><select id="q18"></select></div>
+      <div class="match-row"><span><strong>19.</strong> The source of pressure to conform to a domestic lifestyle</span><select id="q19"></select></div>
+      <div class="match-row"><span><strong>20.</strong> Our expectations regarding women’s prioritization</span><select id="q20"></select></div>
+      <div class="match-row"><span><strong>21.</strong> Pros of extended paternity leave</span><select id="q21"></select></div>
+
+      <div class="instruction"><strong>Questions 22–27:</strong> Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>.</div>
+      <div class="q-item"><p><strong>22.</strong> One hundred years ago, women in the USA:</p>
+        <label><input type="radio" name="q22" value="A"> <strong>A.</strong> had no rights.</label>
+        <label><input type="radio" name="q22" value="B"> <strong>B.</strong> were not allowed to pursue higher education.</label>
+        <label><input type="radio" name="q22" value="C"> <strong>C.</strong> couldn’t vote.</label>
+        <label><input type="radio" name="q22" value="D"> <strong>D.</strong> were members of the national workforce.</label>
+      </div>
+      <div class="q-item"><p><strong>23.</strong> According to Silvia Dutchevici:</p>
+        <label><input type="radio" name="q23" value="A"> <strong>A.</strong> the feminist movement has more disadvantages than advantages.</label>
+        <label><input type="radio" name="q23" value="B"> <strong>B.</strong> now we expect women to prioritize career over family.</label>
+        <label><input type="radio" name="q23" value="C"> <strong>C.</strong> now we expect women to prioritize their own needs over family.</label>
+        <label><input type="radio" name="q23" value="D"> <strong>D.</strong> women rarely achieve an equal balance between family and work.</label>
+      </div>
+      <div class="q-item"><p><strong>24.</strong> Tamra Lashchyk, a Wall Street executive, says that:</p>
+        <label><input type="radio" name="q24" value="A"> <strong>A.</strong> most women are still responsible for household duties.</label>
+        <label><input type="radio" name="q24" value="B"> <strong>B.</strong> men don’t really need to do any housework.</label>
+        <label><input type="radio" name="q24" value="C"> <strong>C.</strong> it’s more important for a woman to have a career than a family.</label>
+        <label><input type="radio" name="q24" value="D"> <strong>D.</strong> both A and B.</label>
+      </div>
+      <div class="q-item"><p><strong>25.</strong> Lashchyk agrees with Dutchevici on:</p>
+        <label><input type="radio" name="q25" value="A"> <strong>A.</strong> women’s rights and feminism.</label>
+        <label><input type="radio" name="q25" value="B"> <strong>B.</strong> the fact that the right to family leave is a society’s issue.</label>
+        <label><input type="radio" name="q25" value="C"> <strong>C.</strong> the state of women’s rights in America.</label>
+        <label><input type="radio" name="q25" value="D"> <strong>D.</strong> the reason why women want to pursue their careers.</label>
+      </div>
+      <div class="q-item"><p><strong>26.</strong> Jeni Mayorskaya says that:</p>
+        <label><input type="radio" name="q26" value="A"> <strong>A.</strong> nowadays women give birth later than they used to.</label>
+        <label><input type="radio" name="q26" value="B"> <strong>B.</strong> now women don’t push pregnancy back.</label>
+        <label><input type="radio" name="q26" value="C"> <strong>C.</strong> when women are in their 30s, they have to think about putting their career on pause to become a mother.</label>
+        <label><input type="radio" name="q26" value="D"> <strong>D.</strong> both A and C.</label>
+      </div>
+      <div class="q-item"><p><strong>27.</strong> According to the last paragraph, how can women deal with societal pressure?</p>
+        <label><input type="radio" name="q27" value="A"> <strong>A.</strong> They should be selfish.</label>
+        <label><input type="radio" name="q27" value="B"> <strong>B.</strong> They shouldn’t work at home.</label>
+        <label><input type="radio" name="q27" value="C"> <strong>C.</strong> They should put themselves first.</label>
+        <label><input type="radio" name="q27" value="D"> <strong>D.</strong> They should avoid marriage altogether.</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSAGE 3 -->
+<section id="p3" class="panel">
+  <div class="split">
+    <div class="pane">
+      <h2>Passage 3: The real risks of artificial intelligence</h2>
+      <p>If you believe some AI-watchers, we are racing towards the Singularity – a point at which artificial intelligence outstrips our own and machines go on to improve themselves at an exponential rate. If that happens – and it’s a big if – what will become of us?</p>
+      <p>In the last few years, several high-profile voices, from Stephen Hawking to Elon Musk and Bill Gates, have warned that we should be more concerned about possible dangerous outcomes of supersmart AI. And they’ve put their money where their mouth is: Musk is among several billionaire backers of OpenAI, an organisation dedicated to developing AI that will benefit humanity.</p>
+      <p>But for many, such fears are overblown. As Andrew Ng at Stanford University, who is also chief scientist at Chinese internet giant Baidu, puts it: fearing a rise of killer robots is like worrying about overpopulation on Mars.</p>
+      <p>That’s not to say our increasing reliance on AI does not carry real risks, however. In fact, those risks are already here. As smart systems become involved in ever more decisions in arenas ranging from healthcare to finance to criminal justice, there is a danger that important parts of our lives are being decided without sufficient scrutiny. What’s more, AIs could have knock-on effects that we have not prepared for, such as changing our relationship with doctors to the way our neighbourhoods are policed.</p>
+      <p>What exactly is AI? Very simply, it’s machines doing things that are considered to require intelligence when humans do them: understanding natural language, recognising faces in photos, driving a car, or guessing what other books we might like based on what we have previously enjoyed reading. It’s the difference between a mechanical arm on a factory production line programmed to repeat the same basic task over and over again, and an arm that learns through trial and error how to handle different tasks by itself.</p>
+      <p>How is AI helping us? The leading approach to AI right now is machine learning, in which programs are trained to pick out and respond to patterns in large amounts of data, such as identifying a face in an image or choosing a winning move in the board game Go. This technique can be applied to all sorts of problems, such as getting computers to spot patterns in medical images, for example. Google’s artificial intelligence company DeepMind is collaborating with the UK’s National Health Service in a handful of projects, including ones in which their software is being taught to diagnose cancer and eye disease from patient scans. Others are using machine learning to catch early signs of conditions such as heart disease and Alzheimer’s.</p>
+      <p>Artificial intelligence is also being used to analyse vast amounts of molecular information looking for potential new drug candidates – a process that would take humans too long to be worth doing. Indeed, machine learning could soon be indispensable to healthcare.</p>
+      <p>Artificial intelligence can also help us manage highly complex systems such as global shipping networks. For example, the system at the heart of the Port Botany container terminal in Sydney manages the movement of thousands of shipping containers in and out of the port, controlling a fleet of automated, driverless straddle-carriers in a completely human-free zone. Similarly, in the mining industry, optimisation engines are increasingly being used to plan and coordinate the movement of a resource, such as iron ore, from initial transport on huge driverless mine trucks, to the freight trains that take the ore to port.</p>
+      <p>AIs are at work wherever you look, in industries from finance to transportation, monitoring the share market for suspicious trading activity or assisting with ground and air traffic control. They even help to keep spam out of your inbox. And this is just the beginning for artificial intelligence. As the technology advances, so too does the number of applications.</p>
+      <p>So what’s the problem? Rather than worrying about a future AI takeover, the real risk is that we can put too much trust in the smart systems we are building. Recall that machine learning works by training software to spot patterns in data. Once trained, it is then put to work analysing fresh, unseen data. But when the computer spits out an answer, we are typically unable to see how it got there.</p>
+      <p>There are obvious problems here. A system is only as good as the data it learns from. Take a system trained to learn which patients with pneumonia had a higher risk of death, so that they might be admitted to hospital. It inadvertently classified patients with asthma as being at lower risk. This was because in normal situations, people with pneumonia and a history of asthma go straight to intensive care and therefore get the kind of treatment that significantly reduces their risk of dying. The machine learning took this to mean that asthma + pneumonia = lower risk of death.</p>
+      <p>As AIs are rolled out to assess everything from your credit rating to suitability for a job you are applying for to criminals’ chance of reoffending, the risks that they will sometimes get it wrong – without us necessarily knowing – get worse.</p>
+      <p>Since so much of the data that we feed AIs is imperfect, we should not expect perfect answers all the time. Recognising that is the first step in managing the risk. Decision-making processes built on top of AIs need to be made more open to scrutiny. Since we are building artificial intelligence in our own image, it is likely to be both as brilliant and as flawed as we are.</p>
+    </div>
+    <div class="pane">
+      <h2>Questions 28–40</h2>
+      <div class="instruction"><strong>Questions 28–36:</strong> Write <strong>NO MORE THAN TWO WORDS</strong> from the passage.</div>
+      <div class="q-item"><strong>28.</strong> Singularity is the point where AI <input type="text" id="q28"> our own intelligence.</div>
+      <div class="q-item"><strong>29.</strong> Stephen Hawking, Elon Musk and Bill Gates warned us about possible <input type="text" id="q29"> of supersmart AI.</div>
+      <div class="q-item"><strong>30.</strong> According to Andrew Ng, fearing a rise of <input type="text" id="q30"> is similar to worrying about overpopulation on Mars.</div>
+      <div class="q-item"><strong>31.</strong> Important parts of our lives, like healthcare, finance and <input type="text" id="q31">, will be decided without sufficient scrutiny.</div>
+      <div class="q-item"><strong>32.</strong> AI is machines doing things considered to require <input type="text" id="q32"> when humans do them.</div>
+      <div class="q-item"><strong>33.</strong> Nowadays, the main approach to AI is <input type="text" id="q33">.</div>
+      <div class="q-item"><strong>34.</strong> DeepMind works with the UK’s NHS on projects where software learns how to <input type="text" id="q34"> and eye disease.</div>
+      <div class="q-item"><strong>35.</strong> In the near future, machine learning could be <input type="text" id="q35"> to healthcare.</div>
+      <div class="q-item"><strong>36.</strong> AI might also help in managing <input type="text" id="q36"> networks.</div>
+
+      <div class="instruction"><strong>Questions 37–40:</strong> Choose <strong>TRUE</strong>, <strong>FALSE</strong>, or <strong>NOT GIVEN</strong>.</div>
+      <div class="q-item"><strong>37.</strong> AI works in many different industries nowadays. <select id="q37"><option value="">--</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q-item"><strong>38.</strong> We shouldn’t put too much trust in AI in the future. <select id="q38"><option value="">--</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q-item"><strong>39.</strong> The quality of the data doesn’t affect the ability of AI to learn information correctly. <select id="q39"><option value="">--</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+      <div class="q-item"><strong>40.</strong> We can get perfect answers from AI all the time. <select id="q40"><option value="">--</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="grade()">Nộp bài &amp; Chấm điểm (40 câu)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="summary">
+  <h2>Kết quả IELTS Academic Reading — Bài 01</h2>
+  <div class="score-banner">
+    <div class="stat"><div class="num" id="res-total">0/40</div><div class="lbl">Tổng điểm</div></div>
+    <div class="stat"><div class="num" id="res-band">1.0</div><div class="lbl">IELTS Band</div></div>
+    <div class="stat"><div class="num" id="res-p1">0/13</div><div class="lbl">Passage 1</div></div>
+    <div class="stat"><div class="num" id="res-p2">0/14</div><div class="lbl">Passage 2</div></div>
+    <div class="stat"><div class="num" id="res-p3">0/13</div><div class="lbl">Passage 3</div></div>
+  </div>
+  <div class="actions">
+    <button class="btn-secondary" onclick="copyReport()">Copy báo cáo gửi Gia sư</button>
+    <span id="copy-msg" style="color:var(--ok);font-weight:600;align-self:center;"></span>
+  </div>
+  <table class="review">
+    <thead><tr><th>Câu</th><th>Passage</th><th>Bạn trả lời</th><th>Đáp án đúng</th><th>Kết quả</th></tr></thead>
+    <tbody id="review-body"></tbody>
+  </table>
+</div>
+
+<script>
+['q14','q15','q16','q17','q18','q19','q20','q21'].forEach(id => {
+  const s = document.getElementById(id);
+  s.innerHTML = '<option value="">--</option>' + ['A','B','C','D','E','F','G','H'].map(l => `<option value="${l}">${l}</option>`).join('');
+});
+
+function showTab(n, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('p' + n).classList.add('active');
+  btn.classList.add('active');
+}
+
+let remain = 60 * 60, timerId = null;
+function renderTimer() {
+  document.getElementById('timer').textContent = `${String(Math.floor(remain/60)).padStart(2,'0')}:${String(remain%60).padStart(2,'0')}`;
+}
+function startTimer() {
+  if (timerId) return;
+  timerId = setInterval(() => {
+    if (remain > 0) { remain--; renderTimer(); }
+    else { pauseTimer(); alert('Hết 60 phút! Bấm Nộp bài & Chấm điểm.'); }
+  }, 1000);
+}
+function pauseTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function resetTimer() { pauseTimer(); remain = 60 * 60; renderTimer(); }
+
+const KEY = {
+  1:{p:1,pr:'TRUE',a:['true','t']}, 2:{p:1,pr:'FALSE',a:['false','f']}, 3:{p:1,pr:'TRUE',a:['true','t']},
+  4:{p:1,pr:'NOT GIVEN',a:['not given','ng']}, 5:{p:1,pr:'TRUE',a:['true','t']},
+  6:{p:1,pr:'D',a:['d']}, 7:{p:1,pr:'D',a:['d']}, 8:{p:1,pr:'A',a:['a']},
+  9:{p:1,pr:'cancer',a:['cancer']}, 10:{p:1,pr:'ancestor',a:['ancestor']}, 11:{p:1,pr:'symmetry',a:['symmetry']},
+  12:{p:1,pr:'dormant',a:['dormant']}, 13:{p:1,pr:'phenomena',a:['phenomena']},
+  14:{p:2,pr:'C',a:['c']}, 15:{p:2,pr:'E',a:['e']}, 16:{p:2,pr:'G',a:['g']}, 17:{p:2,pr:'A',a:['a']},
+  18:{p:2,pr:'H',a:['h']}, 19:{p:2,pr:'D',a:['d']}, 20:{p:2,pr:'B',a:['b']}, 21:{p:2,pr:'F',a:['f']},
+  22:{p:2,pr:'C',a:['c']}, 23:{p:2,pr:'D',a:['d']}, 24:{p:2,pr:'A',a:['a']}, 25:{p:2,pr:'B',a:['b']},
+  26:{p:2,pr:'D',a:['d']}, 27:{p:2,pr:'C',a:['c']},
+  28:{p:3,pr:'outstrips',a:['outstrips']}, 29:{p:3,pr:'dangerous outcomes',a:['dangerous outcomes']},
+  30:{p:3,pr:'killer robots',a:['killer robots']}, 31:{p:3,pr:'criminal justice',a:['criminal justice']},
+  32:{p:3,pr:'intelligence',a:['intelligence']}, 33:{p:3,pr:'machine learning',a:['machine learning']},
+  34:{p:3,pr:'diagnose cancer',a:['diagnose cancer']}, 35:{p:3,pr:'indispensable',a:['indispensable']},
+  36:{p:3,pr:'global shipping',a:['global shipping']},
+  37:{p:3,pr:'TRUE',a:['true','t']}, 38:{p:3,pr:'NOT GIVEN',a:['not given','ng']},
+  39:{p:3,pr:'FALSE',a:['false','f']}, 40:{p:3,pr:'FALSE',a:['false','f']}
+};
+
+function calcBand(t) {
+  if (t >= 39) return '9.0'; if (t >= 37) return '8.5'; if (t >= 35) return '8.0';
+  if (t >= 33) return '7.5'; if (t >= 30) return '7.0'; if (t >= 27) return '6.5';
+  if (t >= 23) return '6.0'; if (t >= 19) return '5.5'; if (t >= 15) return '5.0';
+  if (t >= 13) return '4.5'; if (t >= 10) return '4.0'; if (t >= 8)  return '3.5';
+  if (t >= 6)  return '3.0'; if (t >= 4)  return '2.5'; if (t >= 2)  return '2.0';
+  return '1.0';
+}
+function norm(v) { return (v || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+function getAns(q) {
+  if ((q >= 6 && q <= 8) || (q >= 22 && q <= 27)) {
+    const r = document.querySelector(`input[name="q${q}"]:checked`);
+    return r ? r.value : '';
+  }
+  return document.getElementById('q' + q).value.trim();
+}
+
+let lastReport = '';
+function grade() {
+  pauseTimer();
+  const ps = {1:0, 2:0, 3:0};
+  const tbody = document.getElementById('review-body');
+  tbody.innerHTML = '';
+  const wrong = [];
+  for (let q = 1; q <= 40; q++) {
+    const u = getAns(q);
+    const ok = KEY[q].a.includes(norm(u));
+    if (ok) ps[KEY[q].p]++;
+    else wrong.push(`Câu ${q} (P${KEY[q].p}): chọn "${u || 'trống'}" → đúng "${KEY[q].pr}"`);
+    const tr = document.createElement('tr');
+    tr.className = ok ? 'ok' : 'bad';
+    tr.innerHTML = `<td><strong>${q}</strong></td><td>P${KEY[q].p}</td><td>${u || '<em>(bỏ trống)</em>'}</td><td>${KEY[q].pr}</td><td class="${ok?'badge-ok':'badge-bad'}">${ok?'✓ Đúng':'✗ Sai'}</td>`;
+    tbody.appendChild(tr);
+  }
+  const total = ps[1] + ps[2] + ps[3];
+  const band = calcBand(total);
+  document.getElementById('res-total').textContent = `${total}/40`;
+  document.getElementById('res-band').textContent = band;
+  document.getElementById('res-p1').textContent = `${ps[1]}/13`;
+  document.getElementById('res-p2').textContent = `${ps[2]}/14`;
+  document.getElementById('res-p3').textContent = `${ps[3]}/13`;
+  lastReport = [
+    `Báo cáo IELTS Academic Reading — Bài 01`,
+    `Tổng điểm: ${total}/40 | Band ước lượng (chuẩn IELTS Academic): ${band}`,
+    `Passage 1: ${ps[1]}/13 | Passage 2: ${ps[2]}/14 | Passage 3: ${ps[3]}/13`,
+    `Các câu sai (${wrong.length}):`,
+    ...wrong
+  ].join('\n');
+  const sum = document.getElementById('summary');
+  sum.style.display = 'block';
+  sum.scrollIntoView({behavior:'smooth'});
+}
+function copyReport() {
+  if (!lastReport) return;
+  navigator.clipboard.writeText(lastReport).then(() => {
+    document.getElementById('copy-msg').textContent = 'Đã copy! Dán vào chat để gia sư phân tích tăng band.';
+    setTimeout(() => document.getElementById('copy-msg').textContent = '', 4000);
+  }).catch(() => prompt('Copy báo cáo sau gửi gia sư:', lastReport));
+}
+</script>
+</body>
+</html>

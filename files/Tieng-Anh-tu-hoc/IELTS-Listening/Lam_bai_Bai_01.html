@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Listening — Bài Nghe Số 01</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --border: #e2e8f0;
+    --ok: #16a34a;
+    --ok-bg: #f0fdf4;
+    --bad: #dc2626;
+    --bad-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  header h1 { margin: 0; font-size: 18px; font-weight: 700; }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  #timer {
+    font-size: 18px;
+    font-weight: 700;
+    background: #1e293b;
+    padding: 4px 12px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .15s;
+  }
+  .btn-sm { background: #334155; color: #fff; padding: 5px 10px; font-size: 13px; }
+  .btn-sm:hover { background: #475569; }
+  .btn-primary { background: var(--accent); color: #fff; padding: 11px 22px; font-size: 15px; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { background: #0f172a; color: #fff; padding: 10px 18px; font-size: 14px; }
+  .btn-secondary:hover { background: #1e293b; }
+  main { max-width: 920px; margin: 22px auto 60px; padding: 0 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 8px;
+  }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .part-panel { display: none; }
+  .part-panel.active { display: block; }
+  .part-title { margin-top: 0; font-size: 20px; color: #0f172a; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  .instruction { background: #eff6ff; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 4px; margin: 14px 0; font-size: 14.5px; }
+  audio { width: 100%; margin: 10px 0 6px; }
+  .audio-note { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  input[type="text"], select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 15px;
+    color: var(--text);
+    background: #fff;
+    min-width: 150px;
+  }
+  select.letter { min-width: 72px; }
+  input[type="text"]:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.15); }
+  ul.notes li { margin-bottom: 11px; }
+  .q-block { margin: 16px 0; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
+  .q-block:last-child { border-bottom: none; }
+  .q-block label { display: block; margin: 4px 0; cursor: pointer; padding: 3px 6px; border-radius: 5px; }
+  .q-block label:hover { background: #f8fafc; }
+  .opinions-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 14px;
+    max-width: 440px;
+  }
+  .map-img { max-width: 100%; border: 1px solid var(--border); border-radius: 8px; margin: 10px 0 14px; display: block; }
+  .map-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; max-width: 360px; justify-content: space-between; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0; }
+  #summary { display: none; }
+  .score-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat .num { font-size: 26px; font-weight: 800; color: var(--accent); }
+  .stat .lbl { font-size: 13px; color: var(--muted); }
+  table.review { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+  table.review th, table.review td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+  table.review th { background: #f1f5f9; }
+  tr.ok { background: var(--ok-bg); }
+  tr.bad { background: var(--bad-bg); }
+  .badge-ok { color: var(--ok); font-weight: 700; }
+  .badge-bad { color: var(--bad); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>IELTS Listening — Bài Nghe Số 01</h1>
+  <div class="timer-box">
+    <span id="timer">30:00</span>
+    <button class="btn-sm" onclick="startTimer()">Bắt đầu</button>
+    <button class="btn-sm" onclick="pauseTimer()">Tạm dừng</button>
+    <button class="btn-sm" onclick="resetTimer()">Đặt lại</button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" onclick="showPart(1, this)">Part 1 (1–10)</button>
+    <button class="tab" onclick="showPart(2, this)">Part 2 (11–20)</button>
+    <button class="tab" onclick="showPart(3, this)">Part 3 (21–30)</button>
+    <button class="tab" onclick="showPart(4, this)">Part 4 (31–40)</button>
+  </div>
+
+  <!-- PART 1 -->
+  <section id="part-1" class="card part-panel active">
+    <h2 class="part-title">PART 1 — Questions 1–10</h2>
+    <audio controls preload="metadata" src="Part_1.mp3"></audio>
+    <div class="audio-note">Mẹo thi: Nghe 1 lần duy nhất. Kiểm tra giới hạn từ và chính tả.</div>
+    <div class="instruction">Complete the notes below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</div>
+    <h3>BIRMINGHAM EXHIBITION</h3>
+    <ul class="notes">
+      <li>Open in: <strong>1.</strong> <input type="text" id="q1" autocomplete="off"></li>
+      <li>Length of exhibition: <strong>2.</strong> <input type="text" id="q2" autocomplete="off"></li>
+      <li>A wide range of manufacturers will be showcased.</li>
+      <li>Some cars are available to observe and others are for <strong>3.</strong> <input type="text" id="q3" autocomplete="off">.</li>
+      <li>The <strong>4.</strong> <input type="text" id="q4" autocomplete="off"> is prohibited to take into the museum.</li>
+      <li>Every ticket includes one free photo.</li>
+      <li>Price of the ticket: <strong>5.</strong> £ <input type="text" id="q5" autocomplete="off"> (in advance).</li>
+      <li>Transfer to Mark <strong>6.</strong> <input type="text" id="q6" autocomplete="off"> (Box Office Manager).</li>
+      <li>Held in the <strong>7.</strong> <input type="text" id="q7" autocomplete="off"> Palace this year.</li>
+      <li>Not far from <strong>8.</strong> <input type="text" id="q8" autocomplete="off">.</li>
+      <li>Website: www. <strong>9.</strong> <input type="text" id="q9" autocomplete="off"> .com.</li>
+      <li>Best way to contact: <strong>10.</strong> <input type="text" id="q10" autocomplete="off">.</li>
+    </ul>
+  </section>
+
+  <!-- PART 2 -->
+  <section id="part-2" class="card part-panel">
+    <h2 class="part-title">PART 2 — Questions 11–20</h2>
+    <audio controls preload="metadata" src="Part_2.mp3"></audio>
+    <div class="audio-note">Mẹo Map: Xác định Main Door trước khi audio chạy.</div>
+    <div class="instruction"><strong>Questions 11–15:</strong> Choose the correct letter, <strong>A</strong>, <strong>B</strong>, or <strong>C</strong>.</div>
+
+    <div class="q-block">
+      <p><strong>11.</strong> How many patients does the hospital consult every year?</p>
+      <label><input type="radio" name="q11" value="A"> <strong>A.</strong> 3,000.</label>
+      <label><input type="radio" name="q11" value="B"> <strong>B.</strong> 5,000.</label>
+      <label><input type="radio" name="q11" value="C"> <strong>C.</strong> 11,000.</label>
+    </div>
+    <div class="q-block">
+      <p><strong>12.</strong> When can patients meet the female doctor?</p>
+      <label><input type="radio" name="q12" value="A"> <strong>A.</strong> On weekday mornings.</label>
+      <label><input type="radio" name="q12" value="B"> <strong>B.</strong> Three days a week.</label>
+      <label><input type="radio" name="q12" value="C"> <strong>C.</strong> Only on Mondays and Fridays.</label>
+    </div>
+    <div class="q-block">
+      <p><strong>13.</strong> Who is the expert on treating hearing loss?</p>
+      <label><input type="radio" name="q13" value="A"> <strong>A.</strong> Mr. Roberts.</label>
+      <label><input type="radio" name="q13" value="B"> <strong>B.</strong> Mr. Green.</label>
+      <label><input type="radio" name="q13" value="C"> <strong>C.</strong> Mr. Edwards.</label>
+    </div>
+    <div class="q-block">
+      <p><strong>14.</strong> Where are patients recommended to buy their medicine?</p>
+      <label><input type="radio" name="q14" value="A"> <strong>A.</strong> The supermarket in the town.</label>
+      <label><input type="radio" name="q14" value="B"> <strong>B.</strong> Pharmacies nearby the city centre.</label>
+      <label><input type="radio" name="q14" value="C"> <strong>C.</strong> The health care's pharmacy.</label>
+    </div>
+    <div class="q-block">
+      <p><strong>15.</strong> What will the patients be asked about whether they are willing to do?</p>
+      <label><input type="radio" name="q15" value="A"> <strong>A.</strong> Letting one student attend the consultation.</label>
+      <label><input type="radio" name="q15" value="B"> <strong>B.</strong> Asking postgraduate students to do treatment.</label>
+      <label><input type="radio" name="q15" value="C"> <strong>C.</strong> Meeting students in group discussion.</label>
+    </div>
+
+    <div class="instruction"><strong>Questions 16–20:</strong> Label the map below. Write the correct letter, <strong>A–H</strong>, next to questions 16–20.</div>
+    <img class="map-img" src="map_part2.png" alt="Map Part 2">
+    <div class="map-row"><span><strong>16.</strong> Reception</span><select class="letter" id="q16"></select></div>
+    <div class="map-row"><span><strong>17.</strong> Mr. Green's room</span><select class="letter" id="q17"></select></div>
+    <div class="map-row"><span><strong>18.</strong> Medical Records Office</span><select class="letter" id="q18"></select></div>
+    <div class="map-row"><span><strong>19.</strong> Surgery Room</span><select class="letter" id="q19"></select></div>
+    <div class="map-row"><span><strong>20.</strong> Manager's Office</span><select class="letter" id="q20"></select></div>
+  </section>
+
+  <!-- PART 3 -->
+  <section id="part-3" class="card part-panel">
+    <h2 class="part-title">PART 3 — Questions 21–30</h2>
+    <audio controls preload="metadata" src="Part_3.mp3"></audio>
+    <div class="instruction"><strong>Questions 21–25:</strong> What is the main opinion of each of the following people? Choose <strong>FIVE</strong> answers from the box (<strong>A–G</strong>).</div>
+    <div class="opinions-box">
+      <strong>Opinions</strong><br>
+      <strong>A.</strong> lighting restrictions<br>
+      <strong>B.</strong> alternative lighting<br>
+      <strong>C.</strong> reduce the number of insects<br>
+      <strong>D.</strong> decline in the number of species<br>
+      <strong>E.</strong> climate changes<br>
+      <strong>F.</strong> impacts on the growth of animals<br>
+      <strong>G.</strong> impacts on water quality
+    </div>
+    <div class="map-row"><span><strong>21.</strong> Ken Simpson</span><select class="letter" id="q21"></select></div>
+    <div class="map-row"><span><strong>22.</strong> Dave Kepler</span><select class="letter" id="q22"></select></div>
+    <div class="map-row"><span><strong>23.</strong> Sharon Grey</span><select class="letter" id="q23"></select></div>
+    <div class="map-row"><span><strong>24.</strong> Maria Jackson</span><select class="letter" id="q24"></select></div>
+    <div class="map-row"><span><strong>25.</strong> Barbara Swallow</span><select class="letter" id="q25"></select></div>
+
+    <div class="instruction"><strong>Questions 26 and 27:</strong> Choose the correct letter, <strong>A</strong>, <strong>B</strong> or <strong>C</strong>.</div>
+    <div class="q-block">
+      <p><strong>26.</strong> What does Jim think about the difference among species in natural and artificial light?</p>
+      <label><input type="radio" name="q26" value="A"> <strong>A.</strong> It makes no difference.</label>
+      <label><input type="radio" name="q26" value="B"> <strong>B.</strong> Species will die out in natural light.</label>
+      <label><input type="radio" name="q26" value="C"> <strong>C.</strong> Species will die out in artificial light.</label>
+    </div>
+    <div class="q-block">
+      <p><strong>27.</strong> One reason why Jim and Jane felt unsatisfied about the theories discussed in the lecture was that:</p>
+      <label><input type="radio" name="q27" value="A"> <strong>A.</strong> governments didn't increase any spending on them.</label>
+      <label><input type="radio" name="q27" value="B"> <strong>B.</strong> most theories had nothing to do with the exam.</label>
+      <label><input type="radio" name="q27" value="C"> <strong>C.</strong> many theories lack solid proof in the field.</label>
+    </div>
+
+    <div class="instruction"><strong>Questions 28–30:</strong> Choose <strong>THREE</strong> letters, <strong>A–G</strong>. Which THREE topics are they interested in studying in the future?</div>
+    <div class="q-block" id="multi-28-30">
+      <label><input type="checkbox" name="m28" value="A" onchange="limitCheck('m28',3,this)"> <strong>A.</strong> quality of life tourism</label>
+      <label><input type="checkbox" name="m28" value="B" onchange="limitCheck('m28',3,this)"> <strong>B.</strong> wildlife park animals</label>
+      <label><input type="checkbox" name="m28" value="C" onchange="limitCheck('m28',3,this)"> <strong>C.</strong> migration birds</label>
+      <label><input type="checkbox" name="m28" value="D" onchange="limitCheck('m28',3,this)"> <strong>D.</strong> animals living in rural areas</label>
+      <label><input type="checkbox" name="m28" value="E" onchange="limitCheck('m28',3,this)"> <strong>E.</strong> animals living in tropical climate</label>
+      <label><input type="checkbox" name="m28" value="F" onchange="limitCheck('m28',3,this)"> <strong>F.</strong> the impact of different environment on animals</label>
+      <label><input type="checkbox" name="m28" value="G" onchange="limitCheck('m28',3,this)"> <strong>G.</strong> pandas in the zoo</label>
+    </div>
+  </section>
+
+  <!-- PART 4 -->
+  <section id="part-4" class="card part-panel">
+    <h2 class="part-title">PART 4 — Questions 31–40</h2>
+    <audio controls preload="metadata" src="Part_4.mp3"></audio>
+    <div class="instruction"><strong>Questions 31 and 32:</strong> Choose <strong>TWO</strong> letters, <strong>A–E</strong>. Which TWO aspects did the new rules at the end of the 19th century focus on?</div>
+    <div class="q-block" id="multi-31-32">
+      <label><input type="checkbox" name="m31" value="A" onchange="limitCheck('m31',2,this)"> <strong>A.</strong> cooperation</label>
+      <label><input type="checkbox" name="m31" value="B" onchange="limitCheck('m31',2,this)"> <strong>B.</strong> competition</label>
+      <label><input type="checkbox" name="m31" value="C" onchange="limitCheck('m31',2,this)"> <strong>C.</strong> moral values</label>
+      <label><input type="checkbox" name="m31" value="D" onchange="limitCheck('m31',2,this)"> <strong>D.</strong> player's physical protection</label>
+      <label><input type="checkbox" name="m31" value="E" onchange="limitCheck('m31',2,this)"> <strong>E.</strong> business model</label>
+    </div>
+
+    <div class="instruction"><strong>Questions 33–40:</strong> Complete the sentences below. Write <strong>ONLY ONE WORD</strong> for each answer.</div>
+    <h3>Football in the UK</h3>
+    <ul class="notes">
+      <li>At present the main reason why UK schools push football education is the pressure from <strong>33.</strong> <input type="text" id="q33" autocomplete="off">.</li>
+      <li>Prior to the 19th century, football players used different <strong>34.</strong> <input type="text" id="q34" autocomplete="off"> of rules.</li>
+      <li>People attempted to standardise the rules from the whole <strong>35.</strong> <input type="text" id="q35" autocomplete="off">, known as the 'Cambridge Rules' in 1848.</li>
+      <li>Attendances were increasing due to the improvement of infrastructure and the <strong>36.</strong> <input type="text" id="q36" autocomplete="off"> system.</li>
+      <li>Football became popular and it is regarded as a <strong>37.</strong> <input type="text" id="q37" autocomplete="off"> event.</li>
+      <li>The football clubs were responsible for most of the <strong>38.</strong> <input type="text" id="q38" autocomplete="off"> and development for the football association.</li>
+      <li><strong>39.</strong> <input type="text" id="q39" autocomplete="off"> against other teams were also organised by the football clubs.</li>
+      <li>In the 1910s, <strong>40.</strong> <input type="text" id="q40" autocomplete="off"> football players were approved of in the game.</li>
+    </ul>
+  </section>
+
+  <div class="actions">
+    <button class="btn-primary" onclick="grade()">Nộp bài &amp; Chấm điểm</button>
+  </div>
+
+  <section id="summary" class="card">
+    <h2 class="part-title">Kết quả Bài Nghe Số 01</h2>
+    <div class="score-banner">
+      <div class="stat"><div class="num" id="res-total">0/40</div><div class="lbl">Tổng điểm</div></div>
+      <div class="stat"><div class="num" id="res-band">1.0</div><div class="lbl">IELTS Band</div></div>
+      <div class="stat"><div class="num" id="res-p1">0/10</div><div class="lbl">Part 1</div></div>
+      <div class="stat"><div class="num" id="res-p2">0/10</div><div class="lbl">Part 2</div></div>
+      <div class="stat"><div class="num" id="res-p3">0/10</div><div class="lbl">Part 3</div></div>
+      <div class="stat"><div class="num" id="res-p4">0/10</div><div class="lbl">Part 4</div></div>
+    </div>
+    <div class="actions">
+      <button class="btn-secondary" onclick="copyReport()">Copy báo cáo gửi Gia sư</button>
+      <span id="copy-msg" style="color:var(--ok); font-weight:600; align-self:center;"></span>
+    </div>
+    <table class="review">
+      <thead><tr><th>Câu</th><th>Part</th><th>Bạn trả lời</th><th>Đáp án đúng</th><th>Kết quả</th></tr></thead>
+      <tbody id="review-body"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+// Populate letter selects
+function fillSelect(id, letters) {
+  const s = document.getElementById(id);
+  const blank = document.createElement('option');
+  blank.value = ''; blank.textContent = '--';
+  s.appendChild(blank);
+  letters.forEach(l => {
+    const o = document.createElement('option');
+    o.value = l; o.textContent = l;
+    s.appendChild(o);
+  });
+}
+['q16','q17','q18','q19','q20'].forEach(id => fillSelect(id, ['A','B','C','D','E','F','G','H']));
+['q21','q22','q23','q24','q25'].forEach(id => fillSelect(id, ['A','B','C','D','E','F','G']));
+
+function showPart(n, btn) {
+  document.querySelectorAll('.part-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('part-' + n).classList.add('active');
+  btn.classList.add('active');
+}
+
+function limitCheck(name, max, el) {
+  const boxes = Array.from(document.querySelectorAll(`input[name="${name}"]`));
+  const checked = boxes.filter(b => b.checked);
+  if (checked.length > max) {
+    el.checked = false;
+  }
+}
+
+// Timer
+let remain = 30 * 60, timerId = null;
+function renderTimer() {
+  const m = String(Math.floor(remain / 60)).padStart(2, '0');
+  const s = String(remain % 60).padStart(2, '0');
+  document.getElementById('timer').textContent = `${m}:${s}`;
+}
+function startTimer() {
+  if (timerId) return;
+  timerId = setInterval(() => {
+    if (remain > 0) { remain--; renderTimer(); }
+    else { pauseTimer(); alert('Hết 30 phút nghe! Bạn có thêm 10 phút kiểm tra lại rồi bấm Nộp bài.'); }
+  }, 1000);
+}
+function pauseTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function resetTimer() { pauseTimer(); remain = 30 * 60; renderTimer(); }
+
+// Answer key (matches .dap_an_Bai_01.json)
+const KEY = {
+  1: {part:1, primary:'July', acc:['july']},
+  2: {part:1, primary:'Three days', acc:['three days','3 days']},
+  3: {part:1, primary:'Test driving', acc:['test driving','test-driving']},
+  4: {part:1, primary:'Camera', acc:['camera','cameras']},
+  5: {part:1, primary:'110', acc:['110','£110','110 pounds']},
+  6: {part:1, primary:'Edgeworth', acc:['edgeworth']},
+  7: {part:1, primary:'Summer', acc:['summer']},
+  8: {part:1, primary:'City centre', acc:['city centre','city center','the city centre','the city center']},
+  9: {part:1, primary:'Directions', acc:['directions']},
+  10:{part:1, primary:'Enquiring online', acc:['enquiring online','inquiring online','online']},
+  11:{part:2, primary:'C', acc:['c']},
+  12:{part:2, primary:'A', acc:['a']},
+  13:{part:2, primary:'B', acc:['b']},
+  14:{part:2, primary:'C', acc:['c']},
+  15:{part:2, primary:'A', acc:['a']},
+  16:{part:2, primary:'F', acc:['f']},
+  17:{part:2, primary:'H', acc:['h']},
+  18:{part:2, primary:'A', acc:['a']},
+  19:{part:2, primary:'D', acc:['d']},
+  20:{part:2, primary:'C', acc:['c']},
+  21:{part:3, primary:'A', acc:['a']},
+  22:{part:3, primary:'B', acc:['b']},
+  23:{part:3, primary:'F', acc:['f']},
+  24:{part:3, primary:'G', acc:['g']},
+  25:{part:3, primary:'D', acc:['d']},
+  26:{part:3, primary:'A', acc:['a']},
+  27:{part:3, primary:'C', acc:['c']},
+  28:{part:3, primary:'B', acc:['b']},
+  29:{part:3, primary:'E', acc:['e']},
+  30:{part:3, primary:'F', acc:['f']},
+  31:{part:4, primary:'C', acc:['c']},
+  32:{part:4, primary:'D', acc:['d']},
+  33:{part:4, primary:'Parents', acc:['parents']},
+  34:{part:4, primary:'Versions', acc:['versions']},
+  35:{part:4, primary:'Country', acc:['country']},
+  36:{part:4, primary:'Transport', acc:['transport']},
+  37:{part:4, primary:'Social', acc:['social']},
+  38:{part:4, primary:'Funding', acc:['funding']},
+  39:{part:4, primary:'Competitions', acc:['competitions']},
+  40:{part:4, primary:'Professional', acc:['professional']}
+};
+
+function calcBand(total) {
+  if (total >= 39) return '9.0';
+  if (total >= 37) return '8.5';
+  if (total >= 35) return '8.0';
+  if (total >= 32) return '7.5';
+  if (total >= 30) return '7.0';
+  if (total >= 26) return '6.5';
+  if (total >= 23) return '6.0';
+  if (total >= 18) return '5.5';
+  if (total >= 16) return '5.0';
+  if (total >= 13) return '4.5';
+  if (total >= 10) return '4.0';
+  if (total >= 8)  return '3.5';
+  if (total >= 6)  return '3.0';
+  if (total >= 4)  return '2.5';
+  if (total === 3) return '2.0';
+  return '1.0';
+}
+
+function norm(v) { return (v || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+
+function getAnswers() {
+  const ans = {};
+  for (let i = 1; i <= 10; i++) ans[i] = document.getElementById('q' + i).value.trim();
+  for (let i = 11; i <= 15; i++) {
+    const r = document.querySelector(`input[name="q${i}"]:checked`);
+    ans[i] = r ? r.value : '';
+  }
+  for (let i = 16; i <= 25; i++) ans[i] = document.getElementById('q' + i).value;
+  for (let i = 26; i <= 27; i++) {
+    const r = document.querySelector(`input[name="q${i}"]:checked`);
+    ans[i] = r ? r.value : '';
+  }
+  const m28 = Array.from(document.querySelectorAll('input[name="m28"]:checked')).map(b => b.value);
+  ans[28] = m28[0] || ''; ans[29] = m28[1] || ''; ans[30] = m28[2] || '';
+  const m31 = Array.from(document.querySelectorAll('input[name="m31"]:checked')).map(b => b.value);
+  ans[31] = m31[0] || ''; ans[32] = m31[1] || '';
+  for (let i = 33; i <= 40; i++) ans[i] = document.getElementById('q' + i).value.trim();
+  return ans;
+}
+
+let lastReport = '';
+
+function grade() {
+  pauseTimer();
+  const ans = getAnswers();
+  const results = [];
+  const pScore = {1:0, 2:0, 3:0, 4:0};
+
+  // Multi-select order-independent scoring for 28-30 and 31-32
+  function scoreMulti(qNums, targetSet) {
+    const userPicked = qNums.map(q => norm(ans[q])).filter(Boolean);
+    const used = new Set();
+    const matched = [];
+    userPicked.forEach(u => {
+      if (targetSet.includes(u) && !used.has(u)) { used.add(u); matched.push(u); }
+    });
+    const remainingTargets = targetSet.filter(t => !used.has(t));
+    qNums.forEach((q, idx) => {
+      const uRaw = ans[q] || '';
+      const uNorm = norm(uRaw);
+      let ok = false, expected = '';
+      if (uNorm && matched.includes(uNorm) && qNums.slice(0, idx).every(prev => norm(ans[prev]) !== uNorm)) {
+        ok = true; expected = uNorm.toUpperCase();
+      } else {
+        expected = (remainingTargets.shift() || targetSet[idx] || '').toUpperCase();
+      }
+      if (ok) pScore[KEY[q].part]++;
+      results[q] = {q, part: KEY[q].part, user: uRaw, expected, ok};
+    });
+  }
+
+  for (let q = 1; q <= 40; q++) {
+    if (q >= 28 && q <= 32) continue;
+    const uRaw = ans[q] || '';
+    const ok = KEY[q].acc.includes(norm(uRaw));
+    if (ok) pScore[KEY[q].part]++;
+    results[q] = {q, part: KEY[q].part, user: uRaw, expected: KEY[q].primary, ok};
+  }
+  scoreMulti([28, 29, 30], ['b', 'e', 'f']);
+  scoreMulti([31, 32], ['c', 'd']);
+
+  const total = pScore[1] + pScore[2] + pScore[3] + pScore[4];
+  const band = calcBand(total);
+
+  document.getElementById('res-total').textContent = `${total}/40`;
+  document.getElementById('res-band').textContent = band;
+  document.getElementById('res-p1').textContent = `${pScore[1]}/10`;
+  document.getElementById('res-p2').textContent = `${pScore[2]}/10`;
+  document.getElementById('res-p3').textContent = `${pScore[3]}/10`;
+  document.getElementById('res-p4').textContent = `${pScore[4]}/10`;
+
+  const tbody = document.getElementById('review-body');
+  tbody.innerHTML = '';
+  const wrongLines = [];
+  for (let q = 1; q <= 40; q++) {
+    const r = results[q];
+    const tr = document.createElement('tr');
+    tr.className = r.ok ? 'ok' : 'bad';
+    tr.innerHTML = `<td><strong>${r.q}</strong></td><td>Part ${r.part}</td><td>${r.user || '<em>(bỏ trống)</em>'}</td><td>${r.expected}</td><td class="${r.ok ? 'badge-ok' : 'badge-bad'}">${r.ok ? '✓ Đúng' : '✗ Sai'}</td>`;
+    tbody.appendChild(tr);
+    if (!r.ok) wrongLines.push(`Câu ${r.q} (P${r.part}): chọn "${r.user || 'trống'}" → đúng "${r.expected}"`);
+  }
+
+  lastReport = [
+    `Báo cáo IELTS Listening — Bài 01`,
+    `Tổng điểm: ${total}/40 | Band ước lượng: ${band}`,
+    `Part 1: ${pScore[1]}/10 | Part 2: ${pScore[2]}/10 | Part 3: ${pScore[3]}/10 | Part 4: ${pScore[4]}/10`,
+    `Các câu sai (${wrongLines.length}):`,
+    ...wrongLines
+  ].join('\n');
+
+  document.getElementById('summary').style.display = 'block';
+  document.getElementById('summary').scrollIntoView({behavior:'smooth'});
+}
+
+function copyReport() {
+  if (!lastReport) return;
+  navigator.clipboard.writeText(lastReport).then(() => {
+    document.getElementById('copy-msg').textContent = 'Đã copy! Dán vào chat để gia sư phân tích tăng band.';
+    setTimeout(() => document.getElementById('copy-msg').textContent = '', 4000);
+  }).catch(() => {
+    prompt('Copy đoạn báo cáo sau gửi gia sư:', lastReport);
+  });
+}
+</script>
+</body>
+</html>
