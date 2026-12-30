@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ôn Thi Trắc Nghiệm Lịch Sử Đảng (270 Câu — Đảo Câu & Đảo Đáp Án)</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <link rel="stylesheet" href="../assets/liquid-glass.css" />
 <style>
   :root {
@@ -443,6 +446,10 @@ function clearWrongList() {
   }
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
 function shuffleArr(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -555,7 +562,7 @@ function renderQuestion() {
         btn.classList.add("selected");
       }
     }
-    btn.innerHTML = `<span class="opt-key">${LABELS[i]}</span><span>${optText}</span>`;
+    btn.innerHTML = `<span class="opt-key">${LABELS[i]}</span><span>${escapeHtml(optText)}</span>`;
     btn.onclick = () => selectOption(i);
     optsEl.appendChild(btn);
   });
@@ -670,11 +677,11 @@ function renderReview() {
     if (reviewOnlyWrong && ok) return;
     const div = document.createElement("div");
     div.className = "review-item " + (ok ? "is-right" : "is-wrong");
-    const chosenTxt = chosen === null ? "<i>Chưa chọn</i>" : `${LABELS[chosen]}. ${item.opts[chosen]}`;
+    const chosenTxt = chosen === null ? "<i>Chưa chọn</i>" : `${LABELS[chosen]}. ${escapeHtml(item.opts[chosen])}`;
     div.innerHTML = `
-      <div style="font-weight:700; margin-bottom:6px;">Câu ${i + 1} <span style="font-weight:400; color:var(--muted);">(Câu gốc #${item.id})</span>: ${item.q}</div>
+      <div style="font-weight:700; margin-bottom:6px;">Câu ${i + 1} <span style="font-weight:400; color:var(--muted);">(Câu gốc #${Number(item.id) || 0})</span>: ${escapeHtml(item.q)}</div>
       <div style="font-size:0.92rem; color:${ok ? 'var(--green)' : 'var(--red)'};">Bạn chọn: ${chosenTxt}</div>
-      ${ok ? '' : `<div style="font-size:0.92rem; color:var(--green); font-weight:600; margin-top:3px;">Đáp án đúng: ${LABELS[item.ans]}. ${item.opts[item.ans]}</div>`}
+      ${ok ? '' : `<div style="font-size:0.92rem; color:var(--green); font-weight:600; margin-top:3px;">Đáp án đúng: ${LABELS[item.ans]}. ${escapeHtml(item.opts[item.ans])}</div>`}
     `;
     box.appendChild(div);
   });
@@ -692,8 +699,8 @@ function renderBank() {
   document.getElementById("bankCount").textContent = `Hiển thị ${filtered.length} / ${RAW_QUESTIONS.length} câu hỏi`;
   list.innerHTML = filtered.slice(0, 150).map(item => `
     <div class="review-item">
-      <div style="font-weight:700; margin-bottom:6px;">Câu #${item.id}: ${item.q}</div>
-      ${item.opts.map((o, idx) => `<div style="font-size:0.92rem; ${idx === item.ans ? 'color:var(--green); font-weight:700;' : 'color:var(--muted);'}">${LABELS[idx]}. ${o}</div>`).join("")}
+      <div style="font-weight:700; margin-bottom:6px;">Câu #${Number(item.id) || 0}: ${escapeHtml(item.q)}</div>
+      ${item.opts.map((o, idx) => `<div style="font-size:0.92rem; ${idx === item.ans ? 'color:var(--green); font-weight:700;' : 'color:var(--muted);'}">${LABELS[idx]}. ${escapeHtml(o)}</div>`).join("")}
     </div>
   `).join("") + (filtered.length > 150 ? `<p style="color:var(--muted);">Hiển thị 150 câu đầu tiên. Nhập từ khóa cụ thể hơn để lọc chính xác.</p>` : "");
 }

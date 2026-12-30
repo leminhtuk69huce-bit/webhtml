@@ -7,6 +7,9 @@
   <title>HUCE Study Hub — Lê Minh Tú</title>
   <meta name="description"
     content="Kho học liệu HUCE 266 bài giảng & hướng dẫn chung phân nhóm chính xác theo môn học & học kỳ, kèm 552 câu trắc nghiệm đảo đề." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <link rel="stylesheet" href="assets/liquid-glass.css" />
   <style>
     :root {
@@ -1349,9 +1352,15 @@
       return "📘";
     }
 
+    function safeUrl(u) {
+      const s = String(u || "");
+      return /^(?:index\.html|(?:files|guides|quizzes)\/[a-zA-Z0-9._\-\/]+)$/.test(s) ? s : "#";
+    }
     function getDoneSet() {
-      try { return new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]")); }
-      catch { return new Set(); }
+      try {
+        const parsed = JSON.parse(localStorage.getItem(DONE_KEY) || "[]");
+        return new Set(Array.isArray(parsed) ? parsed.filter(x => typeof x === "string") : []);
+      } catch { return new Set(); }
     }
     function toggleDone(path) {
       const s = getDoneSet();
@@ -1539,9 +1548,9 @@
       </div>
       <div class="doc-act">
         <span class="sz">${fmtSize(d.k)}</span>
-        ${live ? `<a class="mini-pill primary" href="${live}">Mở web</a>` : ""}
-        ${canPreview ? `<a class="mini-pill" href="${escapeAttr(d.u)}" target="_blank" rel="noopener">👁 Xem</a>` : ""}
-        ${d.u ? `<a class="mini-pill primary" href="${escapeAttr(d.u)}" download="${escapeAttr(d.n)}">⬇ Tải về</a>` : ""}
+        ${live ? `<a class="mini-pill primary" href="${safeUrl(live)}">Mở web</a>` : ""}
+        ${canPreview ? `<a class="mini-pill" href="${escapeAttr(safeUrl(d.u))}" target="_blank" rel="noopener noreferrer">👁 Xem</a>` : ""}
+        ${d.u ? `<a class="mini-pill primary" href="${escapeAttr(safeUrl(d.u))}" download="${escapeAttr(d.n)}">⬇ Tải về</a>` : ""}
       </div>
     </div>
   `;
@@ -1586,8 +1595,8 @@
             if (d.u) {
               const canPreview = ["pdf", "html", "txt"].includes(d.e);
               return canPreview
-                ? `<a class="spot-item" href="${escapeAttr(d.u)}" target="_blank" rel="noopener"><span>📄 ${escapeHtml(d.n)}</span><small>👁 Xem • ${escapeHtml(d.m)}</small></a>`
-                : `<a class="spot-item" href="${escapeAttr(d.u)}" download="${escapeAttr(d.n)}"><span>📄 ${escapeHtml(d.n)}</span><small>⬇ Tải về • ${escapeHtml(d.m)}</small></a>`;
+                ? `<a class="spot-item" href="${escapeAttr(safeUrl(d.u))}" target="_blank" rel="noopener noreferrer"><span>📄 ${escapeHtml(d.n)}</span><small>👁 Xem • ${escapeHtml(d.m)}</small></a>`
+                : `<a class="spot-item" href="${escapeAttr(safeUrl(d.u))}" download="${escapeAttr(d.n)}"><span>📄 ${escapeHtml(d.n)}</span><small>⬇ Tải về • ${escapeHtml(d.m)}</small></a>`;
             }
             return `<div class="spot-item"><span>📄 ${escapeHtml(d.n)}</span><small>${escapeHtml(d.m)}</small></div>`;
           }).join("");
